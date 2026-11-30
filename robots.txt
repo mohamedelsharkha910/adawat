@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohamedelsharkha910.github.io/adawat/sitemap.xml
