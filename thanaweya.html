@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة مجموع الثانوية العامة 2026 — احسب مجموعك ونسبتك لكل الشعب</title>
+<meta name="description" content="حاسبة مجموع الثانوية العامة 2026: أدخل درجاتك في كل مادة واحسب المجموع الكلي من 320 (النظام الجديد) أو 410 (النظام القديم) والنسبة المئوية، لشعب علمي علوم وعلمي رياضة وأدبي.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="eadadeya.html">الإعدادية</a><a href="tansiq.html">التنسيق</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة مجموع الثانوية العامة 2026</h1>
+<p class="lead">المجموع الكلي في النظام الجديد 320 درجة لكل الشعب. اختار نظامك وشعبتك، اكتب درجاتك، واعرف مجموعك ونسبتك فورًا.</p>
+
+<div class="panel">
+<div class="row">
+<div><label for="th-sys">النظام</label>
+<select id="th-sys" onchange="thRender()">
+<option value="new">النظام الجديد (المجموع 320)</option>
+<option value="old">النظام القديم للراسبين والمؤجلين (المجموع 410)</option>
+</select></div>
+<div><label for="th-track">الشعبة</label>
+<select id="th-track" onchange="thRender()">
+<option value="science">علمي علوم</option>
+<option value="math">علمي رياضة</option>
+<option value="arts">أدبي</option>
+</select></div>
+</div>
+<p class="note" id="th-total-note"></p>
+<div id="th-subs"></div>
+<br>
+<button onclick="thCalc()">احسب المجموع</button>
+<div class="result" id="th-res">
+<div class="big" id="th-big"></div>
+<p id="th-pct"></p>
+<table><tbody id="th-rows"></tbody></table>
+</div>
+</div>
+
+<div class="panel">
+<h2>توزيع درجات الثانوية العامة 2026 (النظام الجديد)</h2>
+<div class="tbl-wrap"><table class="data">
+<tr><th>المادة</th><th>الدرجة النهائية</th></tr>
+<tr><td>اللغة العربية</td><td>80</td></tr>
+<tr><td>اللغة الأجنبية الأولى</td><td>60</td></tr>
+<tr><td>الفيزياء / التاريخ</td><td>60</td></tr>
+<tr><td>الكيمياء / الجغرافيا</td><td>60</td></tr>
+<tr><td>الأحياء (علمي علوم) / الرياضيات (علمي رياضة) / الإحصاء (أدبي)</td><td>60</td></tr>
+<tr><th>المجموع الكلي</th><th>320</th></tr>
+</table></div>
+<p>نسبة النجاح في أي مادة 50% على الأقل. المواد خارج المجموع (التربية الدينية، التربية الوطنية، الاقتصاد والإحصاء لغير الأدبي) نجاح ورسوب فقط.</p>
+</div>
+
+<p class="srcs">المصادر: <a href="https://moe.gov.eg/ar/what-s-on/news/new-old/" rel="noopener">وزارة التربية والتعليم — توزيع درجات وأسئلة الثانوية العامة</a>، <a href="https://www.almasryalyoum.com/news/details/4306500" rel="noopener">المصري اليوم — المجموع الكلي للثانوية العامة 2026: 320 درجة</a>.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p></div></footer>
+<script src="app.js"></script>
+<script>thRender();</script>
+</body>
+</html>
