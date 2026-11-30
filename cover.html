@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطاب تقديم لوظيفة بالعربي والإنجليزي — اعمل Cover Letter جاهز</title>
+<meta name="description" content="اعمل خطاب تقديم لوظيفة (Cover Letter) عربي أو إنجليزي في دقيقة: اكتب بياناتك وانسخه أو احفظه PDF.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>@media print{header.site,footer.site,.panel,.page-title,.lead,.srcs{display:none!important}#out-print{display:block!important}}#out-print{display:none;white-space:pre-wrap;font-size:16px;line-height:2}</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="cv.html">السيرة الذاتية</a><a href="zakat.html">الزكاة</a></nav>
+</div></header>
+<main class="wrap">
+<h1 class="page-title">صانع خطاب التقديم لوظيفة</h1>
+<p class="lead">اكتب بياناتك، والخطاب يتكتب لك جاهز بالعربي أو الإنجليزي. انسخه أو احفظه PDF. بياناتك على جهازك فقط.</p>
+<div class="panel">
+<label for="v-lang">اللغة</label><select id="v-lang" onchange="cvl()"><option value="ar">العربية</option><option value="en">English</option></select>
+<div class="row">
+<div><label>اسمك</label><input id="v-name" oninput="cvl()" placeholder="محمد أحمد"></div>
+<div><label>الوظيفة المطلوبة</label><input id="v-job" oninput="cvl()" placeholder="محاسب"></div>
+</div>
+<div class="row">
+<div><label>الشركة</label><input id="v-co" oninput="cvl()" placeholder="شركة النيل"></div>
+<div><label>سنين الخبرة</label><input id="v-yrs" type="number" oninput="cvl()" value="3"></div>
+</div>
+<label>أهم مهاراتك (بفاصلة)</label><input id="v-sk" oninput="cvl()" placeholder="Excel, محاسبة مالية, تقارير">
+<label>أهم إنجاز بالأرقام (اختياري)</label><input id="v-ach" oninput="cvl()" placeholder="خفضت المصروفات 15%">
+<label>موبايل / إيميل</label><input id="v-ct" oninput="cvl()" placeholder="01xxxxxxxxx - name@mail.com">
+</div>
+<div class="panel"><h2>الخطاب</h2>
+<textarea id="v-out" rows="14"></textarea><br><br>
+<button onclick="navigator.clipboard.writeText(document.getElementById('v-out').value)">نسخ النص</button>
+<button class="btn ghost" onclick="cvp()">حفظ PDF</button>
+<p class="note">في «حفظ PDF» اختار Save as PDF كوجهة في شاشة الطباعة.</p>
+</div>
+<div id="out-print"></div>
+<script>
+function v(i){return document.getElementById(i).value.trim()}
+function cvl(){
+ var en=v('v-lang')==='en',n=v('v-name'),j=v('v-job')||(en?'the position':'الوظيفة'),c=v('v-co'),y=v('v-yrs'),s=v('v-sk'),a=v('v-ach'),t=v('v-ct'),x;
+ if(en){x='Dear Hiring Manager'+(c?' at '+c:'')+',\n\nI am writing to apply for the '+j+' position'+(c?' at '+c:'')+'. I have '+(y||'several')+' years of experience'+(s?' in '+s:'')+'.'+(a?' In my previous role, I '+a+'.':'')+'\n\nI am a reliable, detail-oriented team member who learns fast and delivers on time. I would welcome the chance to discuss how I can contribute to your team.\n\nThank you for your time and consideration.\n\nSincerely,\n'+(n||'Your Name')+(t?'\n'+t:'');}
+ else{x='السادة/ إدارة الموارد البشرية'+(c?' - '+c:'')+' المحترمين\nتحية طيبة وبعد،،،\n\nأتقدم لشغل وظيفة '+j+(c?' لديكم في '+c:'')+'. لدي خبرة '+(y||'عدة')+' سنوات'+(s?' في '+s:'')+'.'+(a?' وفي عملي السابق '+a+'.':'')+'\n\nأتميز بالالتزام والدقة والقدرة على التعلم السريع والعمل ضمن فريق، وأتشرف بإتاحة فرصة لمقابلتي لأوضح كيف أستطيع إضافة قيمة لفريقكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،،،\n'+(n||'اسمك')+(t?'\n'+t:'');}
+ document.getElementById('v-out').value=x;document.getElementById('v-out').dir=en?'ltr':'rtl';
+}
+function cvp(){var p=document.getElementById('out-print');p.dir=document.getElementById('v-out').dir;p.textContent=document.getElementById('v-out').value;window.print()}
+cvl();
+</script>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p></div></footer>
+</body>
+</html>
