@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل تنسيق الجامعات — احسب نسبتك وشوف الحدود الدنيا 2025</title>
+<meta name="description" content="دليل تنسيق الجامعات: احسب نسبتك المئوية من 320، وشوف الحدود الدنيا للكليات في تنسيق 2025 كمرجع استرشادي (طب، صيدلة، هندسة، إعلام، ألسن)، وروابط موقع التنسيق الرسمي.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="thanaweya.html">الثانوية العامة</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">دليل تنسيق الجامعات</h1>
+<p class="lead">التنسيق بيشتغل بالدرجات مش بالنسبة، والحدود الدنيا بتتغير كل سنة حسب الأعداد والأماكن. هنا تحسب نسبتك وتشوف حدود 2025 كمرجع تقريبي.</p>
+
+<div class="panel">
+<h2>احسب نسبتك</h2>
+<label for="ts-score">مجموعك في الثانوية العامة (من 320)</label>
+<input type="number" id="ts-score" min="0" max="320" step="0.5" inputmode="decimal">
+<br>
+<button onclick="tsCalc()">احسب</button>
+<div class="result" id="ts-res">
+<div class="big" id="ts-big"></div>
+<p id="ts-pct"></p>
+</div>
+</div>
+
+<div class="panel">
+<h2>خطوات التنسيق باختصار</h2>
+<ol>
+<li>سجّل على موقع التنسيق الرسمي <a href="https://tansik.digital.gov.eg" rel="noopener">tansik.digital.gov.eg</a> برقم الجلوس والرقم السري.</li>
+<li>رتّب رغباتك (حتى 75 رغبة) من الأعلى للأقل — ترتيبك أنت مهم حتى لو درجاتك عالية.</li>
+<li>الترشيح بيتم حسب مجموعك وترتيب رغباتك والأماكن المتاحة، على مراحل (أولى، تانية، تالتة).</li>
+<li>بعد الترشيح اطبع بطاقة الترشيح وقدّم أوراقك للكلية في المواعيد المعلنة.</li>
+</ol>
+</div>
+
+<div class="panel">
+<h2>الحدود الدنيا في تنسيق 2025 (استرشادي — المرحلة الأولى، النظام الحديث من 320)</h2>
+<label for="ts-q">ابحث في الجدول</label>
+<input type="text" id="ts-q" oninput="tsFilter()" placeholder="مثال: طب، هندسة، إعلام...">
+<br>
+<div class="tbl-wrap"><table class="data" id="ts-table">
+<thead><tr><th>الكلية</th><th>الحد الأدنى 2025</th><th>من 320</th></tr></thead>
+<tbody>
+<tr><td>هندسة بترول وتعدين السويس</td><td>305</td><td>95.3%</td></tr>
+<tr><td>طب القاهرة</td><td>303.5</td><td>94.8%</td></tr>
+<tr><td>طب المنصورة</td><td>303.5</td><td>94.8%</td></tr>
+<tr><td>طب الزقازيق</td><td>303</td><td>94.7%</td></tr>
+<tr><td>طب الإسكندرية</td><td>302.5</td><td>94.5%</td></tr>
+<tr><td>طب عين شمس</td><td>301</td><td>94.1%</td></tr>
+<tr><td>طب حلوان</td><td>300</td><td>93.8%</td></tr>
+<tr><td>طب أسيوط</td><td>298.5</td><td>93.3%</td></tr>
+<tr><td>طب أسنان القاهرة</td><td>297</td><td>92.8%</td></tr>
+<tr><td>طب أسنان عين شمس</td><td>297</td><td>92.8%</td></tr>
+<tr><td>هندسة القاهرة</td><td>296</td><td>92.5%</td></tr>
+<tr><td>صيدلة المنصورة</td><td>296</td><td>92.5%</td></tr>
+<tr><td>هندسة عين شمس</td><td>295</td><td>92.2%</td></tr>
+<tr><td>صيدلة القاهرة</td><td>294.5</td><td>92.0%</td></tr>
+<tr><td>علاج طبيعي القاهرة</td><td>294.5</td><td>92.0%</td></tr>
+<tr><td>هندسة الإسكندرية</td><td>290.5</td><td>90.8%</td></tr>
+<tr><td>هندسة أسيوط</td><td>289</td><td>90.3%</td></tr>
+<tr><td>حاسبات وعلوم البيانات الإسكندرية (رياضة)</td><td>284</td><td>88.8%</td></tr>
+<tr><td>اقتصاد وعلوم سياسية القاهرة (أدبي)</td><td>299.5</td><td>93.6%</td></tr>
+<tr><td>الدراسات الاقتصادية والعلوم السياسية الإسكندرية (أدبي)</td><td>295</td><td>92.2%</td></tr>
+<tr><td>ألسن عين شمس (أدبي)</td><td>292</td><td>91.3%</td></tr>
+<tr><td>إعلام القاهرة (أدبي)</td><td>288.5</td><td>90.2%</td></tr>
+<tr><td>إعلام عين شمس (أدبي)</td><td>285</td><td>89.1%</td></tr>
+<tr><td>آثار القاهرة (أدبي)</td><td>274.5</td><td>85.8%</td></tr>
+</tbody>
+</table></div>
+<p class="note">الأرقام دي لتنسيق 2025 وممكن تتغير كتير في 2026 — استخدمها كإحساس عام بالمستوى مش كوعد. الحدود الرسمية بتنزل على موقع التنسيق بعد كل مرحلة.</p>
+</div>
+
+<p class="srcs">المصادر: <a href="https://tansik.digital.gov.eg/application/Certificates/Thanwy/Limits/LimitA2025.htm" rel="noopener">بوابة الحكومة المصرية — الحدود الدنيا 2025 (أدبي)</a>، <a href="https://gate.ahram.org.eg/News/5259620.aspx" rel="noopener">بوابة الأهرام — الحدود الدنيا للشعب العلمية 2025</a>.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي موقع التنسيق الرسمي.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
