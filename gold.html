@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سعر الذهب اليوم في مصر — عيار 24 و21 و18 والجنيه الذهب</title>
+<meta name="description" content="سعر الذهب اليوم في مصر: عيار 24 و21 و18 و14 والجنيه الذهب والأونصة، محسوب لحظيًا من السعر العالمي وسعر الدولار مع علاوة السوق المحلي القابلة للتعديل.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="dollar.html">الدولار</a><a href="zakat.html">الزكاة</a></nav>
+</div></header>
+<main class="wrap">
+<h1 class="page-title">سعر الذهب اليوم في مصر</h1>
+<p class="lead">أسعار عيارات الذهب والجنيه الذهب بالجنيه المصري، محسوبة من سعر الأونصة العالمي وسعر الدولار مقابل الجنيه لحظة فتح الصفحة.</p>
+<div class="panel">
+<div id="g-status" class="note">جاري التحميل...</div>
+<label for="g-prem">علاوة السوق المحلي (%)</label>
+<input type="number" id="g-prem" value="3" step="0.1" inputmode="decimal" oninput="gRender()">
+<p class="note">السوق المحلي بيبيع عادة بعلاوة فوق السعر العالمي. 3% قيمة تقديرية، وممكن تعدلها عشان تطابق سعر محل الصاغة عندك. الأرقام استرشادية، وسعر الشراء الفعلي عند الصائغ يشمل المصنعية والدمغة.</p>
+<table><thead><tr><th>العيار</th><th>سعر الجرام (جنيه)</th></tr></thead><tbody id="g-rows"></tbody></table>
+</div>
+<div class="panel"><h2>أسئلة سريعة</h2><ul>
+<li>الجنيه الذهب = 8 جرام عيار 21.</li>
+<li>عيار 21 = عيار 24 × 0.875، وعيار 18 = × 0.75، وعيار 14 = × 0.583.</li>
+<li>لحساب زكاة الذهب استخدم <a href="zakat.html">حاسبة الزكاة</a>، وهي بتسحب السعر من نفس المصدر.</li>
+</ul></div>
+<p class="srcs">المصادر: سعر الأونصة من <a href="https://gold-api.com" rel="noopener">gold-api.com</a>، وسعر الدولار من <a href="https://www.exchangerate-api.com" rel="noopener">ExchangeRate-API</a>. الحساب: (سعر الأونصة بالدولار ÷ 31.1035) × سعر الدولار بالجنيه × (1 + العلاوة). مش بديل عن سعر الصاغة الرسمي.</p>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية.</p></div></footer>
+<script src="prices.js"></script>
+<script>
+var M=null;
+function gRender(){
+ if(!M)return;
+ var p=parseFloat(document.getElementById('g-prem').value)||0,g=g24Local(M,p);
+ var rows=[['عيار 24',g],['عيار 21',g*0.875],['عيار 18',g*0.75],['عيار 14',g*0.583],['الجنيه الذهب (8 جرام عيار 21)',g*0.875*8],['أونصة عيار 24 (31.1 جرام)',g*OZ]];
+ document.getElementById('g-rows').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+fmtN(r[1])+'</td></tr>'}).join('');
+ document.getElementById('g-status').textContent='الأونصة '+fmtN(M.usdOz,2)+' دولار · الدولار '+fmtN(M.egp,2)+' جنيه · آخر تحديث للذهب: '+new Date(M.goldAt).toLocaleString('ar-EG');
+}
+loadMarket().then(function(m){M=m;gRender()}).catch(function(){document.getElementById('g-status').textContent='تعذر تحميل الأسعار الآن. حدّث الصفحة بعد قليل.'});
+</script>
+</body>
+</html>
