@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة المعاش — قدّر معاشك وفق قانون التأمينات 148 لسنة 2019</title>
+<meta name="description" content="حاسبة المعاش التقاعدي في مصر: معادلة قانون التأمينات 148/2019 (أجر التسوية × سنوات الاشتراك ÷ المعامل)، بجدول المعاملات الكامل حسب السن، وحد الـ 80% والحد الأدنى.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="zakat.html">الزكاة</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة المعاش (قانون التأمينات 148 لسنة 2019)</h1>
+<p class="lead">المعادلة الرسمية: <strong>المعاش = أجر التسوية × سنوات الاشتراك ÷ المعامل</strong>، بحد أقصى 80% من أجر التسوية. المعامل بيتحدد من الجدول رقم 5 حسب سنك وقت ترك الخدمة.</p>
+
+<div class="panel">
+<div class="row">
+<div><label for="pn-wage">متوسط أجر التسوية الشهري (جنيه)</label><input type="number" id="pn-wage" value="10000" inputmode="decimal"></div>
+<div><label for="pn-years">سنوات الاشتراك في التأمينات</label><input type="number" id="pn-years" value="30" inputmode="decimal"></div>
+</div>
+<div class="row">
+<div><label for="pn-age">سنك عند ترك الخدمة</label><input type="number" id="pn-age" value="60" min="50" max="65"></div>
+<div><label for="pn-cat">فئتك التأمينية</label>
+<select id="pn-cat">
+<option value="60">موظف / عامل (سن الشيخوخة 60)</option>
+<option value="65">صاحب عمل / مهن حرة / عمالة غير منتظمة (سن الشيخوخة 65)</option>
+</select></div>
+</div>
+<p class="note">أجر التسوية مش آخر مرتب: هو متوسط الأجور اللي اتدفعت عنها اشتراكات طول مدة الاشتراك بعد تعديلها بالتضخم. الحد الأقصى لأجر الاشتراك في 2026 حوالي 16,700 جنيه شهريًا.</p>
+<button onclick="pnCalc()">احسب المعاش</button>
+<div class="result" id="pn-res">
+<p>المعاش الشهري التقديري:</p>
+<div class="big" id="pn-big"></div>
+<table><tbody id="pn-rows"></tbody></table>
+</div>
+</div>
+
+<div class="panel">
+<h2>جدول المعاملات (الجدول رقم 5 من القانون)</h2>
+<div class="tbl-wrap"><table class="data">
+<tr><th>السن عند ترك الخدمة</th><th>المعامل (سن الشيخوخة 60)</th><th>المعامل (سن الشيخوخة 65)</th></tr>
+<tr><td>50 أو أقل</td><td>81.8</td><td>150.0</td></tr>
+<tr><td>51</td><td>76.3</td><td>132.4</td></tr>
+<tr><td>52</td><td>71.4</td><td>118.4</td></tr>
+<tr><td>53</td><td>67.2</td><td>107.1</td></tr>
+<tr><td>54</td><td>63.4</td><td>97.8</td></tr>
+<tr><td>55</td><td>60.0</td><td>90.0</td></tr>
+<tr><td>56</td><td>56.3</td><td>81.8</td></tr>
+<tr><td>57</td><td>52.9</td><td>75.0</td></tr>
+<tr><td>58</td><td>50.0</td><td>69.2</td></tr>
+<tr><td>59</td><td>47.4</td><td>64.3</td></tr>
+<tr><td>60</td><td>45.0</td><td>60.0</td></tr>
+<tr><td>61</td><td>—</td><td>56.3</td></tr>
+<tr><td>62</td><td>—</td><td>52.9</td></tr>
+<tr><td>63</td><td>—</td><td>50.0</td></tr>
+<tr><td>64</td><td>—</td><td>47.4</td></tr>
+<tr><td>65</td><td>—</td><td>45.0</td></tr>
+</table></div>
+</div>
+
+<div class="panel">
+<h2>شروط لازم تعرفها</h2>
+<ul>
+<li>استحقاق معاش الشيخوخة: بلوغ السن مع مدة اشتراك فعلية لا تقل عن 180 شهرًا (15 سنة) من يناير 2025، وترتفع تدريجيًا لـ 240 شهرًا في 2030.</li>
+<li>المعاش المبكر: مدة اشتراك فعلية 300 شهر على الأقل، وألا يقل المعاش عن 50% من أجر التسوية ولا عن الحد الأدنى للمعاش (حوالي 1,755 جنيه في 2026).</li>
+<li>في حالات العجز والوفاة بيتطبق معامل سن 60 (45) مع حد أدنى 65% من أجر التسوية.</li>
+<li>سن الشيخوخة هترتفع تدريجيًا من 2032 (61 ثم تدريجيًا حتى 65 في 2040) وفق المادة 41.</li>
+</ul>
+</div>
+
+<p class="srcs">المصادر: <a href="https://npiegypt.com/ar/articles/social-insurance/pension-settlement-end-of-service-insurance-egypt" rel="noopener">شرح تسوية المعاش وفق قانون 148/2019 (NPI)</a>، <a href="https://mashashat.com/eg/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA/%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%85%D9%84-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D9%8A-%D8%AC%D8%AF%D9%88%D9%84/" rel="noopener">جدول المعامل التأميني الكامل (معاشك)</a>. الحاسبة تقديرية؛ القيمة النهائية تحددها الهيئة القومية للتأمين الاجتماعي.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الهيئة القومية للتأمين الاجتماعي.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
