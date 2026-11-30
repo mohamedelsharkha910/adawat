@@ -11,6 +11,7 @@
 .cv-split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:900px){.cv-split{grid-template-columns:1fr}}
 #cv-paper{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;min-height:900px;color:#222}
+@media print{.cv-split{display:block}header.site,footer.site,.noprint,.panel,.page-title,.lead,.srcs,.cv-form{display:none!important}body{background:#fff}main.wrap{max-width:none;padding:0}#cv-paper{border:0;border-radius:0;padding:0;min-height:0}@page{size:A4;margin:14mm}}
 #cv-paper.en{direction:ltr;text-align:left}
 #cv-paper h1{font-size:24px;color:#0e7a5f;margin-bottom:2px}
 #cv-paper .title{font-size:15px;color:#555;margin-bottom:6px}
@@ -76,6 +77,7 @@
 <input id="cv-skills" oninput="cvRender()" placeholder="Excel, محاسبة, إدارة وقت">
 <br>
 <button onclick="cvPdf()">⬇️ تحميل PDF</button>
+<p class="note">هيفتح شاشة الطباعة: اختار «حفظ كـ PDF» (Save as PDF) كوجهة بدل الطابعة، وبكده الخط العربي يطلع سليم.</p>
 </div>
 </div>
 
@@ -86,7 +88,6 @@
 </main>
 
 <footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — مجاني بالكامل.</p></div></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 var cvExpN=0,cvEduN=0;
 function cvAddExp(){
@@ -119,10 +120,7 @@ function cvRender(){
  if(g('cv-skills'))h+='<h2>'+L.sk+'</h2><div class="skillz">'+g('cv-skills')+'</div>';
  p.innerHTML=h;
 }
-function cvPdf(){
- var name=g('cv-name')||'cv';
- html2pdf().set({margin:8,filename:name+'.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4'}}).from(document.getElementById('cv-paper')).save();
-}
+function cvPdf(){window.print()}
 cvAddExp();cvAddEdu();cvRender();
 </script>
 </body>
