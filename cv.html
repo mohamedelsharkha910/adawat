@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صانع السيرة الذاتية — اعمل CV عربي أو إنجليزي وحمّله PDF</title>
+<meta name="description" content="صانع سيرة ذاتية مجاني: اكتب بياناتك بالعربي أو الإنجليزي، شوف المعاينة لحظيًا، وحمّل CV احترافي PDF جاهز للتقديم على الوظايف.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.cv-split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.cv-split{grid-template-columns:1fr}}
+#cv-paper{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;min-height:900px;color:#222}
+#cv-paper.en{direction:ltr;text-align:left}
+#cv-paper h1{font-size:24px;color:#0e7a5f;margin-bottom:2px}
+#cv-paper .title{font-size:15px;color:#555;margin-bottom:6px}
+#cv-paper .contact{font-size:12.5px;color:#666;border-bottom:2px solid #0e7a5f;padding-bottom:8px;margin-bottom:12px}
+#cv-paper h2{font-size:15px;color:#0e7a5f;text-transform:uppercase;border-bottom:1px solid #ddd;padding-bottom:3px;margin:14px 0 6px}
+#cv-paper .item{margin-bottom:8px}
+#cv-paper .item .h{font-weight:700;font-size:13.5px}
+#cv-paper .item .sub{font-size:12px;color:#666}
+#cv-paper .item .d{font-size:12.5px;color:#333}
+#cv-paper p.summary{font-size:12.5px;color:#333}
+#cv-paper .skillz{font-size:12.5px}
+.exp-row,.edu-row{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">صانع السيرة الذاتية</h1>
+<p class="lead">املأ البيانات، شوف المعاينة على طول، وحمّل ملف PDF. بياناتك بتفضل على جهازك ومبتتبعتش لأي مكان.</p>
+
+<div class="panel">
+<label for="cv-lang">لغة السيرة الذاتية</label>
+<select id="cv-lang" onchange="cvRender()">
+<option value="ar">العربية</option>
+<option value="en">English</option>
+</select>
+</div>
+
+<div class="cv-split">
+<div>
+<div class="panel">
+<div class="row">
+<div><label>الاسم بالكامل / Full name</label><input id="cv-name" oninput="cvRender()" placeholder="محمد أحمد"></div>
+<div><label>المسمى الوظيفي / Job title</label><input id="cv-job" oninput="cvRender()" placeholder="محاسب"></div>
+</div>
+<div class="row3">
+<div><label>الموبايل</label><input id="cv-phone" oninput="cvRender()" placeholder="01xxxxxxxxx"></div>
+<div><label>الإيميل</label><input id="cv-mail" oninput="cvRender()" placeholder="name@mail.com"></div>
+<div><label>المدينة</label><input id="cv-city" oninput="cvRender()" placeholder="المنصورة"></div>
+</div>
+<label>نبذة مختصرة / Summary</label>
+<textarea id="cv-summary" rows="3" oninput="cvRender()" placeholder="خبرة 5 سنين في..."></textarea>
+</div>
+
+<div class="panel">
+<h2>الخبرات العملية</h2>
+<div id="cv-exps"></div>
+<button class="btn ghost" onclick="cvAddExp()">+ أضف خبرة</button>
+</div>
+
+<div class="panel">
+<h2>التعليم</h2>
+<div id="cv-edus"></div>
+<button class="btn ghost" onclick="cvAddEdu()">+ أضف مؤهل</button>
+</div>
+
+<div class="panel">
+<label>المهارات (افصل بينها بفاصلة)</label>
+<input id="cv-skills" oninput="cvRender()" placeholder="Excel, محاسبة, إدارة وقت">
+<br>
+<button onclick="cvPdf()">⬇️ تحميل PDF</button>
+</div>
+</div>
+
+<div>
+<div id="cv-paper"></div>
+</div>
+</div>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — مجاني بالكامل.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+var cvExpN=0,cvEduN=0;
+function cvAddExp(){
+ cvExpN++;var d=document.createElement('div');d.className='exp-row';d.id='exp'+cvExpN;
+ d.innerHTML='<div class="row"><div><label>الوظيفة</label><input class="exp-t" oninput="cvRender()"></div><div><label>الشركة</label><input class="exp-c" oninput="cvRender()"></div></div><label>الفترة</label><input class="exp-p" oninput="cvRender()" placeholder="2021 - الآن"><label>وصف مختصر</label><input class="exp-d" oninput="cvRender()">';
+ document.getElementById('cv-exps').appendChild(d);
+}
+function cvAddEdu(){
+ cvEduN++;var d=document.createElement('div');d.className='edu-row';d.id='edu'+cvEduN;
+ d.innerHTML='<div class="row"><div><label>المؤهل</label><input class="edu-t" oninput="cvRender()" placeholder="بكالوريوس تجارة"></div><div><label>الجهة</label><input class="edu-c" oninput="cvRender()" placeholder="جامعة المنصورة"></div></div><label>السنة</label><input class="edu-p" oninput="cvRender()" placeholder="2015">';
+ document.getElementById('cv-edus').appendChild(d);
+}
+function g(id){return document.getElementById(id).value.trim()}
+function list(cls){var a=[];document.querySelectorAll('.'+cls).forEach(function(e){a.push(e.value.trim())});return a}
+function cvRender(){
+ var en=document.getElementById('cv-lang').value==='en';
+ var p=document.getElementById('cv-paper');p.className=en?'en':'';
+ var L=en?{exp:'Work Experience',edu:'Education',sk:'Skills',sum:'Summary'}:{exp:'الخبرات العملية',edu:'التعليم',sk:'المهارات',sum:'نبذة'};
+ var h='<h1>'+(g('cv-name')|| (en?'Your Name':'اسمك'))+'</h1>';
+ h+='<div class="title">'+g('cv-job')+'</div>';
+ var c=[g('cv-phone'),g('cv-mail'),g('cv-city')].filter(Boolean).join(' · ');
+ if(c)h+='<div class="contact">'+c+'</div>';
+ if(g('cv-summary'))h+='<h2>'+L.sum+'</h2><p class="summary">'+g('cv-summary')+'</p>';
+ var ts=list('exp-t'),cs=list('exp-c'),ps=list('exp-p'),ds=list('exp-d'),ex='';
+ for(var i=0;i<ts.length;i++){if(ts[i]||cs[i])ex+='<div class="item"><div class="h">'+ts[i]+'</div><div class="sub">'+cs[i]+(ps[i]?' | '+ps[i]:'')+'</div><div class="d">'+ds[i]+'</div></div>'}
+ if(ex)h+='<h2>'+L.exp+'</h2>'+ex;
+ ts=list('edu-t');cs=list('edu-c');ps=list('edu-p');var ed='';
+ for(i=0;i<ts.length;i++){if(ts[i]||cs[i])ed+='<div class="item"><div class="h">'+ts[i]+'</div><div class="sub">'+cs[i]+(ps[i]?' | '+ps[i]:'')+'</div></div>'}
+ if(ed)h+='<h2>'+L.edu+'</h2>'+ed;
+ if(g('cv-skills'))h+='<h2>'+L.sk+'</h2><div class="skillz">'+g('cv-skills')+'</div>';
+ p.innerHTML=h;
+}
+function cvPdf(){
+ var name=g('cv-name')||'cv';
+ html2pdf().set({margin:8,filename:name+'.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4'}}).from(document.getElementById('cv-paper')).save();
+}
+cvAddExp();cvAddEdu();cvRender();
+</script>
+</body>
+</html>
