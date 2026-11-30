@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الشهادة الإعدادية — احسب مجموعك من 560 والنسبة المئوية</title>
+<meta name="description" content="حاسبة مجموع الشهادة الإعدادية: أدخل درجاتك في مواد الترم الأول والتاني (عربي 80، إنجليزي 60، رياضيات 60، علوم 40، دراسات 40) واحسب مجموعك من 560 ونسبتك المئوية.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="thanaweya.html">الثانوية العامة</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة الشهادة الإعدادية</h1>
+<p class="lead">مجموع الترم الواحد 280 درجة، ومجموع العام 560 درجة. نسبة النجاح 50% يعني 140 درجة على الأقل في الترم.</p>
+
+<div class="panel">
+<h2>الفصل الدراسي الأول</h2>
+<div id="ed-subs1"></div>
+</div>
+<div class="panel">
+<h2>الفصل الدراسي الثاني</h2>
+<div id="ed-subs2"></div>
+<br>
+<button onclick="edCalc()">احسب المجموع</button>
+<div class="result" id="ed-res">
+<div class="big" id="ed-big"></div>
+<p id="ed-pct"></p>
+<table><tbody id="ed-rows"></tbody></table>
+</div>
+</div>
+
+<div class="panel">
+<h2>توزيع درجات الشهادة الإعدادية (لكل ترم)</h2>
+<div class="tbl-wrap"><table class="data">
+<tr><th>المادة</th><th>الدرجة النهائية</th></tr>
+<tr><td>اللغة العربية والخط العربي</td><td>80</td></tr>
+<tr><td>الرياضيات</td><td>60</td></tr>
+<tr><td>اللغة الإنجليزية</td><td>60</td></tr>
+<tr><td>العلوم</td><td>40</td></tr>
+<tr><td>الدراسات الاجتماعية</td><td>40</td></tr>
+<tr><th>مجموع الترم</th><th>280</th></tr>
+</table></div>
+<p>مواد التربية الدينية والتربية الفنية والحاسب الآلي نجاح ورسوب ولا تُضاف للمجموع.</p>
+</div>
+
+<p class="srcs">المصدر: <a href="https://www.alwafd.news/5575932" rel="noopener">الوفد — توزيع درجات مواد الشهادة الإعدادية وفق وزارة التربية والتعليم</a>.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p></div></footer>
+<script src="app.js"></script>
+<script>edRender();</script>
+</body>
+</html>
