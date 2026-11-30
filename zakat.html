@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الزكاة — احسب زكاة مالك وذهبك بالنصاب الحالي</title>
+<meta name="description" content="حاسبة الزكاة: النصاب 85 جرام ذهب عيار 24 بسعر اليوم، أدخل أموالك وذهبك واعرف هل بلغت النصاب وقيمة الزكاة الواجبة 2.5% (ربع العشر).">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="pension.html">المعاش</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة الزكاة</h1>
+<p class="lead">زكاة المال 2.5% (ربع العشر) على المال الذي بلغ النصاب وحال عليه الحول (سنة هجرية كاملة). النصاب = قيمة 85 جرام من الذهب عيار 24.</p>
+
+<div class="panel">
+<label for="zk-price">سعر جرام الذهب عيار 24 اليوم (جنيه)</label>
+<input type="number" id="zk-price" value="6634" inputmode="decimal">
+<p class="note">السعر المكتوب آخر تحديث 30 نوفمبر 2026 (حوالي 6,634 جنيه للجرام عيار 24). حدّثه بسعر يوم إخراج الزكاة عشان الحساب يطلع مظبوط.</p>
+<div class="row3">
+<div><label for="zk-cash">كاش وتحت الطلب (جنيه)</label><input type="number" id="zk-cash" value="0" inputmode="decimal"></div>
+<div><label for="zk-bank">أرصدة بنكية وودائع (جنيه)</label><input type="number" id="zk-bank" value="0" inputmode="decimal"></div>
+<div><label for="zk-due">فلوس ليك عند الناس هتُسدد (جنيه)</label><input type="number" id="zk-due" value="0" inputmode="decimal"></div>
+</div>
+<div class="row">
+<div><label for="zk-gold">ذهب تملكه (جرام عيار 24 أو ما يعادله)</label><input type="number" id="zk-gold" value="0" inputmode="decimal"></div>
+<div><label for="zk-debts">ديون عليك مستحقة السداد (جنيه)</label><input type="number" id="zk-debts" value="0" inputmode="decimal"></div>
+</div>
+<br>
+<button onclick="zkCalc()">احسب الزكاة</button>
+<div class="result" id="zk-res">
+<p>الزكاة الواجبة (2.5%):</p>
+<div class="big" id="zk-big"></div>
+<table><tbody id="zk-rows"></tbody></table>
+</div>
+</div>
+
+<div class="panel">
+<h2>قواعد سريعة في زكاة المال</h2>
+<ul>
+<li>النصاب: ما يعادل 85 جرامًا من الذهب الخالص (عيار 24) — بالسعر المدخل أعلاه يكون حوالي <strong>563,890 جنيه</strong>.</li>
+<li>المقدار: 2.5% من إجمالي المال الزكوي بعد خصم الديون المستحقة.</li>
+<li>الشرط: مرور سنة هجرية كاملة (الحَوَل) والمال فائض عن الحاجات الأساسية.</li>
+<li>الذهب المعدّ للادخار أو الاستثمار تجب فيه الزكاة؛ وحلي المرأة المعدّ للاستعمال فيه خلاف فقهي — الأحوط إخراج زكاته، وراجع دار الإفتاء.</li>
+<li>لو عندك عيار 21 أو 18: حوّله لما يعادل عيار 24 (عيار 21 × 0.875، عيار 18 × 0.75).</li>
+</ul>
+</div>
+
+<p class="srcs">المرجع الفقهي: <a href="https://www.dar-alifta.org" rel="noopener">دار الإفتاء المصرية</a>. سعر الذهب الافتراضي من نشرة أسعار 30 نوفمبر 2026. الحاسبة استرشادية وللفتوى راجع دار الإفتاء.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
