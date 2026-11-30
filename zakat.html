@@ -56,5 +56,9 @@
 
 <footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p></div></footer>
 <script src="app.js"></script>
+<script src="prices.js"></script>
+<script>
+loadMarket().then(function(m){var g=Math.round(g24Local(m));var e=document.getElementById('zk-price');if(e){e.value=g;var n=e.parentNode.querySelector('.note');if(n)n.textContent='السعر اتحدّث تلقائيًا من السعر العالمي وسعر الدولار (تقدير لعيار 24 مع علاوة سوق 3%، حوالي '+fmtN(g)+' جنيه للجرام، آخر تحديث '+new Date(m.goldAt).toLocaleString('ar-EG')+'). عدّله بسعر الصاغة عندك لو مختلف. التفاصيل في صفحة سعر الذهب.';}}).catch(function(){});
+</script>
 </body>
 </html>
