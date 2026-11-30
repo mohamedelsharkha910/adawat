@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سعر الدولار اليوم مقابل الجنيه المصري وأسعار العملات</title>
+<meta name="description" content="سعر الدولار واليورو والجنيه الإسترليني والريال السعودي والدرهم والدينار الكويتي مقابل الجنيه المصري، مع محوّل عملات سريع. أسعار متوسطة معلنة يوميًا.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="gold.html">الذهب</a><a href="shahadat.html">الشهادات</a></nav>
+</div></header>
+<main class="wrap">
+<h1 class="page-title">سعر الدولار وأسعار العملات اليوم</h1>
+<p class="lead">أسعار العملات الرئيسية مقابل الجنيه المصري، ومحوّل سريع بين أي عملتين.</p>
+<div class="panel">
+<div id="d-status" class="note">جاري التحميل...</div>
+<table><thead><tr><th>العملة</th><th>تساوي بالجنيه</th></tr></thead><tbody id="d-rows"></tbody></table>
+<p class="note">دي أسعار متوسطة من مصدر دولي بتتحدث مرة يوميًا. أسعار البنوك ومكاتب الصرافة بتختلف قليلًا (شراء وبيع)، فراجع بنكك قبل أي معاملة.</p>
+</div>
+<div class="panel"><h2>محوّل العملات</h2>
+<div class="row3">
+<div><label for="d-amt">المبلغ</label><input type="number" id="d-amt" value="100" inputmode="decimal" oninput="dConv()"></div>
+<div><label for="d-from">من</label><select id="d-from" onchange="dConv()"></select></div>
+<div><label for="d-to">إلى</label><select id="d-to" onchange="dConv()"></select></div>
+</div>
+<div class="result" style="display:block"><div class="big" id="d-out"></div></div>
+</div>
+<p class="srcs">المصدر: <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>. استرشادي وليس سعر بنك.</p>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية.</p></div></footer>
+<script src="prices.js"></script>
+<script>
+var M=null,CUR=[['USD','دولار أمريكي'],['EUR','يورو'],['GBP','جنيه إسترليني'],['SAR','ريال سعودي'],['AED','درهم إماراتي'],['KWD','دينار كويتي'],['EGP','جنيه مصري']];
+function dConv(){
+ if(!M)return;var a=parseFloat(document.getElementById('d-amt').value)||0,f=document.getElementById('d-from').value,t=document.getElementById('d-to').value;
+ document.getElementById('d-out').textContent=fmtN(a/M.rates[f]*M.rates[t],2)+' '+t;
+}
+function init(m){
+ M=m;var r=m.rates;
+ document.getElementById('d-rows').innerHTML=CUR.filter(function(c){return c[0]!=='EGP'}).map(function(c){return '<tr><td>1 '+c[1]+' ('+c[0]+')</td><td>'+fmtN(r.EGP/r[c[0]],2)+' جنيه</td></tr>'}).join('');
+ var o=CUR.map(function(c){return '<option value="'+c[0]+'">'+c[1]+' ('+c[0]+')</option>'}).join('');
+ document.getElementById('d-from').innerHTML=o;document.getElementById('d-to').innerHTML=o;
+ document.getElementById('d-to').value='EGP';
+ document.getElementById('d-status').textContent='آخر تحديث للأسعار: '+new Date(m.fxAt).toLocaleString('ar-EG');
+ dConv();
+}
+loadMarket().then(init).catch(function(){document.getElementById('d-status').textContent='تعذر تحميل الأسعار الآن. حدّث الصفحة بعد قليل.'});
+</script>
+</body>
+</html>
