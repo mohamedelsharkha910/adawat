@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دليل تنسيق الجامعات — احسب نسبتك وشوف الحدود الدنيا 2025</title>
-<meta name="description" content="دليل تنسيق الجامعات: احسب نسبتك المئوية من 320، وشوف الحدود الدنيا للكليات في تنسيق 2025 كمرجع استرشادي (طب، صيدلة، هندسة، إعلام، ألسن)، وروابط موقع التنسيق الرسمي.">
+<title>دليل تنسيق الجامعات 2026 — احسب نسبتك وشوف الحدود الدنيا</title>
+<meta name="description" content="دليل تنسيق الجامعات: احسب نسبتك المئوية من 320، وشوف الحدود الدنيا الرسمية لتنسيق 2026 (النظام الحديث من 320 والقديم من 410) للكليات: طب، صيدلة، هندسة، حاسبات، إعلام، ألسن، تجارة، وروابط موقع التنسيق الرسمي.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578801043350770" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -16,12 +17,13 @@
 
 <main class="wrap">
 <h1 class="page-title">دليل تنسيق الجامعات</h1>
-<p class="lead">التنسيق بيشتغل بالدرجات مش بالنسبة، والحدود الدنيا بتتغير كل سنة حسب الأعداد والأماكن. هنا تحسب نسبتك وتشوف حدود 2025 كمرجع تقريبي.</p>
+<p class="lead">التنسيق بيشتغل بالدرجات مش بالنسبة، والحدود الدنيا بتتغير كل سنة حسب الأعداد والأماكن. هنا تحسب نسبتك وتشوف الحدود الدنيا الرسمية لتنسيق 2026 (النظامين الحديث والقديم)، ومعاها أرشيف 2025 للمقارنة.</p>
 
 <div class="panel">
 <h2>احسب نسبتك</h2>
 <label for="ts-score">مجموعك في الثانوية العامة (من 320)</label>
 <input type="number" id="ts-score" min="0" max="320" step="0.5" inputmode="decimal">
+<p class="note">الحاسبة دي للنظام الحديث (من 320). لو مجموعك من 410 (النظام القديم) اقسم مجموعك على 410 واضرب في 100.</p>
 <br>
 <button onclick="tsCalc()">احسب</button>
 <div class="result" id="ts-res">
@@ -41,10 +43,73 @@
 </div>
 
 <div class="panel">
-<h2>الحدود الدنيا في تنسيق 2025 (استرشادي — المرحلة الأولى، النظام الحديث من 320)</h2>
-<label for="ts-q">ابحث في الجدول</label>
+<h2>الحدود الدنيا لتنسيق 2026 (رسمي — وزارة التعليم العالي)</h2>
+<p class="note">الأرقام دي منشورة رسميًا على موقع التنسيق الحكومي لتنسيق 2026. في 2026 فيه نظامين: <strong>النظام الحديث</strong> (المجموع من 320) و<strong>النظام القديم</strong> (المجموع من 410)، ولكل نظام جدول لوحده. الحدود بتنزل مرحلة مرحلة، فلو مرحلتك لسه ما نزلتش ارجع للموقع الرسمي.</p>
+<label for="ts-q">ابحث في الجداول</label>
 <input type="text" id="ts-q" oninput="tsFilter()" placeholder="مثال: طب، هندسة، إعلام...">
 <br>
+
+<h3>الشعبة العلمية — النظام الحديث (من 320)</h3>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>الكلية</th><th>الحد الأدنى 2026</th><th>النسبة</th></tr></thead>
+<tbody>
+<tr><td>طب المنصورة</td><td>309</td><td>96.6%</td></tr>
+<tr><td>طب الإسكندرية</td><td>308.5</td><td>96.4%</td></tr>
+<tr><td>طب القاهرة</td><td>308</td><td>96.2%</td></tr>
+<tr><td>طب الزقازيق</td><td>308</td><td>96.2%</td></tr>
+<tr><td>طب دمياط</td><td>307.5</td><td>96.1%</td></tr>
+<tr><td>طب أسنان المنصورة</td><td>300.5</td><td>93.9%</td></tr>
+<tr><td>طب أسنان طنطا</td><td>300</td><td>93.8%</td></tr>
+<tr><td>طب أسنان كفر الشيخ</td><td>300</td><td>93.8%</td></tr>
+<tr><td>صيدلة المنصورة</td><td>298</td><td>93.1%</td></tr>
+<tr><td>صيدلة سوهاج</td><td>297.5</td><td>93.0%</td></tr>
+<tr><td>صيدلة قناة السويس بالإسماعيلية</td><td>297</td><td>92.8%</td></tr>
+<tr><td>علاج طبيعي كفر الشيخ</td><td>297.5</td><td>93.0%</td></tr>
+<tr><td>علاج طبيعي بورسعيد</td><td>297</td><td>92.8%</td></tr>
+<tr><td>هندسة بترول و تعدين السويس</td><td>302</td><td>94.4%</td></tr>
+<tr><td>هندسة إلكترونية المنوفية بمنوف</td><td>291</td><td>90.9%</td></tr>
+<tr><td>هندسة المنصورة</td><td>290.5</td><td>90.8%</td></tr>
+<tr><td>هندسة قناة السويس بالإسماعيلية</td><td>290</td><td>90.6%</td></tr>
+<tr><td>حاسبات ومعلومات سوهاج علوم</td><td>292.5</td><td>91.4%</td></tr>
+<tr><td>حاسبات ومعلومات قنا علوم</td><td>289.5</td><td>90.5%</td></tr>
+<tr><td>تمريض المنصورة</td><td>280</td><td>87.5%</td></tr>
+<tr><td>طب بيطري المنصورة</td><td>287</td><td>89.7%</td></tr>
+</tbody></table></div>
+
+<h3>الشعبة الأدبية — النظام الحديث (من 320)</h3>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>الكلية</th><th>الحد الأدنى 2026</th><th>النسبة</th></tr></thead>
+<tbody>
+<tr><td>اقتصاد و علوم سياسية القاهرة</td><td>299</td><td>93.4%</td></tr>
+<tr><td>سياسة واقتصاد السويس</td><td>288.5</td><td>90.2%</td></tr>
+<tr><td>ألسن كفر الشيخ</td><td>299</td><td>93.4%</td></tr>
+<tr><td>ألسن عين شمس</td><td>292</td><td>91.2%</td></tr>
+<tr><td>إعلام القاهرة</td><td>289</td><td>90.3%</td></tr>
+<tr><td>إعلام عين شمس</td><td>286</td><td>89.4%</td></tr>
+<tr><td>آثار القاهرة</td><td>273</td><td>85.3%</td></tr>
+<tr><td>حقوق بور سعيد</td><td>271.5</td><td>84.8%</td></tr>
+<tr><td>تجارة القاهرة</td><td>253</td><td>79.1%</td></tr>
+<tr><td>تجارة الإسكندرية</td><td>251</td><td>78.4%</td></tr>
+</tbody></table></div>
+
+<h3>الشعبة الأدبية — النظام القديم (من 410)</h3>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>الكلية</th><th>الحد الأدنى 2026</th><th>النسبة</th></tr></thead>
+<tbody>
+<tr><td>اقتصاد و علوم سياسية القاهرة</td><td>348</td><td>84.9%</td></tr>
+<tr><td>ألسن الفيوم</td><td>340.3</td><td>83.0%</td></tr>
+<tr><td>ألسن الغردقة</td><td>340.3</td><td>83.0%</td></tr>
+<tr><td>إعلام القاهرة</td><td>333.3</td><td>81.3%</td></tr>
+<tr><td>إعلام بني سويف</td><td>333.3</td><td>81.3%</td></tr>
+<tr><td>آثار القاهرة</td><td>322</td><td>78.5%</td></tr>
+<tr><td>تجارة أسوان</td><td>278.5</td><td>67.9%</td></tr>
+<tr><td>تجارة العريش</td><td>278.5</td><td>67.9%</td></tr>
+<tr><td>فنون جميلة (فنون) أسيوط</td><td>282.5</td><td>68.9%</td></tr>
+</tbody></table></div>
+</div>
+<div class="panel">
+<h2>أرشيف: الحدود الدنيا لتنسيق 2025 (تاريخي)</h2>
+<p class="note">الجدول ده لتنسيق 2025 وسايبينه للمقارنة بس — الحدود بتتغير كل سنة، فمتعتمدش عليه في 2026. الأرقام الرسمية لـ2026 فوق.</p>
 <div class="tbl-wrap"><table class="data" id="ts-table">
 <thead><tr><th>الكلية</th><th>الحد الأدنى 2025</th><th>من 320</th></tr></thead>
 <tbody>
@@ -72,15 +137,13 @@
 <tr><td>إعلام القاهرة (أدبي)</td><td>288.5</td><td>90.2%</td></tr>
 <tr><td>إعلام عين شمس (أدبي)</td><td>285</td><td>89.1%</td></tr>
 <tr><td>آثار القاهرة (أدبي)</td><td>274.5</td><td>85.8%</td></tr>
-</tbody>
-</table></div>
-<p class="note">الأرقام دي لتنسيق 2025 وممكن تتغير كتير في 2026 — استخدمها كإحساس عام بالمستوى مش كوعد. الحدود الرسمية بتنزل على موقع التنسيق بعد كل مرحلة.</p>
+</tbody></table></div>
 </div>
 
-<p class="srcs">المصادر: <a href="https://tansik.digital.gov.eg/application/Certificates/Thanwy/Limits/LimitA2025.htm" rel="noopener">بوابة الحكومة المصرية — الحدود الدنيا 2025 (أدبي)</a>، <a href="https://gate.ahram.org.eg/News/5259620.aspx" rel="noopener">بوابة الأهرام — الحدود الدنيا للشعب العلمية 2025</a>.</p>
+<p class="srcs">المصادر: <a href="https://tansik.digital.gov.eg/application/Certificates/Thanwy/Limits/LimitE2026.htm" rel="noopener">بوابة الحكومة المصرية — الحدود الدنيا 2026، الشعبة العلمية (النظام الحديث)</a>، <a href="https://tansik.digital.gov.eg/application/Certificates/Thanwy/Limits/LimitA2026.htm" rel="noopener">الشعبة الأدبية (النظام الحديث)</a>، <a href="https://tansik.digital.gov.eg/application/Certificates/Thanwy/Limits/LimitAO2026.htm" rel="noopener">الشعبة الأدبية (النظام القديم)</a>، وأرشيف 2025: <a href="https://tansik.digital.gov.eg/application/Certificates/Thanwy/Limits/LimitA2025.htm" rel="noopener">الحدود الدنيا 2025 (أدبي)</a> و<a href="https://gate.ahram.org.eg/News/5259620.aspx" rel="noopener">بوابة الأهرام — الشعب العلمية 2025</a>.</p>
 </main>
 
-<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي موقع التنسيق الرسمي.</p></div></footer>
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي موقع التنسيق الرسمي.</p><p class="copy" style="opacity:.8;font-size:.85rem;margin:.4rem 0 0">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
 <script src="app.js"></script>
 </body>
 </html>
