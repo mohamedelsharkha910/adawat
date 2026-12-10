@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فيديو من الصور — سلايدات جاهزة للريلز</title>
+<meta name="description" content="اعمل فيديو سلايدات ٩:١٦ من صورك مع لافتات عربية وموسيقى، من غير رفع ومن غير حساب ومن غير علامة مائية.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#111;color:#eee;padding:12px;max-width:760px;margin-inline:auto}
+h1{font-size:20px;margin:6px 0 12px}
+h3{font-size:15px;margin:4px 0 10px}
+.card{background:#1d1d22;border-radius:12px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:13px;color:#aaa;margin:8px 0 4px}
+input,select,button{font:inherit;border-radius:8px;border:1px solid #444;background:#2a2a31;color:#eee;padding:9px}
+input[type=text],input[type=number],select{width:100%}
+input[type=file]{width:100%;font-size:13px}
+button{cursor:pointer;background:#2f6fed;border:0;font-weight:600}
+button.sec{background:#3a3a44}
+button:disabled{opacity:.45}
+canvas{width:100%;background:#000;border-radius:8px;display:block;aspect-ratio:9/16;max-height:62vh;object-fit:contain}
+.row{display:flex;gap:8px}.row>*{flex:1}
+#st{font-size:13px;color:#9fd;margin:8px 0 0;line-height:1.6}
+#bar{height:8px;background:#333;border-radius:4px;overflow:hidden;margin-top:8px;display:none}
+#bar i{display:block;height:100%;width:0;background:#2f6fed;transition:width .2s}
+.item{display:flex;gap:8px;align-items:flex-start;background:#23232a;border-radius:10px;padding:8px;margin-bottom:8px}
+.item img{width:52px;height:92px;object-fit:cover;border-radius:6px;flex:none;background:#000}
+.item .m{flex:1;min-width:0}
+.item .m input,.item .m select{padding:7px;font-size:14px}
+.ctl{display:flex;flex-direction:column;gap:6px;flex:none}
+.ctl button{width:34px;height:34px;padding:0;font-size:15px;line-height:1;background:#3a3a44}
+.ctl button.d{background:#5a2a2a}
+.two{display:flex;gap:8px;margin-top:6px}.two>*{flex:1}
+#stats{display:none}#stats b{font-size:22px}
+.note{font-size:12px;color:#888;line-height:1.6}
+#list:empty{display:none}
+.tag{display:inline-block;background:#2f6fed22;color:#8fb6ff;border-radius:6px;padding:2px 7px;font-size:11px;margin-inline-start:6px}
+</style></head><body>
+<div style="display:flex;justify-content:space-between;align-items:center"><h1>🎬 <span data-en="Video from images">فيديو من الصور</span></h1><button class="sec" id="lg" style="flex:none;padding:6px 14px">English</button></div>
+
+<div class="card">
+<label data-en="1) Choose images from your phone (you can pick more than one)">١) اختار الصور من تليفونك (تقدر تختار أكتر من صورة)</label>
+<input type="file" id="f" accept="image/*" multiple>
+<p id="st">اختار صورة أو أكتر، والصور مش بتترفع لأي سيرفر.</p>
+</div>
+
+<div class="card" id="lc" style="display:none">
+<h3><span data-en="2) Order, caption and duration">٢) الترتيب واللافتة والمدة</span></h3>
+<div id="list"></div>
+<div class="two">
+<div><label data-en="Set all durations to (seconds)">خلي مدة كل الصور (ثواني)</label><input type="number" id="ad" value="3" min="1" max="20" step="0.5" inputmode="decimal"></div>
+<div style="display:flex;align-items:flex-end"><button class="sec" id="ap" style="width:100%"><span data-en="Apply to all">طبّق على الكل</span></button></div>
+</div>
+<p class="note" data-en="Use the arrows to reorder, the X to remove. Every caption is optional.">استخدم الأسهم للترتيب، و× للحذف. اللافتة اختيارية لكل صورة.</p>
+</div>
+
+<div class="card">
+<h3><span data-en="3) Settings">٣) الإعدادات</span></h3>
+<div class="row">
+<div><label data-en="Shape">الشكل</label><select id="fmt"><option value="916" data-en="Vertical 9:16 (Reels/Shorts)">طولي ٩:١٦ (ريلز/شورتس)</option><option value="169" data-en="Wide 16:9 (YouTube)">عريض ١٦:٩ (يوتيوب)</option></select></div>
+<div><label data-en="Quality">الجودة</label><select id="q"><option value="720" data-en="720p (faster)">720p (أسرع)</option><option value="1080" data-en="1080p (sharper)">1080p (أوضح)</option></select></div>
+</div>
+<label data-en="Caption style">شكل اللافتة</label>
+<select id="sty"><option value="gold" data-en="Gold outlined (like the video)">ذهبي بحواف (زي الفيديو)</option><option value="band" data-en="Dark band behind the text">باند غامق ورا النص</option><option value="white" data-en="White outlined">أبيض بحواف سودا</option></select>
+<label data-en="Music (optional)">موسيقى (اختياري)</label>
+<input type="file" id="m" accept="audio/*">
+<p class="note" id="mn" data-en="No music, or pick a song from your phone. It repeats to fill the video and fades at the end.">من غير موسيقى، أو اختار أغنية من تليفونك. بتتكرر لحد آخر الفيديو وبتهدى في الآخر.</p>
+</div>
+
+<div class="card" id="ed" style="display:none">
+<h3><span data-en="4) Preview and export">٤) شوف وصدّر</span></h3>
+<canvas id="cv"></canvas>
+<div id="bar"><i></i></div>
+<div class="two">
+<button class="sec" id="pv">▶ <span data-en="Preview">شوف</span></button>
+<button class="sec" id="stop">⏹ <span data-en="Stop">وقف</span></button>
+</div>
+<div class="two"><button id="ex">💾 <span data-en="Export video">صدّر الفيديو</span></button></div>
+<p id="out"></p>
+<p class="note" data-en="Everything runs on your phone: no upload, no account, no watermark, no payment. Export runs at playback speed (a 15-second video takes about 15 seconds). Keep this page open and the screen on until the export finishes.">كل حاجة بتتم على تليفونك: مفيش رفع، مفيش حساب، مفيش علامة مائية، ومفيش أي دفع. التصدير بيتم بسرعة التشغيل (فيديو ١٥ ثانية = حوالي ١٥ ثانية). سيب الصفحة مفتوحة والشاشة شغالة لحد ما التصدير يخلص.</p>
+</div>
+
+<div class="card" id="stats"><h3><span data-en="Stats (you only)">إحصائيات (ليك انت بس)</span></h3><p><span data-en="Visits:">زيارات:</span> <b id="s1">-</b> | <span data-en="Unique:">زوار مختلفين:</span> <b id="s2">-</b> | <span data-en="Videos exported:">فيديوهات اتصدرت:</span> <b id="s3">-</b></p><div id="det" dir="ltr" style="font-size:13px"></div><p class="note">أرقام مجمعة ومجهولة.</p></div>
+
+<p style="text-align:center;font-size:12px;color:#777">© 2026 أبو قاسم، جميع الحقوق محفوظة</p>
+<p style="text-align:center"><a id="sl" href="#" style="color:#555;font-size:12px">.</a></p>
+<script>
+const $=id=>document.getElementById(id);
+const NS='adawat-sl-7f3c9d2a41b8',AB='https://abacus.jasoncameron.dev/',HASH='15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225';
+const hit=k=>fetch(AB+'hit/'+NS+'/'+k).then(r=>r.json()).catch(()=>{});
+const get=k=>fetch(AB+'get/'+NS+'/'+k).then(r=>r.json()).then(j=>j.value||0).catch(()=>0);
+const KEYS=['visits','unique','exports','act_load','act_export','act_music','act_lang','fmt_916','fmt_169'];
+(function(){let ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+ let src='direct';const r=(ref||'').toLowerCase();
+ if(r){src=/facebook|fb\./.test(r)?'facebook':/instagram/.test(r)?'instagram':/tiktok/.test(r)?'tiktok':/whatsapp|wa\.me/.test(r)?'whatsapp':/youtube|youtu\.be/.test(r)?'youtube':/twitter|x\.com/.test(r)?'twitter':/google|bing|duckduckgo/.test(r)?'google':'other'}
+ window.SV_SRC=src;hit('src_'+src);hit(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'dev_mobile':'dev_desktop');
+ hit('visits');hit('act_load');try{if(!localStorage.svu){localStorage.svu=1;hit('unique')}}catch(e){}})();
+const act=k=>{if(!window.__a)window.__a={};if(!window.__a[k]){window.__a[k]=1;hit('act_'+k)}};
+$('sl').onclick=async e=>{e.preventDefault();const p=prompt('كلمة السر');if(!p)return;
+ const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(h!==HASH){alert('غلط');return}
+ $('stats').style.display='block';
+ $('s1').textContent=await get('visits');$('s2').textContent=await get('unique');$('s3').textContent=await get('exports');
+ const out=[];for(const k of [...new Set(KEYS)].filter(k=>!['visits','unique','exports'].includes(k))){const v=await get(k);if(v)out.push([k,v]);await new Promise(r=>setTimeout(r,200))}
+ const L={src:'المصدر / Source',act:'أفعال / Actions',fmt:'شكل / Format'};
+ $('det').innerHTML=out.map(([k,v])=>{const i=k.indexOf('_');return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:4px 0"><span>'+(L[k.slice(0,i)]||k.slice(0,i))+': '+k.slice(i+1)+'</span><b style="font-size:15px">'+v+'</b></div>'}).join('')};
+
+let slides=[],fmt='916',q=720,sty='gold',musicBuf=null,busy=false,lang='ar';
+try{lang=localStorage.svl||'ar'}catch(e){}
+const T=(ar,en)=>lang==='en'?en:ar;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function loadImg(file){return new Promise((res,rej)=>{const im=new Image();
+ im.onload=()=>{const m=Math.max(im.naturalWidth,im.naturalHeight),k=m>1440?1440/m:1;
+  const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c)};
+ im.onerror=()=>rej(new Error('img'));im.src=URL.createObjectURL(file)})}
+$('f').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;
+ $('st').textContent=T('بيحمّل الصور...','Loading images...');
+ for(const f of files){try{const c=await loadImg(f);slides.push({src:c,cap:'',pos:'top',dur:Math.min(20,Math.max(1,parseFloat($('ad').value)||3)),thumb:URL.createObjectURL(f)})}catch(err){}}
+ $('f').value='';$('lc').style.display='block';$('ed').style.display='block';
+ renderList();fitCanvas();drawStill();
+ $('st').textContent=T('تم. '+slides.length+' صورة جاهزة.','Done. '+slides.length+' images ready.');};
+const PL=(ar,en)=>lang==='en'?en:ar;
+function renderList(){$('list').innerHTML=slides.map((s,i)=>'<div class="item" data-i="'+i+'">'+
+ '<img src="'+s.thumb+'" alt="">'+
+ '<div class="m"><input type="text" class="cap" maxlength="80" placeholder="'+PL('اللافتة (اختياري)','Caption (optional)')+'" value="'+esc(s.cap)+'">'+
+ '<div class="two"><select class="pos"><option value="top"'+P(s.pos,'top')+'>'+PL('فوق','Top')+'</option><option value="center"'+P(s.pos,'center')+'>'+PL('وسط','Middle')+'</option><option value="bottom"'+P(s.pos,'bottom')+'>'+PL('تحت','Bottom')+'</option></select>'+
+ '<input type="number" class="dur" value="'+s.dur+'" min="1" max="20" step="0.5" inputmode="decimal" title="'+PL('المدة بالثواني','Seconds')+'"></div></div>'+
+ '<div class="ctl"><button class="u" title="'+PL('فوق','Up')+'">↑</button><button class="dn" title="'+PL('تحت','Down')+'">↓</button><button class="d" title="'+PL('حذف','Delete')+'">×</button></div></div>').join('');}
+const P=(a,b)=>a===b?' selected':'';
+let dt=0;
+$('list').addEventListener('input',e=>{const it=e.target.closest('.item');if(!it)return;const s=slides[+it.dataset.i];if(!s)return;
+ if(e.target.classList.contains('cap')){s.cap=e.target.value;clearTimeout(dt);dt=setTimeout(drawStill,120)}
+ else if(e.target.classList.contains('dur')){const v=parseFloat(e.target.value);if(v>0)s.dur=Math.min(20,Math.max(1,v))}});
+$('list').addEventListener('change',e=>{const it=e.target.closest('.item');if(!it)return;const s=slides[+it.dataset.i];if(!s)return;
+ if(e.target.classList.contains('pos')){s.pos=e.target.value;drawStill()}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.item').dataset.i;
+ if(b.classList.contains('u')&&i>0){const t=slides[i-1];slides[i-1]=slides[i];slides[i]=t}
+ else if(b.classList.contains('dn')&&i<slides.length-1){const t=slides[i+1];slides[i+1]=slides[i];slides[i]=t}
+ else if(b.classList.contains('d')){slides.splice(i,1)}
+ renderList();drawStill();});
+$('ap').onclick=()=>{const v=Math.min(20,Math.max(1,parseFloat($('ad').value)||3));slides.forEach(s=>s.dur=v);renderList();drawStill()};
+$('m').onchange=async e=>{const f=e.target.files[0];musicBuf=null;
+ if(!f){$('mn').textContent=T('من غير موسيقى.','No music.');return}
+ $('mn').textContent=T('بيحمّل الموسيقى...','Loading music...');
+ const dec=async()=>{const ac=new (window.AudioContext||window.webkitAudioContext)();
+  try{const b=await ac.decodeAudioData(await f.arrayBuffer());return b}finally{try{ac.close()}catch(e){}}};
+ let b=null;
+ for(let k=0;k<3&&!b;k++){try{b=await dec()}catch(err){await new Promise(r=>setTimeout(r,400))}}
+ if(b){musicBuf=b;$('mn').textContent=T('الموسيقى جاهزة ('+Math.round(b.duration)+' ثانية).','Music ready ('+Math.round(b.duration)+'s).');act('music')}
+ else{$('mn').textContent=T('الملف ده مش مقروء. جرب MP3 أو M4A.','This file cannot be read. Try MP3 or M4A.')}};
+$('fmt').onchange=()=>{fmt=$('fmt').value;act(fmt);fitCanvas();drawStill()};
+$('q').onchange=()=>{q=+$('q').value;fitCanvas();drawStill()};
+$('sty').onchange=()=>{sty=$('sty').value;drawStill()};
+const cv=$('cv');
+function dims(){return fmt==='916'?[q,Math.round(q*16/9)]:[Math.round(q*16/9),q]}
+function fitCanvas(){const[W,H]=dims();if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cv.style.aspectRatio=W+'/'+H}
+function cover(ctx,src,w,h){const s=Math.max(w/src.width,h/src.height),dw=src.width*s,dh=src.height*s;ctx.drawImage(src,(w-dw)/2,(h-dh)/2,dw,dh)}
+function bgFor(s,W,H){const k=W+'x'+H;if(s.bg&&s.bgK===k)return s.bg;
+ const w=Math.max(24,Math.round(W/6)),h=Math.max(24,Math.round(H/6));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ x.filter='blur(3px)';cover(x,s.src,w,h);x.filter='none';s.bg=c;s.bgK=k;return c}
+function wrapT(ctx,text,maxW){const words=text.split(/\s+/).filter(Boolean),lines=[];let cur='';
+ for(const w of words){const t=cur?cur+' '+w:w;if(cur&&ctx.measureText(t).width>maxW){lines.push(cur);cur=w}else cur=t}
+ if(cur)lines.push(cur);return lines}
+function rrect(ctx,x,y,w,h,r){if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,r);return}
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawCap(ctx,W,H,text,pos){
+ const maxW=W*0.86;let fs=Math.round(Math.min(W,H)*0.082),lines=[];
+ for(let k=0;k<4;k++){ctx.font='900 '+fs+'px Cairo,"Noto Kufi Arabic","Segoe UI",system-ui,Arial,sans-serif';
+  lines=wrapT(ctx,text,maxW);if(lines.length<=3||fs<20)break;fs=Math.round(fs*0.85)}
+ const lh=Math.round(fs*1.32),blockH=lines.length*lh;
+ let top=pos==='top'?H*0.10:pos==='bottom'?H*0.90-blockH:(H-blockH)/2;
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ if(sty==='band'){let wmax=0;lines.forEach(l=>wmax=Math.max(wmax,ctx.measureText(l).width));
+  const padX=fs*0.55,padY=fs*0.38,bw=Math.min(W*0.95,wmax+padX*2),bh=blockH+padY*2;
+  rrect(ctx,(W-bw)/2,top-padY,bw,bh,Math.min(bh/2,fs*0.55));ctx.fillStyle='rgba(0,0,0,.62)';ctx.fill()}
+ lines.forEach((l,i)=>{const y=top+lh*(i+0.5);
+  if(sty==='gold'){const g=ctx.createLinearGradient(0,y-fs*0.6,0,y+fs*0.6);
+   g.addColorStop(0,'#FFF7CC');g.addColorStop(.5,'#FFD24A');g.addColorStop(1,'#EFA100');
+   ctx.lineJoin='round';ctx.strokeStyle='rgba(42,20,0,.95)';ctx.lineWidth=Math.max(4,fs*0.17);
+   ctx.strokeText(l,W/2,y);ctx.fillStyle=g;ctx.fillText(l,W/2,y)}
+  else if(sty==='band'){ctx.fillStyle='#fff';ctx.fillText(l,W/2,y)}
+  else{ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,.9)';ctx.lineWidth=Math.max(3,fs*0.15);
+   ctx.strokeText(l,W/2,y);ctx.fillStyle='#fff';ctx.fillText(l,W/2,y)}})}
+function totalDur(){return slides.reduce((a,s)=>a+s.dur,0)}
+function drawFrame(time){const[W,H]=dims(),ctx=cv.getContext('2d');
+ ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ if(!slides.length)return;
+ let i=0,acc=0;
+ for(;i<slides.length;i++){if(time<acc+slides[i].dur||i===slides.length-1)break;acc+=slides[i].dur}
+ const s=slides[i],lt=time-acc;
+ ctx.drawImage(bgFor(s,W,H),0,0,W,H);
+ ctx.fillStyle='rgba(0,0,0,.30)';ctx.fillRect(0,0,W,H);
+ const sc=Math.min(W*0.96/s.src.width,H*0.92/s.src.height),dw=s.src.width*sc,dh=s.src.height*sc;
+ ctx.drawImage(s.src,(W-dw)/2,(H-dh)/2,dw,dh);
+ if(s.cap.trim())drawCap(ctx,W,H,s.cap.trim(),s.pos);
+ const a=Math.min(1,lt/0.18);if(a<1){ctx.fillStyle='rgba(0,0,0,'+(1-a)+')';ctx.fillRect(0,0,W,H)}}
+function drawStill(){if(!slides.length)return;fitCanvas();drawFrame(0.25)}
+let raf=null,playing=false,rec=null;
+function stopAll(){playing=false;if(raf){cancelAnimationFrame(raf);raf=null}}
+$('pv').onclick=()=>{if(!slides.length)return;stopAll();playing=true;
+ const t0=performance.now(),total=totalDur(),step=()=>{if(!playing)return;const t=(performance.now()-t0)/1000;
+  if(t>=total){drawFrame(Math.max(0,total-0.001));stopAll();$('out').textContent=T('خلصت المعاينة.','Preview finished.');return}
+  drawFrame(t);raf=requestAnimationFrame(step)};step()};
+$('stop').onclick=()=>{stopAll();if(rec&&rec.state==='recording'){try{rec.stop()}catch(e){}}};
+$('ex').onclick=async()=>{if(!slides.length||busy)return;busy=true;
+ if(!window.MediaRecorder){busy=false;$('out').textContent=T('المتصفح ده مش بيدعم التصدير. جرب كروم.','This browser cannot export. Use Chrome.');return}
+ stopAll();fitCanvas();const wT=(pr,ms)=>Promise.race([pr.catch(()=>0),new Promise(r=>setTimeout(r,ms))]);await wT(document.fonts.load('900 40px Cairo'),2500);const[W,H]=dims();slides.forEach(s=>bgFor(s,W,H));
+ const cs=cv.captureStream(30);let ac=null,asrc=null,agn=null,atr=null;
+ if(musicBuf){try{ac=new (window.AudioContext||window.webkitAudioContext)();await wT(ac.resume(),1500);
+  asrc=ac.createBufferSource();asrc.buffer=musicBuf;asrc.loop=true;agn=ac.createGain();
+  const md=ac.createMediaStreamDestination();asrc.connect(agn);agn.connect(md);agn.connect(ac.destination);
+  atr=md.stream.getAudioTracks()[0];if(atr)cs.addTrack(atr)}catch(e){ac=null}}
+ const V=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1','video/mp4'];
+ const W2=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+ const cands=atr?V.concat(W2):['video/mp4;codecs=avc1.42E01E','video/mp4'].concat(['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm']);
+ const mt=cands.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+ const bits=q>=1080?9e6:5e6,chunks=[];
+ try{rec=new MediaRecorder(cs,mt?{mimeType:mt,videoBitsPerSecond:bits}:{videoBitsPerSecond:bits})}
+ catch(e){try{rec=new MediaRecorder(cs)}catch(e2){busy=false;$('out').textContent=T('التصدير مش شغال على المتصفح ده.','Export does not work in this browser.');return}}
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const total=totalDur();
+ rec.onstop=()=>{busy=false;stopAll();if(asrc){try{asrc.stop()}catch(e){}}
+  if(ac){try{ac.close()}catch(e){}}
+  const type=rec.mimeType||mt||'video/webm',ext=type.indexOf('mp4')>=0?'mp4':'webm';
+  if(!chunks.length){$('out').textContent=T('مفيش فيديو اتسجل. جرب تاني.','Nothing was recorded. Try again.');return}
+  const blob=new Blob(chunks,{type}),u=URL.createObjectURL(blob),nm='slides-'+Date.now()+'.'+ext;
+  $('out').innerHTML='<a style="display:block;text-align:center;background:#1f7a3a;padding:13px;border-radius:10px;color:#fff;font-weight:700;text-decoration:none" download="'+nm+'" href="'+u+'">'+
+   T('⬇ اضغط للتحميل ('+ext.toUpperCase()+' — '+(blob.size/1048576).toFixed(1)+' ميجا)','⬇ Tap to download ('+ext.toUpperCase()+' — '+(blob.size/1048576).toFixed(1)+' MB)')+'</a>'+
+   (ext==='webm'?'<p class="note">'+T('المتصفح ده سجّل بصيغة WebM (يوتيوب وفيسبوك بيقبلوها). إنستجرام محتاج MP4 — حوّل الملف أو صدّر من كروم على الكمبيوتر.','This browser recorded WebM (YouTube and Facebook accept it). Instagram needs MP4 — convert the file or export from Chrome on a computer.')+'</p>':'');
+  act('export');hit('exports');$('bar').firstElementChild.style.width='100%'};
+ $('bar').style.display='block';$('bar').firstElementChild.style.width='0%';
+ rec.start(1000);
+ const t0=performance.now();
+ if(asrc&&ac){const now=ac.currentTime;agn.gain.setValueAtTime(1,now);agn.gain.setValueAtTime(1,now+Math.max(0,total-1.2));agn.gain.linearRampToValueAtTime(0,now+total-0.03);asrc.start()}
+ const step=()=>{if(!busy)return;const t=(performance.now()-t0)/1000;
+  if(t>=total){drawFrame(Math.max(0,total-0.001));$('out').textContent=T('بيكمّل التسجيل...','Finishing the file...');try{rec.stop()}catch(e){}return}
+  drawFrame(t);$('bar').firstElementChild.style.width=(t/total*100).toFixed(1)+'%';
+  $('out').textContent=T('بيصدّر... '+Math.round(t)+' من '+Math.round(total)+' ثانية','Exporting... '+Math.round(t)+' of '+Math.round(total)+'s');
+  raf=requestAnimationFrame(step)};
+ step()};
+const i18nEls=[...document.querySelectorAll('[data-en]')];i18nEls.forEach(el=>{el.dataset.ar=el.textContent});
+function applyLang(){document.documentElement.dir=lang==='en'?'ltr':'rtl';document.documentElement.lang=lang;
+ $('lg').textContent=lang==='en'?'العربية':'English';
+ i18nEls.forEach(el=>{el.textContent=lang==='en'?el.dataset.en:el.dataset.ar});
+ document.title=lang==='en'?'Video from images — Slides for Reels':'فيديو من الصور — سلايدات جاهزة للريلز';
+ if(slides.length){renderList();drawStill()}
+ $('st').textContent=slides.length?T('تم. '+slides.length+' صورة جاهزة.','Done. '+slides.length+' images ready.'):T('اختار صورة أو أكتر، والصور مش بتترفع لأي سيرفر.','Pick one or more images; nothing is uploaded.');}
+$('lg').onclick=()=>{act('lang');lang=lang==='en'?'ar':'en';try{localStorage.svl=lang}catch(e){}applyLang()};
+applyLang();fitCanvas();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(slides.length)drawStill()});
+</script></body></html>
