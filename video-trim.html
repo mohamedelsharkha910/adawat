@@ -30,18 +30,30 @@ button:disabled{opacity:.5}video,canvas{width:100%;max-height:60vh;background:#0
 <div class="row" style="margin-top:12px"><button id="ex">💾 قص وحمّل الفيديو</button></div>
 <p style="font-size:12px;color:#888">القص بيتم على تليفونك ومفيش فيديو بيتبعت لأي سيرفر. التصدير بيتم بسرعة التشغيل (فيديو ١٠ ثواني = ١٠ ثواني).</p>
 </div>
-<div class="card" id="stats"><h3>إحصائيات (ليك انت بس)</h3><p>زيارات: <b id="s1">-</b> | زوار مختلفين: <b id="s2">-</b> | فيديوهات اتقصت: <b id="s3">-</b></p></div>
+<div class="card" id="stats"><h3>إحصائيات (ليك انت بس)</h3><p>زيارات: <b id="s1">-</b> | زوار مختلفين: <b id="s2">-</b> | فيديوهات اتقصت: <b id="s3">-</b></p><div id="det" dir="ltr" style="font-size:13px"></div><p style="font-size:11px;color:#888">أرقام مجمعة ومجهولة. تفاصيل كل زيارة لوحدها محتاجة سيرفر.</p></div>
+<p style="text-align:center;font-size:11px;color:#777" id="pn">خصوصية: بنعد الزيارات ومصدرها والأزرار المستخدمة بشكل مجهول ومجمع. مفيش اسم أو إيميل أو رقم، والفيديو مبيتبعتش لأي سيرفر. / Privacy: we count visits, traffic source and features used, anonymously and in aggregate. No name, email or phone is collected and your video never leaves your device.</p>
 <p style="text-align:center"><a id="sl" href="#" style="color:#555;font-size:12px">.</a></p>
 <script>
-const NS='adawat-vt-q7m2x9k4',AB='https://abacus.jasoncameron.dev/',HASH='a67214d4d5d9db6d43f3ae0448d1d3a2988de8f0488e31fcb5e6f64d9a648078';
+const NS='adawat-vt-1e8ed54b3b95',AB='https://abacus.jasoncameron.dev/',HASH='15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225';
 const hit=k=>fetch(AB+'hit/'+NS+'/'+k).then(r=>r.json()).catch(()=>{});
 const get=k=>fetch(AB+'get/'+NS+'/'+k).then(r=>r.json()).then(j=>j.value||0).catch(()=>0);
-hit('visits');try{if(!localStorage.vtu){localStorage.vtu=1;hit('unique')}}catch(e){}
+const KEYS=['visits','unique','exports','src_facebook','src_instagram','src_tiktok','src_whatsapp','src_youtube','src_twitter','src_google','src_direct','src_other','dev_mobile','dev_desktop','act_load','act_preview','act_export','act_filter','act_speed','act_shape','act_text','act_fade','act_lang'];
+const slug=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);
+(function(){let ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}const q=new URLSearchParams(location.search);const us=slug(q.get('utm_source')),uc=slug(q.get('utm_campaign'));
+ let src='direct';const r=(us||ref).toLowerCase();if(r){src=/facebook|fb|l\.facebook/.test(r)?'facebook':/instagram/.test(r)?'instagram':/tiktok/.test(r)?'tiktok':/whatsapp|wa\.me/.test(r)?'whatsapp':/youtube|youtu\.be/.test(r)?'youtube':/twitter|t\.co|x\.com/.test(r)?'twitter':/google|bing|duckduckgo|yahoo/.test(r)?'google':'other'}
+ window.VT_SRC=src;hit('src_'+src);hit(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'dev_mobile':'dev_desktop');
+ if(us){KEYS.push('utm_'+us);hit('utm_'+us)}if(uc){KEYS.push('camp_'+uc);hit('camp_'+uc)}
+ if(ref&&src==='other'){const d='ref_'+slug(ref);KEYS.push(d);hit(d)}})();
+const act=k=>{if(!window.__a)window.__a={};if(!window.__a[k]){window.__a[k]=1;hit('act_'+k)}};
+hit('visits');hit('act_load');try{if(!localStorage.vtu){localStorage.vtu=1;hit('unique')}}catch(e){}
 document.getElementById('sl').onclick=async e=>{e.preventDefault();const p=prompt('كلمة السر');if(!p)return;
  const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
  if(h!==HASH){alert('غلط');return}
  document.getElementById('stats').style.display='block';
- s1.textContent=await get('visits');s2.textContent=await get('unique');s3.textContent=await get('exports')};
+ s1.textContent=await get('visits');s2.textContent=await get('unique');s3.textContent=await get('exports');
+ const out=[];for(const k of [...new Set(KEYS)].filter(k=>!['visits','unique','exports'].includes(k))){const v=await get(k);if(v)out.push([k,v]);await new Promise(r=>setTimeout(r,300))}
+ const L={src:'من فين جه / Source',dev:'الجهاز / Device',act:'عمل إيه / Actions',utm:'UTM source',camp:'UTM campaign',ref:'موقع تاني / Referrer'};
+ document.getElementById('det').innerHTML=out.map(([k,v])=>{const i=k.indexOf('_');return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:4px 0"><span>'+(L[k.slice(0,i)]||k.slice(0,i))+': '+k.slice(i+1)+'</span><b style="font-size:15px">'+v+'</b></div>'}).join('')};
 const $=id=>document.getElementById(id),v=$('v'),cv=$('cv'),ctx=cv.getContext('2d');
 const pt=s=>{const p=s.trim().split(':').map(Number);if(p.some(isNaN))return NaN;while(p.length<3)p.unshift(0);return p[0]*3600+p[1]*60+p[2]};
 const fmt=t=>{t=Math.round(t);return [t/3600|0,(t/60|0)%60,t%60].map(x=>String(x).padStart(2,'0')).join(':')};
@@ -64,9 +76,9 @@ function loop(a,b,onend){const sp=+$('sp').value,fd=$('fd').value==='1';v.playba
  const tick=()=>{if(!playing)return;const t=v.currentTime;if(t>=b-0.03||v.ended){playing=false;v.pause();onend&&onend();return}
   let f=1;if(fd){f=Math.min(1,(t-a)/1,(b-t)/1);f=Math.max(0,f)}draw(f);$('bar').firstChild.style.width=((t-a)/(b-a)*100)+'%';raf=v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):requestAnimationFrame(tick)};
  v.play().then(tick)}
-$('pv').onclick=()=>{const r=range();if(!r)return;v.muted=false;loop(r[0],r[1],()=>$('st').textContent='خلص المعاينة')};
+$('pv').onclick=()=>{act('preview');const r=range();if(!r)return;v.muted=false;loop(r[0],r[1],()=>$('st').textContent='خلص المعاينة')};
 $('stop').onclick=()=>{playing=false;v.pause();if(rec&&rec.state==='recording')rec.stop()};
-$('ex').onclick=()=>{const r=range();if(!r)return;if(!window.MediaRecorder){$('st').textContent='المتصفح مش بيدعم التصدير. جرب كروم.';return}
+$('ex').onclick=()=>{act('export');const r=range();if(!r)return;if(!window.MediaRecorder){$('st').textContent='المتصفح مش بيدعم التصدير. جرب كروم.';return}
  const[a,b]=r;v.muted=false;const cs=cv.captureStream(30);let at=null;try{const vs=v.captureStream?v.captureStream():null;if(vs)at=vs.getAudioTracks()[0]}catch(e){}if(at)cs.addTrack(at);
  const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'];const mt=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
  const chunks=[];rec=new MediaRecorder(cs,mt?{mimeType:mt,videoBitsPerSecond:6e6}:{});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
@@ -82,7 +94,7 @@ let lang=localStorage.vtl||'ar';const nodes=[];
 function trD(el){if(lang!=='en')return;let h=el.innerHTML;if(el.dataset.t===h)return;D.forEach(([a,b])=>{h=h.replace(a,b)});el.dataset.t=h;el.innerHTML=h}
 function applyLang(){document.documentElement.dir=lang==='en'?'ltr':'rtl';document.documentElement.lang=lang;lg.textContent=lang==='en'?'العربية':'English';
  nodes.forEach(([n,o,e])=>n.nodeValue=lang==='en'?e:o);tx.placeholder=lang==='en'?'Text':'نص';document.title=lang==='en'?'Video Trimmer':'قص الفيديو';['st','dur'].forEach(i=>trD(document.getElementById(i)))}
-lg.onclick=()=>{lang=lang==='en'?'ar':'en';try{localStorage.vtl=lang}catch(e){}applyLang()};
+lg.onclick=()=>{act('lang');lang=lang==='en'?'ar':'en';try{localStorage.vtl=lang}catch(e){}applyLang()};
 ['st','dur'].forEach(i=>new MutationObserver(()=>{const el=document.getElementById(i);if(lang==='en'){const o=new MutationObserver(()=>{});trD(el)}}).observe(document.getElementById(i),{childList:true,characterData:true,subtree:true}));
 applyLang();
 </script></body></html>
