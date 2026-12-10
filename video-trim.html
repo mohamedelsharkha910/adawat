@@ -72,8 +72,8 @@ v.onloadedmetadata=()=>{$('ed').style.display='block';$('st').textContent='جا�
 v.onseeked=()=>{if(!playing)draw(1)};
 let playing=false;
 function range(){const a=pt($('a').value),b=pt($('b').value);if(isNaN(a)||isNaN(b)||a<0||b<=a||b>v.duration+0.5){$('st').textContent='الوقت غلط: لازم "من" أصغر من "لحد" وجوه مدة الفيديو.';return null}return[a,Math.min(b,v.duration)]}
-function loop(a,b,onend){const sp=+$('sp').value,fd=$('fd').value==='1';v.playbackRate=sp;v.currentTime=a;playing=true;
- const tick=()=>{if(!playing)return;const t=v.currentTime;if(t>=b-0.03||v.ended){playing=false;v.pause();onend&&onend();return}
+let gen=0;function loop(a,b,onend){const my=++gen;const sp=+$('sp').value,fd=$('fd').value==='1';v.playbackRate=sp;v.currentTime=a;playing=true;
+ const tick=()=>{if(!playing||my!==gen)return;const t=v.currentTime;if(t>=b-0.03||v.ended){playing=false;v.pause();onend&&onend();return}
   let f=1;if(fd){f=Math.min(1,(t-a)/1,(b-t)/1);f=Math.max(0,f)}draw(f);$('bar').firstChild.style.width=((t-a)/(b-a)*100)+'%';raf=v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):requestAnimationFrame(tick)};
  v.play().then(tick)}
 $('pv').onclick=()=>{act('preview');const r=range();if(!r)return;v.muted=false;loop(r[0],r[1],()=>$('st').textContent='خلص المعاينة')};
