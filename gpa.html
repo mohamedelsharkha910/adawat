@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/gpa.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة المعدل التراكمي GPA — احسب معدلك من الساعات والتقديرات</title>
+<meta name="description" content="حاسبة المعدل التراكمي GPA: أدخل المواد وعدد الساعات المعتمدة والتقدير (أو الدرجة من 100) واعرف معدلك التراكمي من 4.00 أو نسبتك الموزونة فورًا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578801043350770" crossorigin="anonymous"></script>
+<style>
+.gpa-row{display:grid;grid-template-columns:1.4fr 90px 1fr 40px;gap:8px;margin-bottom:8px;align-items:center}
+.gpa-row .rm{background:#fff;color:#b3261e;border:1px solid #e6c9c6;padding:8px 0;font-size:18px;line-height:1;border-radius:10px}
+.gpa-row .rm:hover{background:#fdeceb}
+@media(max-width:640px){.gpa-row{grid-template-columns:1fr 1fr;gap:6px}.gpa-row .gname{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="thanaweya.html">الثانوية العامة</a><a href="tansiq.html">التنسيق</a><a href="bill.html">تقسيم الفاتورة</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة المعدل التراكمي (GPA)</h1>
+<p class="lead">أدخل موادك وعدد الساعات المعتمدة لكل مادة والتقدير اللي خدته، والحاسبة تطلعلك المعدل التراكمي من 4.00 (أو النسبة الموزونة لو بتستخدم نظام الدرجات من 100). كل الحساب بيتم على جهازك.</p>
+
+<div class="panel">
+<h2>المواد</h2>
+<div id="rows"></div>
+<p style="margin:10px 0 16px"><button class="btn ghost" type="button" onclick="addRow()">+ ضيف مادة</button></p>
+
+<div class="row">
+<div><label for="scale">نظام الحساب</label>
+<select id="scale" onchange="switchScale()">
+<option value="4">تقديرات (GPA من 4.00)</option>
+<option value="100">درجات (من 100)</option>
+</select></div>
+<div><label for="prev-gpa">معدل سابق (من 4.00 أو من 100)</label><input type="number" id="prev-gpa" min="0" step="0.01" value="0" inputmode="decimal" placeholder="0"></div>
+</div>
+<div class="row">
+<div><label for="prev-hours">الساعات السابقة</label><input type="number" id="prev-hours" min="0" step="0.5" value="0" inputmode="decimal" placeholder="0"></div>
+<div></div>
+</div>
+<p class="note" style="margin-bottom:0">خانات «معدل سابق» و«ساعات سابقة» اختيارية. لو مليتها، الحاسبة تطلعلك المعدل التراكمي الجديد بعد ضم الترم ده للمعدل القديم (مش معدل الترم لوحده).</p>
+
+<br>
+<button onclick="calc()">احسب المعدل</button>
+
+<div class="result" id="res">
+<p>المعدل التراكمي:</p>
+<div class="big" id="big"></div>
+<p id="verdict" style="font-weight:700"></p>
+<table><tbody id="rows-out"></tbody></table>
+</div>
+</div>
+
+<div class="panel">
+<h2>إزاي بيتحسب المعدل؟</h2>
+<p>المعدل = مجموع (نقاط التقدير × ساعات المادة) ÷ مجموع الساعات المعتمدة. مثال: مادة 3 ساعات بتقدير B (3.00 نقطة) = 9 نقاط، ومادة ساعتين بتقدير A (4.00) = 8 نقاط، فالمعدل = (9+8) ÷ (3+2) = 3.40.</p>
+<h2 style="margin-top:16px">جدول تحويل التقديرات (نظام 4.00)</h2>
+<div class="tbl-wrap"><table class="data">
+<tr><th>التقدير</th><th>النقاط</th><th>المعادل المصري الشائع</th></tr>
+<tr><td>A / A+</td><td>4.00</td><td>امتياز</td></tr>
+<tr><td>A−</td><td>3.70</td><td>امتياز</td></tr>
+<tr><td>B+</td><td>3.30</td><td>جيد جدًا</td></tr>
+<tr><td>B</td><td>3.00</td><td>جيد جدًا</td></tr>
+<tr><td>B−</td><td>2.70</td><td>جيد جدًا</td></tr>
+<tr><td>C+</td><td>2.30</td><td>جيد</td></tr>
+<tr><td>C</td><td>2.00</td><td>جيد</td></tr>
+<tr><td>C−</td><td>1.70</td><td>جيد</td></tr>
+<tr><td>D+</td><td>1.30</td><td>مقبول</td></tr>
+<tr><td>D</td><td>1.00</td><td>مقبول</td></tr>
+<tr><td>F</td><td>0.00</td><td>راسب</td></tr>
+</table></div>
+<p class="note">كل جامعة ممكن يكون عندها سلّم تقديرات مختلف شوية (مثلًا A = 4.00 أو 3.75، أو تقدير «مقبول» = 2.00). لو جامعتك عندها سلّم مختلف، اتأكد من لائحة الكلية — الحاسبة بتستخدم السلّم الشائع 4.00.</p>
+</div>
+
+<p class="srcs">الحاسبة استرشادية. السلّم المستخدم هو سلّم 4.00 الشائع في الجامعات الأمريكية والدولية؛ اللائحة الداخلية لكليتك هي المرجع.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p><p class="copy">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
+<script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+var GRADES=[["4","A — امتياز (4.00)"],["3.7","A− (3.70)"],["3.3","B+ (3.30)"],["3","B — جيد جدًا (3.00)"],["2.7","B− (2.70)"],["2.3","C+ (2.30)"],["2","C — جيد (2.00)"],["1.7","C− (1.70)"],["1.3","D+ (1.30)"],["1","D — مقبول (1.00)"],["0","F — راسب (0.00)"]];
+function addRow(name,hours,grade){
+  var d=document.createElement('div');d.className='gpa-row';
+  var opts=GRADES.map(function(g){return '<option value="'+g[0]+'"'+(grade!==undefined&&String(grade)===g[0]?' selected':'')+'>'+g[1]+'</option>'}).join('');
+  d.innerHTML='<input class="gname" type="text" placeholder="اسم المادة (اختياري)" value="'+(name||'')+'">'
+   +'<input class="ghours" type="number" min="0" step="0.5" inputmode="decimal" placeholder="الساعات" value="'+(hours!==undefined?hours:'')+'">'
+   +'<select class="ggrade">'+opts+'</select>'
+   +'<input class="gscore" type="number" min="0" max="100" inputmode="decimal" placeholder="من 100" style="display:none">'
+   +'<button class="rm" type="button" title="احذف المادة" onclick="this.parentNode.remove();">×</button>';
+  document.getElementById('rows').appendChild(d);
+  switchScale();
+}
+function switchScale(){
+  var m=document.getElementById('scale').value;
+  var rows=document.querySelectorAll('.gpa-row');
+  for(var i=0;i<rows.length;i++){
+    rows[i].querySelector('.ggrade').style.display=m==='4'?'':'none';
+    rows[i].querySelector('.gscore').style.display=m==='100'?'':'none';
+  }
+}
+function calc(){
+  var m=document.getElementById('scale').value;
+  var rows=document.querySelectorAll('.gpa-row');
+  var sumW=0,sumH=0,lines=[],bad=0;
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i],h=parseFloat(r.querySelector('.ghours').value),name=(r.querySelector('.gname').value||'').trim()||('مادة '+(i+1));
+    if(!(h>0)){continue}
+    var pts,label;
+    if(m==='4'){pts=parseFloat(r.querySelector('.ggrade').value);label=r.querySelector('.ggrade').options[r.querySelector('.ggrade').selectedIndex].text.split(' ')[0];}
+    else{var sc=parseFloat(r.querySelector('.gscore').value);if(isNaN(sc)||sc<0||sc>100){bad++;continue}pts=sc;label=sc+'%';}
+    sumW+=pts*h;sumH+=h;
+    lines.push([name,h,label,(pts*h).toFixed(2)]);
+  }
+  var res=document.getElementById('res'),big=document.getElementById('big'),v=document.getElementById('verdict'),tb=document.getElementById('rows-out');
+  if(sumH<=0){res.className='result show';big.textContent='—';v.className='bad';v.textContent='اكتب عدد ساعات صحيح لمادة واحدة على الأقل (أكبر من صفر).';tb.innerHTML='';return}
+  var ph=parseFloat(document.getElementById('prev-hours').value)||0;
+  var pg=parseFloat(document.getElementById('prev-gpa').value)||0;
+  var cum=false;
+  if(ph>0&&pg>0){sumW+=pg*ph;sumH+=ph;cum=true}
+  var val=sumW/sumH;
+  res.className='result show';
+  if(m==='4'){
+    big.textContent=val.toFixed(2)+' من 4.00';
+    var t=val>=3.5?'امتياز':val>=3?'جيد جدًا':val>=2.5?'جيد':val>=2?'مقبول':'ضعيف';
+    v.className='ok';v.textContent=(cum?'المعدل التراكمي الجديد':'تقدير المعدل')+': '+t+' — إجمالي '+sumH+' ساعة معتمدة';
+  }else{
+    big.textContent=val.toFixed(2)+'%';
+    var t2=val>=85?'امتياز':val>=75?'جيد جدًا':val>=65?'جيد':val>=50?'مقبول':'ضعيف';
+    v.className='ok';v.textContent=(cum?'النسبة الموزونة التراكمية':'النسبة الموزونة')+': '+t2+' — إجمالي '+sumH+' ساعة'+(bad?' (فيه '+bad+' مادة درجة غير صحيحة اتخطّت)':'');
+  }
+  var html='<tr><th>المادة</th><th>الساعات</th><th>التقدير</th><th>النقاط</th></tr>';
+  for(var j=0;j<lines.length;j++){html+='<tr><td>'+lines[j][0]+'</td><td>'+lines[j][1]+'</td><td>'+lines[j][2]+'</td><td>'+lines[j][3]+'</td></tr>'}
+  html+='<tr><td><strong>الإجمالي</strong></td><td><strong>'+sumH+'</strong></td><td></td><td><strong>'+sumW.toFixed(2)+'</strong></td></tr>';
+  tb.innerHTML=html;
+}
+addRow('',3,'4');addRow('',3,'3');addRow('',2,'2');
+</script>
+</body>
+</html>

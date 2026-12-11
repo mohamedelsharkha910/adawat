@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/hijri.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل التاريخ الهجري والميلادي — تحويل فوري في الاتجاهين</title>
+<meta name="description" content="حوّل التاريخ من ميلادي لهجري ومن هجري لميلادي فورًا، مع اليوم والشهر والسنة بالعربي. تحويل دقيق على تقويم أم القرى، من غير تسجيل ومن غير إنترنت.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578801043350770" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="zakat.html">الزكاة</a><a href="gpa.html">المعدل التراكمي</a><a href="bill.html">تقسيم الفاتورة</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">محوّل التاريخ الهجري والميلادي</h1>
+<p class="lead">حوّل أي تاريخ بين الميلادي والهجري في الاتجاهين، وشوف اليوم والشهر بالعربي. الحساب بيتم على جهازك من غير أي طلب على النت.</p>
+
+<div class="panel" style="background:var(--accent);border-color:var(--brand)">
+<h2>النهارده</h2>
+<p style="font-size:20px;font-weight:800;margin:0" id="today-line">—</p>
+<p style="margin:4px 0 0;color:var(--muted)" id="today-line2">—</p>
+</div>
+
+<div class="panel">
+<h2>من ميلادي إلى هجري</h2>
+<div class="row">
+<div><label for="gd">التاريخ الميلادي</label><input type="date" id="gd"></div>
+<div style="display:flex;align-items:flex-end"><button type="button" onclick="fromGreg()">حوّل للهجري</button></div>
+</div>
+<div class="result" id="res1"><div class="big" id="hijri-out">—</div><p id="hijri-sub"></p></div>
+</div>
+
+<div class="panel">
+<h2>من هجري إلى ميلادي</h2>
+<div class="row3">
+<div><label for="hy">السنة الهجرية</label><input type="number" id="hy" min="1320" max="1600" inputmode="numeric" placeholder="1447"></div>
+<div><label for="hm">الشهر</label><select id="hm"></select></div>
+<div><label for="hd">اليوم</label><input type="number" id="hd" min="1" max="30" inputmode="numeric" placeholder="1"></div>
+</div>
+<br>
+<button type="button" onclick="fromHijri()">حوّل للميلادي</button>
+<div class="result" id="res2"><div class="big" id="greg-out">—</div><p id="greg-sub"></p></div>
+</div>
+
+<div class="panel">
+<h2>ملاحظات مهمة</h2>
+<ul>
+<li>التحويل بيستخدم تقويم <strong>أم القرى</strong> (نفس التقويم اللي في أندرويد وآيفون وإكسل)، وده أدق من الحساب الفلكي البسيط.</li>
+<li>بداية الشهر الهجري في مصر بتتحدد بالرؤية الشرعية، فممكن يفرق <strong>يوم واحد</strong> عن التقويم في بعض الشهور. للمناسبات الشرعية (رمضان، العيد، الحج) اتبع إعلان دار الإفتاء المصرية.</li>
+<li>السنة الهجرية أقصر من الميلادية بحوالي 11 يوم، فالتاريخ الهجري بيقدّم كل سنة ميلادية.</li>
+</ul>
+</div>
+
+<p class="srcs">المرجع: تقويم أم القرى المتاح في المتصفح (Intl / islamic-umalqura)، وإعلانات <a href="https://www.dar-alifta.org" rel="noopener">دار الإفتاء المصرية</a> لبدايات الشهور.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p><p class="copy">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
+<script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+var HMONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+var GMONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var DAY=86400000;
+var fmt=null;
+try{fmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'});}catch(e){fmt=null;}
+function hijriFromMs(ms){
+  var d=new Date(ms);
+  if(fmt){
+    var parts=fmt.formatToParts(d),o={};
+    for(var i=0;i<parts.length;i++){if(parts[i].type==='year'||parts[i].type==='month'||parts[i].type==='day')o[parts[i].type]=parseInt(parts[i].value,10);}
+    if(o.year&&o.month&&o.day)return {y:o.year,m:o.month,d:o.day};
+  }
+  return hijriArith(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
+}
+function hijriArith(gy,gm,gd){
+  var jd=Math.floor((1461*(gy+4800+Math.floor((gm-14)/12)))/4)+Math.floor((367*(gm-2-12*Math.floor((gm-14)/12)))/12)-Math.floor((3*Math.floor((gy+4900+Math.floor((gm-14)/12))/100))/4)+gd-32075;
+  var l=jd-1948440+10632,n=Math.floor((l-1)/10631);
+  l=l-10631*n+354;
+  var j=Math.floor((10985-l)/5316)*Math.floor((50*l)/17719)+Math.floor(l/5670)*Math.floor((43*l)/15238);
+  l=l-Math.floor((30-j)/15)*Math.floor((17719*j)/50)-Math.floor(j/16)*Math.floor((15238*j)/43)+29;
+  var m=Math.floor((24*l)/709),dd=l-Math.floor((709*m)/24),yy=30*n+j-30;
+  return {y:yy,m:m,d:dd};
+}
+function gkey(ms){var h=hijriFromMs(ms);return h.y*10000+h.m*100+h.d;}
+function gregFromHijri(hy,hm,hd){
+  var t=hy*10000+hm*100+hd;
+  var lo=Date.UTC(1880,0,1),hi=Date.UTC(2180,0,1),found=null;
+  for(var i=0;i<64&&lo<=hi;i++){
+    var mid=lo+Math.floor((hi-lo)/2/DAY)*DAY,k=gkey(mid);
+    if(k===t){found=mid;break}
+    if(k<t)lo=mid+DAY;else hi=mid-DAY;
+  }
+  if(found===null){
+    for(var j=-3;j<=3;j++){var m2=lo+j*DAY;if(gkey(m2)===t){found=m2;break}}
+  }
+  return found===null?null:new Date(found);
+}
+function gfmt(d){return d.getUTCDate()+' '+GMONTHS[d.getUTCMonth()]+' '+d.getUTCFullYear()+' م';}
+function hfmt(h){return h.d+' '+HMONTHS[h.m-1]+' '+h.y+' هـ';}
+function wd(d){return DAYS[d.getUTCDay()];}
+function fromGreg(){
+  var v=document.getElementById('gd').value;
+  var r=document.getElementById('res1'),o=document.getElementById('hijri-out'),sub=document.getElementById('hijri-sub');
+  if(!v){r.className='result show';o.textContent='—';sub.textContent='اختار تاريخ ميلادي الأول.';return}
+  var p=v.split('-'),ms=Date.UTC(+p[0],+p[1]-1,+p[2]),d=new Date(ms),h=hijriFromMs(ms);
+  r.className='result show';o.textContent=hfmt(h);
+  sub.textContent='الموافق '+wd(d)+' '+gfmt(d)+' — يعني '+gfmt(d)+' = '+hfmt(h);
+}
+function fromHijri(){
+  var hy=parseInt(document.getElementById('hy').value,10),hm=parseInt(document.getElementById('hm').value,10),hd=parseInt(document.getElementById('hd').value,10);
+  var r=document.getElementById('res2'),o=document.getElementById('greg-out'),sub=document.getElementById('greg-sub');
+  if(!(hy>1000&&hm>=1&&hm<=12&&hd>=1&&hd<=30)){r.className='result show';o.textContent='—';sub.textContent='اكتب سنة هجرية صحيحة (من 1320 لـ1600) وشهر ويوم من 1 لـ30.';return}
+  var d=gregFromHijri(hy,hm,hd);
+  if(!d){r.className='result show';o.textContent='—';sub.textContent='التاريخ ده مش موجود في التقويم (الشهر ده ممكن يكون 29 يوم بس). جرّب يوم أقل.';return}
+  r.className='result show';o.textContent=gfmt(d);
+  sub.textContent='الموافق '+wd(d)+' — '+hfmt({y:hy,m:hm,d:hd})+' = '+gfmt(d);
+}
+(function(){
+  var sel=document.getElementById('hm');
+  for(var i=1;i<=12;i++){var op=document.createElement('option');op.value=i;op.textContent=i+' — '+HMONTHS[i-1];sel.appendChild(op)}
+  var now=new Date(),tms=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),th=hijriFromMs(tms);
+  document.getElementById('today-line').textContent=gfmt(new Date(tms))+' — '+wd(new Date(tms));
+  document.getElementById('today-line2').textContent=hfmt(th);
+  var pad=function(n){return (n<10?'0':'')+n};
+  document.getElementById('gd').value=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  document.getElementById('hy').value=th.y;document.getElementById('hm').value=th.m;document.getElementById('hd').value=th.d;
+  fromGreg();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/bill.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة تقسيم الفاتورة — نصيب كل شخص مع الخدمة</title>
+<meta name="description" content="قسّم فاتورة المطعم أو القهوة على عدد الأشخاص بسهولة: أدخل المبلغ وعدد الأشخاص ونسبة الخدمة وأي خصم، واعرف نصيب كل واحد بالجنيه.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578801043350770" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="gpa.html">المعدل التراكمي</a><a href="hijri.html">التاريخ الهجري</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة تقسيم الفاتورة</h1>
+<p class="lead">فاتورة مطعم أو قهوة أو مشوار مشترك؟ اكتب المبلغ وعدد الأشخاص ونسبة الخدمة، واعرف نصيب كل واحد بالجنيه — مع الخصم لو فيه.</p>
+
+<div class="panel">
+<div class="row">
+<div><label for="amount">إجمالي الفاتورة (جنيه)</label><input type="number" id="amount" min="0" step="0.01" inputmode="decimal" placeholder="مثال: 850"></div>
+<div><label for="people">عدد الأشخاص</label><input type="number" id="people" min="1" step="1" value="2" inputmode="numeric"></div>
+</div>
+<div class="row3">
+<div><label for="svc">نسبة الخدمة %</label><input type="number" id="svc" min="0" max="100" step="0.5" value="12" inputmode="decimal"></div>
+<div><label for="disc">خصم % (اختياري)</label><input type="number" id="disc" min="0" max="100" step="0.5" value="0" inputmode="decimal"></div>
+<div><label for="round">التقريب</label>
+<select id="round">
+<option value="1">لأقرب جنيه</option>
+<option value="5">لأقرب 5 جنيه</option>
+<option value="0.25">لأقرب ربع جنيه</option>
+<option value="0">بدون تقريب (كسر)</option>
+</select></div>
+</div>
+<br>
+<button onclick="calc()">احسب النصيب</button>
+
+<div class="result" id="res">
+<p>نصيب كل شخص:</p>
+<div class="big" id="big"></div>
+<p id="sub" style="font-weight:700"></p>
+<table><tbody id="rows-out"></tbody></table>
+</div>
+</div>
+
+<div class="panel">
+<h2>إزاي بتتحسب؟</h2>
+<ul>
+<li>الخدمة بتتحسب على المبلغ الأساسي، والخصم بيتخصم من المبلغ الأساسي كمان، وبعدين يتجمعوا: الإجمالي = (الفاتورة − الخصم) + الخدمة.</li>
+<li>نصيب الفرد = الإجمالي ÷ عدد الأشخاص، وبعدين يتقرّب حسب اختيارك (لأقرب جنيه أو 5 جنيه أو ربع جنيه).</li>
+<li>لو التقريب طلّع فرق بسيط، الحاسبة بتوريك المبلغ اللي هيتحصّل فعليًا والفرق عن الفاتورة، فتوزّعه على حد أو تسيبه زيادة.</li>
+<li>نسبة الخدمة في المطاعم المصرية عادة 12%، وممكن تختلف من مكان لمكان — بص على الفاتورة قبل ما تحسب.</li>
+</ul>
+</div>
+
+<p class="srcs">الحاسبة استرشادية، والفاتورة نفسها هي المرجع.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p><p class="copy">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
+<script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function money(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function calc(){
+  var amt=parseFloat(document.getElementById('amount').value);
+  var ppl=parseInt(document.getElementById('people').value,10);
+  var svc=parseFloat(document.getElementById('svc').value)||0;
+  var disc=parseFloat(document.getElementById('disc').value)||0;
+  var rd=parseFloat(document.getElementById('round').value);
+  var res=document.getElementById('res'),big=document.getElementById('big'),sub=document.getElementById('sub'),tb=document.getElementById('rows-out');
+  res.className='result show';
+  if(!(amt>0)){big.textContent='—';sub.className='bad';sub.textContent='اكتب مبلغ الفاتورة الأول.';tb.innerHTML='';return}
+  if(!(ppl>=1)){big.textContent='—';sub.className='bad';sub.textContent='عدد الأشخاص لازم يكون 1 على الأقل.';tb.innerHTML='';return}
+  if(svc<0||svc>100||disc<0||disc>100){big.textContent='—';sub.className='bad';sub.textContent='نسبة الخدمة والخصم لازم يكونوا بين 0 و100.';tb.innerHTML='';return}
+  var discAmt=amt*disc/100;
+  var base=amt-discAmt;
+  var svcAmt=base*svc/100;
+  var total=base+svcAmt;
+  var shareRaw=total/ppl;
+  var share=rd>0?Math.ceil(shareRaw/rd)*rd:Math.round(shareRaw*100)/100;
+  var collected=share*ppl;
+  var diff=collected-total;
+  big.textContent=money(share)+' جنيه';
+  sub.className='ok';
+  sub.textContent='لكل واحد من '+ppl+(rd>0?' (مقرّب لأعلى)':'')+' — الإجمالي النهائي '+money(total)+' جنيه';
+  var html='<tr><th>البند</th><th>القيمة</th></tr>';
+  html+='<tr><td>الفاتورة الأساسية</td><td>'+money(amt)+' جنيه</td></tr>';
+  if(disc>0)html+='<tr><td>الخصم ('+disc+'%)</td><td>− '+money(discAmt)+' جنيه</td></tr>';
+  html+='<tr><td>الخدمة ('+svc+'%)</td><td>'+money(svcAmt)+' جنيه</td></tr>';
+  html+='<tr><td><strong>الإجمالي النهائي</strong></td><td><strong>'+money(total)+' جنيه</strong></td></tr>';
+  html+='<tr><td>نصيب الفرد قبل التقريب</td><td>'+money(shareRaw)+' جنيه</td></tr>';
+  html+='<tr><td><strong>نصيب الفرد بعد التقريب</strong></td><td><strong>'+money(share)+' جنيه</strong></td></tr>';
+  html+='<tr><td>اللي هيتحصّل ('+ppl+' × '+money(share)+')</td><td>'+money(collected)+' جنيه</td></tr>';
+  html+='<tr><td>الفرق عن الفاتورة</td><td>'+(diff>=0?'+':'')+money(diff)+' جنيه</td></tr>';
+  tb.innerHTML=html;
+}
+</script>
+</body>
+</html>
