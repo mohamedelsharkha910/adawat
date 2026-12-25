@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/percent.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة النسبة المئوية — احسب نسبة من رقم ونسبة الزيادة والخصم</title>
+<meta name="description" content="حاسبة نسبة مئوية بالعربي: احسب نسبة من رقم، اعرف رقم إيه نسبة من رقم تاني، نسبة الزيادة أو النقص بين رقمين، والسعر بعد الخصم أو قبل الخصم — مجانًا ومن غير تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة النسبة المئوية — احسب نسبة من رقم ونسبة الزيادة والخصم">
+<meta property="og:description" content="أربع حاسبات نسبة مئوية في صفحة واحدة: نسبة من رقم، رقم كنسبة من رقم، نسبة التغيير، والسعر بعد أو قبل الخصم.">
+<meta property="og:url" content="https://mohamedelsharkha910.github.io/adawat/percent.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578801043350770" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة النسبة المئوية", "url": "https://mohamedelsharkha910.github.io/adawat/percent.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[
+{"@type":"Question","name":"إزاي أحسب نسبة من رقم؟","acceptedAnswer":{"@type":"Answer","text":"اقسم النسبة على 100 واضربها في الرقم. مثال: 15% من 200 = (15 ÷ 100) × 200 = 30."}},
+{"@type":"Question","name":"إزاي أعرف رقم إيه نسبة من رقم تاني؟","acceptedAnswer":{"@type":"Answer","text":"اقسم الرقم الأول على الرقم الثاني واضرب في 100. مثال: 30 من 200 = (30 ÷ 200) × 100 = 15%."}},
+{"@type":"Question","name":"إزاي أحسب نسبة الزيادة أو النقص؟","acceptedAnswer":{"@type":"Answer","text":"اطرح الرقم القديم من الجديد، اقسم الناتج على الرقم القديم، واضرب في 100. مثال: من 200 لـ 250 = (50 ÷ 200) × 100 = زيادة 25%."}},
+{"@type":"Question","name":"إزاي أحسب السعر بعد الخصم؟","acceptedAnswer":{"@type":"Answer","text":"اضرب السعر في (100 − نسبة الخصم) ثم اقسم على 100. مثال: 500 جنيه بخصم 20% = 500 × 80 ÷ 100 = 400 جنيه."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="percent.html">النسبة المئوية</a><a href="bill.html">تقسيم الفاتورة</a><a href="gpa.html">المعدل التراكمي</a><a href="shahadat.html">الشهادات</a><a href="zakat.html">الزكاة</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة النسبة المئوية</h1>
+<p class="lead">أربع حاسبات في صفحة واحدة: نسبة من رقم، رقم كنسبة من رقم تاني، نسبة الزيادة أو النقص، والسعر بعد الخصم أو قبل الخصم. كل الحساب على جهازك، من غير تسجيل ومن غير رفع أي بيانات.</p>
+
+<div class="panel">
+<h2>1) نسبة من رقم</h2>
+<div class="row">
+<div><label for="p1a">النسبة %</label><input type="number" id="p1a" inputmode="decimal" step="0.01" placeholder="مثال: 15"></div>
+<div><label for="p1b">من الرقم</label><input type="number" id="p1b" inputmode="decimal" step="0.01" placeholder="مثال: 200"></div>
+</div><br>
+<button onclick="calc1()">احسب</button>
+<div class="result" id="r1"><div class="big" id="b1"></div><p id="s1"></p></div>
+</div>
+
+<div class="panel">
+<h2>2) رقم إيه نسبة من رقم تاني</h2>
+<div class="row">
+<div><label for="p2a">الرقم</label><input type="number" id="p2a" inputmode="decimal" step="0.01" placeholder="مثال: 30"></div>
+<div><label for="p2b">من إجمالي</label><input type="number" id="p2b" inputmode="decimal" step="0.01" placeholder="مثال: 200"></div>
+</div><br>
+<button onclick="calc2()">احسب النسبة</button>
+<div class="result" id="r2"><div class="big" id="b2"></div><p id="s2"></p></div>
+</div>
+
+<div class="panel">
+<h2>3) نسبة الزيادة أو النقص بين رقمين</h2>
+<div class="row">
+<div><label for="p3a">الرقم القديم</label><input type="number" id="p3a" inputmode="decimal" step="0.01" placeholder="مثال: 200"></div>
+<div><label for="p3b">الرقم الجديد</label><input type="number" id="p3b" inputmode="decimal" step="0.01" placeholder="مثال: 250"></div>
+</div><br>
+<button onclick="calc3()">احسب التغيير</button>
+<div class="result" id="r3"><div class="big" id="b3"></div><p id="s3"></p></div>
+</div>
+
+<div class="panel">
+<h2>4) السعر بعد الخصم أو قبل الخصم</h2>
+<div class="row3">
+<div><label for="p4a">السعر (جنيه)</label><input type="number" id="p4a" inputmode="decimal" step="0.01" placeholder="مثال: 500"></div>
+<div><label for="p4b">نسبة الخصم %</label><input type="number" id="p4b" inputmode="decimal" step="0.01" placeholder="مثال: 20"></div>
+<div><label for="p4m">عايز تحسب إيه؟</label>
+<select id="p4m">
+<option value="after">السعر بعد الخصم</option>
+<option value="before">السعر قبل الخصم (السعر ده بعد الخصم)</option>
+<option value="add">السعر بعد الزيادة</option>
+</select></div>
+</div><br>
+<button onclick="calc4()">احسب</button>
+<div class="result" id="r4"><div class="big" id="b4"></div><p id="s4"></p></div>
+</div>
+
+<div class="panel">
+<h2>القوانين باختصار</h2>
+<ul>
+<li><strong>نسبة من رقم:</strong> الناتج = (النسبة ÷ 100) × الرقم.</li>
+<li><strong>رقم كنسبة:</strong> النسبة = (الرقم ÷ الإجمالي) × 100.</li>
+<li><strong>نسبة التغيير:</strong> ((الجديد − القديم) ÷ القديم) × 100. لو الناتج موجب يبقى زيادة، ولو سالب يبقى نقص.</li>
+<li><strong>السعر بعد الخصم:</strong> السعر × (100 − الخصم) ÷ 100.</li>
+<li><strong>السعر قبل الخصم:</strong> السعر بعد الخصم × 100 ÷ (100 − الخصم).</li>
+</ul>
+</div>
+
+<div class="panel">
+<h2>أسئلة شائعة</h2>
+<h3>إزاي أحسب نسبة من رقم بسرعة؟</h3>
+<p>مثال سريع: 15% من 200 = 30، لأن 15 ÷ 100 = 0.15 و0.15 × 200 = 30. الحاسبة فوق بتعمل نفس الخطوة في أي رقم.</p>
+<h3>النسبة المئوية والفرق بين رقمين هما نفس الحاجة؟</h3>
+<p>لأ. الفرق المطلق بين 200 و250 هو 50، لكن نسبة الزيادة 25% لأنها بتتحسب على الرقم القديم (50 ÷ 200).</p>
+<h3>لو الرقم القديم صفر؟</h3>
+<p>نسبة التغيير مش بتتحسب لما الرقم القديم صفر، لأن القسمة على صفر مالهاش معنى. الحاسبة بتنبّهك في الحالة دي.</p>
+</div>
+
+<p class="srcs">الحاسبة استرشادية، وتقدر تراجع القوانين المكتوبة فوق لو حبيت تتأكد من أي ناتج.</p>
+</main>
+
+<nav class="more" aria-label="كل الأدوات"><div class="wrap"><p><strong>كل الأدوات:</strong> <a href="thanaweya.html">الثانوية العامة</a> · <a href="eadadeya.html">الإعدادية</a> · <a href="tansiq.html">التنسيق</a> · <a href="gold.html">الذهب</a> · <a href="dollar.html">الدولار</a> · <a href="zakat.html">الزكاة</a> · <a href="pension.html">المعاش</a> · <a href="cv.html">السيرة الذاتية</a> · <a href="shahadat.html">الشهادات</a> · <a href="cover.html">خطاب التقديم</a> · <a href="gpa.html">المعدل التراكمي</a> · <a href="hijri.html">التاريخ الهجري</a> · <a href="bill.html">تقسيم الفاتورة</a> · <a href="percent.html">النسبة المئوية</a> · <a href="video-trim.html">قص الفيديو</a> · <a href="slides-video.html">فيديو من الصور</a></p></div></nav>
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p><p class="copy">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
+<script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function fmt(n){return n.toLocaleString('en-US',{maximumFractionDigits:2})}
+function show(rid,bid,sid,big,sub,cls){var r=document.getElementById(rid);r.className='result show';document.getElementById(bid).textContent=big;var s=document.getElementById(sid);s.className=cls||'';s.textContent=sub}
+function bad(rid,bid,sid,msg){show(rid,bid,sid,'—',msg,'bad')}
+function num(id){var v=document.getElementById(id).value;return v===''?NaN:parseFloat(v)}
+function calc1(){var p=num('p1a'),n=num('p1b');if(isNaN(p)||isNaN(n))return bad('r1','b1','s1','اكتب النسبة والرقم الأول.');var r=p/100*n;show('r1','b1','s1',fmt(r),p+'% من '+fmt(n)+' = '+fmt(r))}
+function calc2(){var a=num('p2a'),b=num('p2b');if(isNaN(a)||isNaN(b))return bad('r2','b2','s2','اكتب الرقمين.');if(b===0)return bad('r2','b2','s2','الإجمالي مينفعش يكون صفر.');var r=a/b*100;show('r2','b2','s2',fmt(r)+'%',fmt(a)+' من '+fmt(b)+' = '+fmt(r)+'%')}
+function calc3(){var o=num('p3a'),n=num('p3b');if(isNaN(o)||isNaN(n))return bad('r3','b3','s3','اكتب الرقم القديم والجديد.');if(o===0)return bad('r3','b3','s3','الرقم القديم مينفعش يكون صفر.');var r=(n-o)/o*100;var word=r>0?'زيادة':(r<0?'نقص':'مفيش تغيير');show('r3','b3','s3',(r>0?'+':'')+fmt(r)+'%',word+' بنسبة '+fmt(Math.abs(r))+'% (الفرق '+fmt(n-o)+')',r>0?'ok':(r<0?'bad':''))}
+function calc4(){var p=num('p4a'),d=num('p4b'),m=document.getElementById('p4m').value;if(isNaN(p)||isNaN(d))return bad('r4','b4','s4','اكتب السعر والنسبة.');if(d<0||d>=100)return bad('r4','b4','s4','النسبة لازم تكون بين 0 و100.');var r,sub;
+ if(m==='after'){r=p*(100-d)/100;sub='الخصم '+fmt(p-r)+' جنيه — السعر النهائي '+fmt(r)+' جنيه'}
+ else if(m==='before'){r=p*100/(100-d);sub='السعر الأصلي '+fmt(r)+' جنيه — قيمة الخصم '+fmt(r-p)+' جنيه'}
+ else {r=p*(100+d)/100;sub='الزيادة '+fmt(r-p)+' جنيه — السعر بعد الزيادة '+fmt(r)+' جنيه'}
+ show('r4','b4','s4',fmt(r)+' جنيه',sub)}
+</script>
+</body>
+</html>
