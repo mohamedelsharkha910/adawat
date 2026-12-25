@@ -75,6 +75,12 @@
 <script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 function daysInMonth(y,m){return new Date(y,m+1,0).getDate()}
+function addMonthsClamped(date,n){
+  var y=date.getFullYear(), m=date.getMonth()+n;
+  var yy=y+Math.floor(m/12), mm=((m%12)+12)%12;
+  var day=Math.min(date.getDate(), daysInMonth(yy,mm));
+  return new Date(yy,mm,day);
+}
 function calc(){
  var bdv=document.getElementById('bd').value;
  var atv=document.getElementById('at').value;
@@ -83,11 +89,11 @@ function calc(){
  var b=new Date(bdv+'T00:00:00'), at=atv?new Date(atv+'T00:00:00'):new Date();
  at.setHours(0,0,0,0);
  if(at<b){res.className='result show';big.textContent='—';sub.className='bad';sub.textContent='التاريخ المطلوب قبل تاريخ الميلاد.';tb.innerHTML='';return}
- var y=at.getFullYear()-b.getFullYear(), m=at.getMonth()-b.getMonth(), d=at.getDate()-b.getDate();
- if(d<0){m--;var pm=new Date(at.getFullYear(),at.getMonth(),0);d+=pm.getDate()}
- if(m<0){y--;m+=12}
- var ms=at-b, totalDays=Math.floor(ms/86400000);
- // next birthday
+ var months=(at.getFullYear()-b.getFullYear())*12+(at.getMonth()-b.getMonth());
+ var anchor=addMonthsClamped(b,months);
+ if(anchor>at){months--;anchor=addMonthsClamped(b,months)}
+ var y=Math.floor(months/12), m=months%12, d=Math.floor((at-anchor)/86400000);
+ var totalDays=Math.floor((at-b)/86400000);
  var nb=new Date(at.getFullYear(), b.getMonth(), b.getDate());
  if(b.getMonth()===1&&b.getDate()===29&&daysInMonth(at.getFullYear(),1)!==29) nb=new Date(at.getFullYear(),2,1);
  if(nb<at){ var ny=at.getFullYear()+1; nb=new Date(ny,b.getMonth(),b.getDate());
