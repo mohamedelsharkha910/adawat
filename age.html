@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/age.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة العمر — اعرف عمرك بالسنين والشهور والأيام</title>
+<meta name="description" content="حاسبة العمر بالعربي: اكتب تاريخ ميلادك واعرف عمرك بالسنين والشهور والأيام، وعدد الأيام اللي عشتها، وفاضل قد إيه لعيد ميلادك الجاي — مجانًا ومن غير تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة العمر — اعرف عمرك بالسنين والشهور والأيام">
+<meta property="og:description" content="احسب عمرك بالتفصيل من تاريخ ميلادك: سنين وشهور وأيام، إجمالي الأيام، والعد التنازلي لعيد ميلادك الجاي.">
+<meta property="og:url" content="https://mohamedelsharkha910.github.io/adawat/age.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578801043350770" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة العمر", "url": "https://mohamedelsharkha910.github.io/adawat/age.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[
+{"@type":"Question","name":"إزاي بيتحسب العمر بالسنين والشهور والأيام؟","acceptedAnswer":{"@type":"Answer","text":"بيتحسب الفرق بين تاريخ الميلاد والنهاردة بالسنين الكاملة الأول، وبعدها الشهور الكاملة الباقية، وبعدها الأيام. لو يوم النهاردة أصغر من يوم الميلاد، بنستلف شهر من الشهور ونحسب على أيام الشهر اللي قبله."}},
+{"@type":"Question","name":"هل يوم الميلاد نفسه بيتحسب؟","acceptedAnswer":{"@type":"Answer","text":"لأ، العمر بيتحسب من اليوم اللي بعد الميلاد. يعني اللي اتولد النهاردة عمره صفر يوم."}},
+{"@type":"Question","name":"ليه عمر الشخص اللي اتولد 29 فبراير بيتحسب إزاي؟","acceptedAnswer":{"@type":"Answer","text":"في السنين اللي مفيهاش 29 فبراير، عيد الميلاد بيتحسب 1 مارس. الحاسبة بتتعامل مع الحالة دي تلقائيًا."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="age.html">حاسبة العمر</a><a href="hijri.html">التاريخ الهجري</a><a href="percent.html">النسبة المئوية</a><a href="loan.html">القرض والتقسيط</a><a href="gpa.html">المعدل التراكمي</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة العمر</h1>
+<p class="lead">اكتب تاريخ ميلادك واعرف عمرك بالسنين والشهور والأيام، وعدد الأيام اللي عشتها، وفاضل كام يوم لعيد ميلادك الجاي. الحساب على جهازك، ومفيش أي بيانات بتتبعت لأي مكان.</p>
+
+<div class="panel">
+<div class="row">
+<div><label for="bd">تاريخ الميلاد</label><input type="date" id="bd"></div>
+<div><label for="at">احسب العمر في تاريخ (اختياري)</label><input type="date" id="at"></div>
+</div><br>
+<button onclick="calc()">احسب العمر</button>
+<div class="result" id="res">
+<div class="big" id="big"></div>
+<p id="sub" style="font-weight:700"></p>
+<table><tbody id="rows"></tbody></table>
+</div>
+</div>
+
+<div class="panel">
+<h2>إزاي الحساب بيتم؟</h2>
+<ul>
+<li>بنطرح تاريخ الميلاد من التاريخ المطلوب: سنين كاملة، وبعدها شهور كاملة، وبعدها الأيام الباقية.</li>
+<li>لو يوم الشهر الحالي أصغر من يوم الميلاد، بنستلف شهر ونحسب على أيام الشهر اللي فات (28 أو 29 أو 30 أو 31 حسب الشهر).</li>
+<li>عدد الأيام اللي عشتها = الفرق المطلق بين التاريخين بالأيام، وبيتحسب بالتقويم الميلادي العادي.</li>
+<li>عيد الميلاد الجاي بيتحسب على نفس اليوم والشهر في السنة الجاية، ولو التاريخ 29 فبراير في سنة مش كبيسة يبقى 1 مارس.</li>
+</ul>
+</div>
+
+<div class="panel">
+<h2>أسئلة شائعة</h2>
+<h3>هل يوم الميلاد نفسه بيتحسب من العمر؟</h3>
+<p>لأ. العمر بيبدأ من اليوم اللي بعد الميلاد، فاللي اتولد النهاردة عمره صفر يوم.</p>
+<h3>ليه الناتج بيختلف يوم عن يوم؟</h3>
+<p>لأن العمر بيتحسب لغاية النهاردة. لو حسبت بكرة هيزيد يوم واحد، ولو حسبت في تاريخ قديم هيرجع لورا.</p>
+<h3>عايز أعرف تاريخ ميلادي بالهجري؟</h3>
+<p>استخدم <a href="hijri.html">محوّل التاريخ الهجري والميلادي</a> وحوّل التاريخ في الاتجاهين.</p>
+</div>
+
+<p class="srcs">الحاسبة استرشادية، ولو محتاج تاريخ رسمي (أوراق، تأشيرات، تقديم وظيفة) ارجع لشهادة الميلاد.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p><p class="copy">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
+<script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function daysInMonth(y,m){return new Date(y,m+1,0).getDate()}
+function calc(){
+ var bdv=document.getElementById('bd').value;
+ var atv=document.getElementById('at').value;
+ var res=document.getElementById('res'),big=document.getElementById('big'),sub=document.getElementById('sub'),tb=document.getElementById('rows');
+ if(!bdv){res.className='result show';big.textContent='—';sub.className='bad';sub.textContent='اكتب تاريخ الميلاد الأول.';tb.innerHTML='';return}
+ var b=new Date(bdv+'T00:00:00'), at=atv?new Date(atv+'T00:00:00'):new Date();
+ at.setHours(0,0,0,0);
+ if(at<b){res.className='result show';big.textContent='—';sub.className='bad';sub.textContent='التاريخ المطلوب قبل تاريخ الميلاد.';tb.innerHTML='';return}
+ var y=at.getFullYear()-b.getFullYear(), m=at.getMonth()-b.getMonth(), d=at.getDate()-b.getDate();
+ if(d<0){m--;var pm=new Date(at.getFullYear(),at.getMonth(),0);d+=pm.getDate()}
+ if(m<0){y--;m+=12}
+ var ms=at-b, totalDays=Math.floor(ms/86400000);
+ // next birthday
+ var nb=new Date(at.getFullYear(), b.getMonth(), b.getDate());
+ if(b.getMonth()===1&&b.getDate()===29&&daysInMonth(at.getFullYear(),1)!==29) nb=new Date(at.getFullYear(),2,1);
+ if(nb<at){ var ny=at.getFullYear()+1; nb=new Date(ny,b.getMonth(),b.getDate());
+   if(b.getMonth()===1&&b.getDate()===29&&daysInMonth(ny,1)!==29) nb=new Date(ny,2,1); }
+ var daysToNb=Math.round((nb-at)/86400000);
+ res.className='result show';
+ big.textContent=y+' سنة و'+m+' شهر و'+d+' يوم';
+ sub.className='ok';
+ sub.textContent = daysToNb===0 ? 'كل سنة وانت طيب — النهاردة عيد ميلادك!' : 'فاضل '+daysToNb+' يوم على عيد ميلادك';
+ var h='<tr><th>البند</th><th>القيمة</th></tr>';
+ h+='<tr><td>العمر</td><td>'+y+' سنة و'+m+' شهر و'+d+' يوم</td></tr>';
+ h+='<tr><td>إجمالي الأيام</td><td>'+totalDays.toLocaleString('en-US')+' يوم</td></tr>';
+ h+='<tr><td>إجمالي الأسابيع</td><td>'+Math.floor(totalDays/7).toLocaleString('en-US')+' أسبوع</td></tr>';
+ h+='<tr><td>إجمالي الشهور</td><td>'+(y*12+m).toLocaleString('en-US')+' شهر</td></tr>';
+ h+='<tr><td>عيد الميلاد الجاي</td><td>'+nb.toLocaleDateString('ar-EG')+' (فاضل '+daysToNb+' يوم)</td></tr>';
+ tb.innerHTML=h;
+}
+</script>
+</body>
+</html>
