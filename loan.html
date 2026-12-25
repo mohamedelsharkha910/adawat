@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/loan.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة القرض والتقسيط — القسط الشهري وإجمالي الفوائد</title>
+<meta name="description" content="احسب قسطك الشهري وإجمالي الفوائد لأي قرض أو تقسيط: أدخل المبلغ والمدة ونسبة الفائدة، واختار الفائدة الثابتة أو المتناقصة — بالجنيه ومن غير تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة القرض والتقسيط — القسط الشهري وإجمالي الفوائد">
+<meta property="og:description" content="احسب القسط الشهري وإجمالي الفوائد لأي قرض أو تقسيط بالفائدة الثابتة أو المتناقصة.">
+<meta property="og:url" content="https://mohamedelsharkha910.github.io/adawat/loan.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578801043350770" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة القرض والتقسيط", "url": "https://mohamedelsharkha910.github.io/adawat/loan.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[
+{"@type":"Question","name":"إيه الفرق بين الفائدة الثابتة والمتناقصة؟","acceptedAnswer":{"@type":"Answer","text":"في الفائدة الثابتة بتتحسب الفايدة على المبلغ كله طول المدة، فالقسط ثابت وإجمالي الفايدة أعلى. في المتناقصة الفايدة بتتحسب على الرصيد المتبقي، فالقسط بيتحسب بمعادلة الأقساط المتساوية وإجمالي الفايدة أقل."}},
+{"@type":"Question","name":"إزاي بيتحسب القسط الشهري في الفائدة المتناقصة؟","acceptedAnswer":{"@type":"Answer","text":"القسط = المبلغ × (الفايدة الشهرية) ÷ (1 − (1 + الفايدة الشهرية) أس سالب عدد الشهور). الفايدة الشهرية = نسبة الفايدة السنوية ÷ 12."}},
+{"@type":"Question","name":"هل الحاسبة بتشمل مصاريف إدارية أو تأمين؟","acceptedAnswer":{"@type":"Answer","text":"لأ. الناتج للقسط والفوائد بس. البنوك عادة بتضيف مصاريف إدارية وتأمين على الحياة ودمغات، فاسأل البنك عن إجمالي المبلغ المستحق النهائي قبل التوقيع."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="loan.html">القرض والتقسيط</a><a href="percent.html">النسبة المئوية</a><a href="shahadat.html">الشهادات</a><a href="bill.html">تقسيم الفاتورة</a><a href="zakat.html">الزكاة</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة القرض والتقسيط</h1>
+<p class="lead">اعرف قسطك الشهري وإجمالي الفوايد قبل ما توقّع. اكتب المبلغ والمدة ونسبة الفايدة، واختار الفايدة الثابتة أو المتناقصة — الحساب على جهازك من غير تسجيل.</p>
+
+<div class="panel">
+<div class="row">
+<div><label for="amount">مبلغ القرض (جنيه)</label><input type="number" id="amount" min="0" step="1000" inputmode="decimal" placeholder="مثال: 100000"></div>
+<div><label for="years">المدة (سنين)</label><input type="number" id="years" min="0.5" step="0.5" inputmode="decimal" placeholder="مثال: 3"></div>
+</div>
+<div class="row3">
+<div><label for="rate">الفايدة السنوية %</label><input type="number" id="rate" min="0" step="0.25" inputmode="decimal" placeholder="مثال: 21"></div>
+<div><label for="method">طريقة الفايدة</label>
+<select id="method">
+<option value="flat">ثابتة (على المبلغ كله)</option>
+<option value="declining">متناقصة (على الرصيد المتبقي)</option>
+</select></div>
+<div><label for="fee">مصاريف إدارية % (اختياري)</label><input type="number" id="fee" min="0" step="0.25" value="0" inputmode="decimal"></div>
+</div><br>
+<button onclick="calc()">احسب القسط</button>
+<div class="result" id="res">
+<div class="big" id="big"></div>
+<p id="sub" style="font-weight:700"></p>
+<table><tbody id="rows"></tbody></table>
+</div>
+</div>
+
+<div class="panel">
+<h2>إزاي الحساب بيتم؟</h2>
+<ul>
+<li><strong>فايدة ثابتة:</strong> الفايدة = المبلغ × النسبة × عدد السنين. القسط = (المبلغ + الفايدة + المصاريف) ÷ عدد الشهور.</li>
+<li><strong>فايدة متناقصة:</strong> القسط بيتحسب بمعادلة الأقساط المتساوية على الرصيد المتبقي: القسط = المبلغ × (الفايدة الشهرية) ÷ (1 − (1 + الفايدة الشهرية) أس سالب عدد الشهور).</li>
+<li>المصاريف الإدارية بتتحسب على المبلغ الأصلي وبتتوزع على الشهور.</li>
+<li>البنوك في مصر بتحسب الفايدة على أساس 360 يوم في السنة غالبًا، والفرق بيظهر في القسط الأخير — اسأل البنك عن الجدول التفصيلي.</li>
+</ul>
+</div>
+
+<div class="panel">
+<h2>أسئلة شائعة</h2>
+<h3>إيه الفرق بين الفايدة الثابتة والمتناقصة؟</h3>
+<p>الثابتة بتتحسب على المبلغ كله من أول يوم لآخر يوم، فالقسط ثابت لكن إجمالي الفوايد أعلى. المتناقصة بتتحسب على الرصيد المتبقي، فالقسط بيتحسب بمعادلة الأقساط المتساوية وإجمالي الفوايد أقل. قبل ما تختار، اسأل البنك مكتوب في العقد أي طريقة.</p>
+<h3>هل الحاسبة دي هي اللي البنك بيستخدمها؟</h3>
+<p>الحاسبة بتستخدم نفس المعادلات المتعارف عليها، لكن البنك بيضيف مصاريف إدارية وتأمين ودمغات ورسوم، وممكن يحسب الفايدة بطريقة مختلفة شوية. الناتج هنا استرشادي للمقارنة بين العروض.</p>
+<h3>التقسيط في المحلات بيتحسب إزاي؟</h3>
+<p>غالبًا بفايدة ثابتة على المبلغ كله، وأحيانًا بيبقى فيه مقدم. لو فيه مقدم، اطرحه من المبلغ الأول وبعدين احسب الباقي.</p>
+</div>
+
+<p class="srcs">الحاسبة استرشادية، والعقد وجدول الأقساط من البنك هما المرجع النهائي.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p><p class="copy">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
+<script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function money(n){return n.toLocaleString('en-US',{maximumFractionDigits:2})}
+function calc(){
+ var P=parseFloat(document.getElementById('amount').value);
+ var yrs=parseFloat(document.getElementById('years').value);
+ var r=parseFloat(document.getElementById('rate').value);
+ var fee=parseFloat(document.getElementById('fee').value)||0;
+ var m=document.getElementById('method').value;
+ var res=document.getElementById('res'),big=document.getElementById('big'),sub=document.getElementById('sub'),tb=document.getElementById('rows');
+ if(!(P>0)||!(yrs>0)||isNaN(r)){res.className='result show';big.textContent='—';sub.className='bad';sub.textContent='اكتب المبلغ والمدة ونسبة الفايدة.';tb.innerHTML='';return}
+ if(r<0||fee<0){res.className='result show';big.textContent='—';sub.className='bad';sub.textContent='النسب لازم تكون أرقام موجبة.';tb.innerHTML='';return}
+ var n=Math.round(yrs*12), i=r/100/12, feeAmt=P*fee/100;
+ var monthly, totalInt;
+ if(m==='flat'){ totalInt=P*(r/100)*yrs; monthly=(P+totalInt+feeAmt)/n; }
+ else {
+   if(i===0){ monthly=(P+feeAmt)/n; totalInt=0; }
+   else { monthly=P*i/(1-Math.pow(1+i,-n)); totalInt=monthly*n-P; }
+   monthly=monthly+feeAmt/n;
+ }
+ var total=P+totalInt+feeAmt;
+ res.className='result show';
+ big.textContent=money(monthly)+' جنيه';
+ sub.className='ok';
+ sub.textContent='القسط الشهري على '+n+' شهر';
+ var h='<tr><th>البند</th><th>القيمة</th></tr>';
+ h+='<tr><td>مبلغ القرض</td><td>'+money(P)+' جنيه</td></tr>';
+ h+='<tr><td>إجمالي الفوايد</td><td>'+money(totalInt)+' جنيه</td></tr>';
+ if(feeAmt>0)h+='<tr><td>مصاريف إدارية ('+fee+'%)</td><td>'+money(feeAmt)+' جنيه</td></tr>';
+ h+='<tr><td><strong>إجمالي المدفوع</strong></td><td><strong>'+money(total)+' جنيه</strong></td></tr>';
+ h+='<tr><td>عدد الشهور</td><td>'+n+'</td></tr>';
+ h+='<tr><td>طريقة الفايدة</td><td>'+(m==='flat'?'ثابتة':'متناقصة')+'</td></tr>';
+ tb.innerHTML=h;
+}
+</script>
+</body>
+</html>
