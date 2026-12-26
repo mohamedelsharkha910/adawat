@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/bmi.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة كتلة الجسم BMI — اعرف وزنك الصحي لطولك</title>
+<meta name="description" content="حاسبة كتلة الجسم BMI: اكتب وزنك وطولك واعرف مؤشر كتلة الجسم وتصنيفه (نقص وزن، طبيعي، زيادة، سمنة) والوزن الصحي المناسب لطولك — من غير تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة كتلة الجسم BMI — اعرف وزنك الصحي لطولك">
+<meta property="og:description" content="احسب مؤشر كتلة الجسم وتصنيفه والوزن الصحي المناسب لطولك.">
+<meta property="og:url" content="https://mohamedelsharkha910.github.io/adawat/bmi.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578801043350770" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة كتلة الجسم BMI", "url": "https://mohamedelsharkha910.github.io/adawat/bmi.html", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "إيه هو مؤشر كتلة الجسم BMI؟", "acceptedAnswer": {"@type": "Answer", "text": "مؤشر كتلة الجسم = الوزن بالكيلوجرام ÷ (الطول بالمتر × الطول بالمتر). مثال: وزن 80 كجم وطول 1.75 م = 80 ÷ (1.75×1.75) = 26.1، وده يعتبر زيادة في الوزن حسب تصنيف منظمة الصحة العالمية."}}, {"@type": "Question", "name": "إيه نطاق الوزن الطبيعي؟", "acceptedAnswer": {"@type": "Answer", "text": "الوزن الطبيعي هو اللي مؤشر كتلة الجسم فيه بين 18.5 و24.9. أقل من 18.5 نقص وزن، ومن 25 لـ29.9 زيادة في الوزن، ومن 30 سمنة."}}, {"@type": "Question", "name": "هل مؤشر كتلة الجسم دقيق لكل الناس؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، هو أداة فرز أولية بس. مش بينفع مع الأطفال والمراهقين ولا الحوامل ولا الرياضيين، وكبار السن بيحتاجوا تقييم مختلف. القرار الطبي دايمًا عند الدكتور."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="units.html">تحويل الوحدات</a><a href="percent.html">النسبة المئوية</a><a href="bill.html">تقسيم الفاتورة</a><a href="age.html">حاسبة العمر</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة كتلة الجسم (BMI)</h1>
+<p class="lead">اكتب وزنك وطولك، واعرف مؤشر كتلة الجسم وتصنيفه والوزن الصحي المناسب لطولك. الحساب على جهازك من غير تسجيل ومفيش بيانات بتتبعت لأي مكان.</p>
+
+<div class="panel">
+<div class="row">
+<div><label for="weight">الوزن (كجم)</label><input type="number" id="weight" min="1" step="0.1" inputmode="decimal" placeholder="مثال: 80"></div>
+<div><label for="height">الطول (سم)</label><input type="number" id="height" min="50" max="250" step="1" inputmode="numeric" placeholder="مثال: 175"></div>
+</div><br>
+<button onclick="calc()">احسب كتلة الجسم</button>
+<div class="result" id="res">
+<div class="big" id="big"></div>
+<p id="sub" style="font-weight:700"></p>
+<table><tbody id="rows"></tbody></table>
+</div>
+</div>
+
+<div class="panel">
+<h2>تصنيف منظمة الصحة العالمية</h2>
+<div class="tbl-wrap"><table class="data">
+<tr><th>التصنيف</th><th>مؤشر كتلة الجسم</th><th>يعني إيه</th></tr>
+<tr><td>نقص في الوزن</td><td>أقل من 18.5</td><td>الوزن أقل من الطبيعي، يستاهل متابعة تغذية</td></tr>
+<tr><td>وزن طبيعي</td><td>18.5 – 24.9</td><td>النطاق الصحي لمعظم البالغين</td></tr>
+<tr><td>زيادة في الوزن</td><td>25 – 29.9</td><td>فوق الطبيعي، والأفضل إنقاص بسيط</td></tr>
+<tr><td>سمنة درجة أولى</td><td>30 – 34.9</td><td>خطورة صحية أعلى، يُنصح بمتابعة طبية</td></tr>
+<tr><td>سمنة درجة تانية</td><td>35 – 39.9</td><td>خطورة عالية</td></tr>
+<tr><td>سمنة مفرطة</td><td>40 أو أكتر</td><td>خطورة عالية جدًا</td></tr>
+</table></div>
+</div>
+
+<div class="panel">
+<h2>إزاي بيتحسب؟</h2>
+<ul>
+<li>المؤشر = الوزن بالكيلوجرام ÷ (الطول بالمتر)². مثال: 80 كجم وطول 1.75 م = 80 ÷ 3.0625 = 26.1.</li>
+<li>الوزن الصحي لطولك = من 18.5 × (الطول بالمتر)² لحد 24.9 × (الطول بالمتر)².</li>
+<li>المؤشر مش مقياس دهون مباشر: بيعتمد على الوزن والطول بس، ومش بيفرّق بين العضل والدهون.</li>
+</ul>
+</div>
+
+<div class="panel">
+<h2>أسئلة شائعة</h2>
+<h3>هل المؤشر دقيق لكل الناس؟</h3>
+<p>لأ. مش مناسب للأطفال والمراهقين (لهم جداول حسب السن والجنس)، ولا للحوامل، ولا للرياضيين لأن العضلات بترفع الوزن من غير زيادة دهون، وكبار السن بيحتاجوا تقييم مختلف. هو أداة فرز سريعة مش تشخيص.</p>
+<h3>لو المؤشر عالي، أعمل إيه؟</h3>
+<p>مش لازم تبدأ دايت قاسي من نفسك. الأفضل تكلم دكتور أو أخصائي تغذية، ويقيس معاك محيط الوسط ونسبة الدهون والتاريخ الصحي. التغيير التدريجي في الأكل والحركة أأمن من الحميات السريعة.</p>
+<h3>محيط الوسط مهم ليه؟</h3>
+<p>لأن دهون البطن ليها علاقة أكبر بمخاطر القلب والسكري من الوزن الكلي. فيه ناس مؤشرهم طبيعي ومحيط وسطهم عالي، وده برضه يستاهل متابعة.</p>
+</div>
+
+<p class="srcs">التصنيفات على أساس تصنيف منظمة الصحة العالمية (WHO) للبالغين. الحاسبة استرشادية ومش بديل عن استشارة طبية.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> · <a href="about.html">عن الموقع</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">الخصوصية</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p><p class="copy">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
+<script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function n1(x){return x.toLocaleString('en-US',{maximumFractionDigits:1})}
+function calc(){
+ var w=parseFloat(document.getElementById('weight').value);
+ var h=parseFloat(document.getElementById('height').value);
+ var res=document.getElementById('res'),big=document.getElementById('big'),sub=document.getElementById('sub'),tb=document.getElementById('rows');
+ res.className='result show';
+ if(!(w>0)||!(h>50)){big.textContent='—';sub.className='bad';sub.textContent='اكتب وزن صحيح بالكيلو وطول صحيح بالسنتيمتر.';tb.innerHTML='';return}
+ if(h>250||w>400){big.textContent='—';sub.className='bad';sub.textContent='اتأكد من الأرقام: الطول بالسنتيمتر (مثال 175) والوزن بالكيلوجرام.';tb.innerHTML='';return}
+ var m=h/100, bmi=w/(m*m), cat, cls='ok';
+ if(bmi<18.5){cat='نقص في الوزن';cls='bad'}
+ else if(bmi<25){cat='وزن طبيعي'}
+ else if(bmi<30){cat='زيادة في الوزن';cls='bad'}
+ else if(bmi<35){cat='سمنة درجة أولى';cls='bad'}
+ else if(bmi<40){cat='سمنة درجة تانية';cls='bad'}
+ else {cat='سمنة مفرطة';cls='bad'}
+ var lo=18.5*m*m, hi=24.9*m*m;
+ big.textContent=n1(bmi);
+ sub.className=cls;
+ sub.textContent='التصنيف: '+cat;
+ var t='<tr><th>البند</th><th>القيمة</th></tr>';
+ t+='<tr><td>مؤشر كتلة الجسم</td><td>'+n1(bmi)+'</td></tr>';
+ t+='<tr><td>التصنيف</td><td>'+cat+'</td></tr>';
+ t+='<tr><td>الوزن الصحي لطولك</td><td>'+n1(lo)+' – '+n1(hi)+' كجم</td></tr>';
+ if(w<lo){t+='<tr><td>محتاج تزيد</td><td>'+n1(lo-w)+' كجم للحد الأدنى الصحي</td></tr>'}
+ else if(w>hi){t+='<tr><td>محتاج تنقص</td><td>'+n1(w-hi)+' كجم للحد الأعلى الصحي</td></tr>'}
+ else {t+='<tr><td>وزنك</td><td>داخل النطاق الصحي</td></tr>'}
+ t+='<tr><td>الطول بالمتر</td><td>'+n1(m)+' م</td></tr>';
+ tb.innerHTML=t;
+}
+</script>
+</body>
+</html>
