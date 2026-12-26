@@ -105,11 +105,11 @@ function calc(){
  var t='<tr><th>البند</th><th>القيمة</th></tr>';
  t+='<tr><td>مؤشر كتلة الجسم</td><td>'+n1(bmi)+'</td></tr>';
  t+='<tr><td>التصنيف</td><td>'+cat+'</td></tr>';
- t+='<tr><td>الوزن الصحي لطولك</td><td>'+n1(lo)+' – '+n1(hi)+' كجم</td></tr>';
+ t+='<tr><td>الوزن الصحي لطولك</td><td>من '+n1(lo)+' إلى '+n1(hi)+' كجم</td></tr>';
  if(w<lo){t+='<tr><td>محتاج تزيد</td><td>'+n1(lo-w)+' كجم للحد الأدنى الصحي</td></tr>'}
  else if(w>hi){t+='<tr><td>محتاج تنقص</td><td>'+n1(w-hi)+' كجم للحد الأعلى الصحي</td></tr>'}
  else {t+='<tr><td>وزنك</td><td>داخل النطاق الصحي</td></tr>'}
- t+='<tr><td>الطول بالمتر</td><td>'+n1(m)+' م</td></tr>';
+ t+='<tr><td>الطول بالمتر</td><td>'+m.toFixed(2)+' م</td></tr>';
  tb.innerHTML=t;
 }
 </script>
