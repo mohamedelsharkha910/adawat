@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/tdee.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة السعرات الحرارية اليومية — كم سعرة تحتاج في اليوم؟</title>
+<meta name="description" content="احسب احتياجك اليومي من السعرات الحرارية (BMR وTDEE) حسب الوزن والطول والسن ومستوى النشاط، واعرف كام سعرة تخس بيها أو تزيد وزنك — من غير تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة السعرات الحرارية اليومية — كم سعرة تحتاج في اليوم؟">
+<meta property="og:description" content="احسب احتياجك اليومي من السعرات (BMR وTDEE) وكام سعرة تخس بيها أو تزيد وزنك.">
+<meta property="og:url" content="https://mohamedelsharkha910.github.io/adawat/tdee.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578801043350770" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة السعرات الحرارية اليومية", "url": "https://mohamedelsharkha910.github.io/adawat/tdee.html", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="bmi.html">كتلة الجسم</a><a href="units.html">تحويل الوحدات</a><a href="percent.html">النسبة المئوية</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1 class="page-title">حاسبة السعرات الحرارية اليومية</h1>
+<p class="lead">اعرف احتياجك اليومي من السعرات (TDEE) وكام سعرة تحتاج عشان تخس أو تزيد وزنك. الحساب على جهازك، مفيش تسجيل ومفيش بيانات بتتبعت.</p>
+
+<div class="panel">
+<div class="row3">
+<div><label for="sex">النوع</label><select id="sex"><option value="m">راجل</option><option value="f">ست</option></select></div>
+<div><label for="age">السن (سنة)</label><input type="number" id="age" min="10" max="100" step="1" inputmode="numeric" placeholder="مثال: 30"></div>
+<div><label for="act">مستوى النشاط</label>
+<select id="act">
+<option value="1.2">قاعدي (شغل مكتبي، مفيش رياضة)</option>
+<option value="1.375" selected>نشاط خفيف (رياضة 1–3 أيام)</option>
+<option value="1.55">نشاط متوسط (رياضة 3–5 أيام)</option>
+<option value="1.725">نشاط عالي (رياضة 6–7 أيام)</option>
+<option value="1.9">نشاط عالي جدًا (شغل بدني + رياضة)</option>
+</select></div>
+</div>
+<div class="row">
+<div><label for="weight">الوزن (كجم)</label><input type="number" id="weight" min="20" step="0.1" inputmode="decimal" placeholder="مثال: 80"></div>
+<div><label for="height">الطول (سم)</label><input type="number" id="height" min="100" max="230" step="1" inputmode="numeric" placeholder="مثال: 175"></div>
+</div><br>
+<button onclick="calc()">احسب السعرات</button>
+<div class="result" id="res">
+<div class="big" id="big"></div>
+<p id="sub" style="font-weight:700"></p>
+<table><tbody id="rows"></tbody></table>
+</div>
+</div>
+
+<div class="panel">
+<h2>إزاي الحساب بيتم؟</h2>
+<ul>
+<li>أول حاجة بنحسب معدل الأيض الأساسي (BMR) بمعادلة Mifflin-St Jeor: للرجال 10×الوزن + 6.25×الطول − 5×السن + 5، وللستات 10×الوزن + 6.25×الطول − 5×السن − 161.</li>
+<li>بعدين بنضرب في معامل النشاط عشان نطلع إجمالي احتياجك اليومي (TDEE).</li>
+<li>كيلو الدهون حوالي 7700 سعرة، فخفض 500 سعرة يوميًا معناه نزول حوالي نص كيلو في الأسبوع — وده المعدل الآمن الشائع.</li>
+</ul>
+</div>
+
+<div class="panel">
+<h2>ملاحظات مهمة</h2>
+<ul>
+<li>الأرقام تقديرية: بتعتمد على معادلة إحصائية، والفرق بين شخص وتاني ممكن يوصل 10–15%. عدّل الأرقام حسب اللي بتشوفه على الميزان خلال أسبوعين.</li>
+<li>لو حامل أو مرضعة، أو عندك مرض مزمن (سكري، غدة درقية، كلى)، أو بتاخد أدوية، أو تحت 18 سنة — الحساب مش مناسب، لازم متابعة دكتور أو أخصائي تغذية.</li>
+<li>متقللش السعرات عن 1200 للستات أو 1500 للرجال من غير إشراف طبي.</li>
+<li>لو عايز تعرف مؤشر كتلة جسمك كمان، استخدم <a href="bmi.html">حاسبة كتلة الجسم</a>.</li>
+</ul>
+</div>
+
+<div class="panel">
+<h2>أسئلة شائعة</h2>
+<h3>إيه الفرق بين BMR وTDEE؟</h3>
+<p>BMR هو السعرات اللي جسمك بيحرقها وهو ساكن تمامًا (تنفس، قلب، خلايا). TDEE هو إجمالي اللي بيحرقه في يومك كامل بعد ما تضيف الحركة والرياضة والشغل. الأكل بيتم على أساس TDEE.</p>
+<h3>كام سعرة أقل عشان أخس؟</h3>
+<p>خفض من 300 لـ500 سعرة تحت TDEE بيدّي نزول آمن (حوالي نص كيلو في الأسبوع). الخفض الكبير بيبطّأ الحرق وبيخليك تخسر عضل، ومش مستدام.</p>
+<h3>هل التمرين بيزوّد الاحتياج؟</h3>
+<p>أيوه، وده اللي معامل النشاط بيغطيه. لو بتمرن أيام معينة بس، اختار المعامل الأقرب لأغلب أسبوعك، أو احسب على أساس أيام الراحة وضيف سعرات يوم التمرين.</p>
+</div>
+
+<p class="srcs">المعادلة: Mifflin-St Jeor (1990)، وهي الأكثر استخدامًا في التغذية الإكلينيكية. الحاسبة استرشادية ومش بديل عن استشارة طبية.</p>
+</main>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> · <a href="about.html">عن الموقع</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">الخصوصية</a> — النتائج استرشادية والمرجع النهائي الجهات الرسمية.</p><p class="copy">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
+<script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function r0(x){return Math.round(x).toLocaleString('en-US')}
+function calc(){
+ var sex=document.getElementById('sex').value;
+ var age=parseFloat(document.getElementById('age').value);
+ var act=parseFloat(document.getElementById('act').value);
+ var w=parseFloat(document.getElementById('weight').value);
+ var h=parseFloat(document.getElementById('height').value);
+ var res=document.getElementById('res'),big=document.getElementById('big'),sub=document.getElementById('sub'),tb=document.getElementById('rows');
+ res.className='result show';
+ if(!(w>20)||!(h>100)||!(age>=10)){big.textContent='—';sub.className='bad';sub.textContent='اكتب الوزن والطول والسن صح (الوزن بالكيلو والطول بالسنتيمتر).';tb.innerHTML='';return}
+ var bmr=10*w+6.25*h-5*age+(sex==='m'?5:-161);
+ var tdee=bmr*act;
+ var lose=Math.max(sex==='f'?1200:1500, tdee-500);
+ var gain=tdee+400;
+ big.textContent=r0(tdee)+' سعرة';
+ sub.className='ok';
+ sub.textContent='احتياجك اليومي للحفاظ على وزنك الحالي';
+ var t='<tr><th>البند</th><th>السعرات</th></tr>';
+ t+='<tr><td>معدل الأيض الأساسي (BMR)</td><td>'+r0(bmr)+'</td></tr>';
+ t+='<tr><td><strong>الاحتياج اليومي (TDEE)</strong></td><td><strong>'+r0(tdee)+'</strong></td></tr>';
+ t+='<tr><td>لإنقاص الوزن (نص كيلو/أسبوع)</td><td>'+r0(lose)+'</td></tr>';
+ t+='<tr><td>لزيادة الوزن بشكل بسيط</td><td>'+r0(gain)+'</td></tr>';
+ t+='<tr><td>للحفاظ على الوزن</td><td>'+r0(tdee)+'</td></tr>';
+ tb.innerHTML=t;
+}
+</script>
+</body>
+</html>
