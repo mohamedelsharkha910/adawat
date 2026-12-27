@@ -37,7 +37,9 @@
 .day-h{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:11px 12px;cursor:pointer}
 .day-h .dt{font-weight:800;font-size:15px;line-height:1.35}
 .day-h .dt small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
-.day-h .dsum{font-weight:800;font-size:17px;color:var(--brand);white-space:nowrap}
+.day-h .dbox{text-align:center;white-space:nowrap}
+.day-h .dbox span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.2}
+.day-h .dsum{display:block;font-weight:800;font-size:21px;color:var(--brand);line-height:1.25}
 .day-h .dsum.zero{color:#9aa5ad}
 .day.today{border-color:var(--brand);box-shadow:0 2px 10px rgba(14,122,95,.12)}
 .day.today .day-h .dt small{color:var(--brand);font-weight:700}
@@ -65,9 +67,9 @@
 .chip.on{border-color:var(--brand);box-shadow:0 0 0 2px rgba(14,122,95,.18)}
 .hint{font-size:12.5px;color:var(--muted);margin:0 0 8px}
 .bg-fixed{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:20}
-.bg-fixed .in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;text-align:center}
-.bg-fixed .in span{display:block;font-size:11px;color:var(--muted);line-height:1.2}
-.bg-fixed .in b{display:block;font-size:15px;font-weight:800;margin-top:2px}
+.bg-fixed .in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:3px;text-align:center}
+.bg-fixed .in span{display:block;font-size:10.5px;color:var(--muted);line-height:1.2}
+.bg-fixed .in b{display:block;font-size:14px;font-weight:800;margin-top:2px}
 .bg-fixed .pos b{color:#0e7a5f}
 .bg-fixed .neg b{color:#b3261e}
 .empty{text-align:center;color:var(--muted);padding:12px 0;font-size:14px}
@@ -115,7 +117,8 @@
 
 <div class="bg-fixed"><div class="in">
 <div><span>معايا</span><b id="fBudget">0</b></div>
-<div><span>المصروف</span><b id="fTotal">0</b></div>
+<div><span>مصروف اليوم</span><b id="fToday">0</b></div>
+<div><span>المجموع</span><b id="fTotal">0</b></div>
 <div id="fRemBox"><span>الفاضل</span><b id="fRemain">0</b></div>
 <div id="fPerBox"><span>في اليوم</span><b id="fPer">—</b></div>
 </div></div>
@@ -183,6 +186,7 @@ function updateTotals(){
   setSign(document.getElementById('remBox'),t.remain);
   setSign(document.getElementById('perBox'),t.per==null?0:t.per);
   document.getElementById('fBudget').textContent=nf(t.budget);
+  var ft=document.getElementById('fToday'); if(ft) ft.textContent=nf(dayTotal(todayISO()));
   document.getElementById('fTotal').textContent=nf(t.total);
   document.getElementById('fRemain').textContent = hasBudget ? nf(t.remain) : '—';
   document.getElementById('fPer').textContent = (!hasBudget || t.per==null) ? '—' : nf(t.per);
@@ -249,11 +253,15 @@ function dayRow(iso,isToday){
   var wrap=el('div','day'+(isToday?' today':' past'));
   var h=el('div','day-h');
   var dt=el('div','dt',fmtDate(iso));
-  var sub=el('small', null, isToday?'النهارده':(itemsOf(iso).length? itemsOf(iso).length+' بند':'من غير مصاريف'));
+  var cnt=effItems(iso).length;
+  var sub=el('small', null, (isToday?'النهارده · ':'')+(cnt? cnt+' بند':'من غير مصاريف'));
   dt.appendChild(sub);
-  var s=el('div','dsum'+(dayTotal(iso)?'':' zero'), nf(dayTotal(iso)));
+  var box=el('div','dbox');
+  box.appendChild(el('span',null,'مصروف اليوم'));
+  var s=el('b','dsum'+(dayTotal(iso)?'':' zero'), nf(dayTotal(iso)));
   s.setAttribute('data-sum',iso);
-  h.appendChild(dt); h.appendChild(s);
+  box.appendChild(s);
+  h.appendChild(dt); h.appendChild(box);
   h.onclick=function(){ state.open = (state.open===iso? '' : iso); save(); render(); };
   wrap.appendChild(h);
   if(state.open===iso) wrap.appendChild(editorFor(iso));
