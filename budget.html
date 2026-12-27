@@ -219,7 +219,9 @@ function periodDates(){
   while(d.getTime()<=end.getTime() && n<400){ out.push(isoOf(d)); d.setUTCDate(d.getUTCDate()+1); n++; }
   return out;
 }
-function fixedTotal(){ var f=state.fixed||[],t=0; for(var i=0;i<f.length;i++) t+=numv(f[i].a); return t; }
+function fixedTotal(){ var f=state.fixed||[],t=0;
+  for(var i=0;i<f.length;i++){ var it=(draftF && draftF.idx===i) ? {n:draftF.n,a:draftF.a} : f[i]; t+=numv(it.a); }
+  return t; }
 function totals(){
   var total=0;
   for(var k in state.days){ if(state.days.hasOwnProperty(k)) total+=dayTotal(k); }
@@ -412,6 +414,7 @@ function render(){
   renderSearch();
 }
 
+var draftF=null;
 function renderFixed(){
   var wrap=document.getElementById('fixedRows');
   if(!wrap) return;
@@ -419,14 +422,31 @@ function renderFixed(){
   var f=state.fixed||[];
   for(var i=0;i<f.length;i++){
     (function(it,idx){
-      var row=el('div','fx');
-      var nm=el('input'); nm.type='text'; nm.value=it.n||''; nm.placeholder='اسم المصروف';
-      var am=el('input'); am.type='number'; am.step='0.01'; am.inputMode='decimal'; am.placeholder='المبلغ'; am.value=it.a||'';
-      nm.oninput=function(){ it.n=nm.value; save(); };
-      am.oninput=function(){ it.a=am.value; save(); updateTotals(); };
-      var x=el('button','x','×'); x.type='button'; x.setAttribute('aria-label','امسح المصروف الثابت');
-      x.onclick=function(){ state.fixed.splice(idx,1); save(); renderFixed(); updateTotals(); };
-      row.appendChild(nm); row.appendChild(am); row.appendChild(x);
+      if(draftF && draftF.idx===idx){
+        var box=el('div','itm-edit');
+        var nm=el('input','iname'); nm.type='text'; nm.placeholder='اسم المصروف'; nm.value=draftF.n||'';
+        var am=el('input','iamt'); am.type='number'; am.step='0.01'; am.inputMode='decimal'; am.placeholder='المبلغ'; am.value=draftF.a||'';
+        nm.oninput=function(){ draftF.n=nm.value; };
+        am.oninput=function(){ draftF.a=am.value; updateTotals(); var ft=document.getElementById('fixedTotal'); if(ft) ft.textContent=nf(fixedTotal()); };
+        var btns=el('div','ebtns');
+        var sv=el('button','isave','حفظ'); sv.type='button';
+        sv.onclick=function(){ state.fixed[idx]={n:draftF.n||'',a:draftF.a||''}; draftF=null; save(); renderFixed(); updateTotals(); };
+        var cn=el('button','icancel','إلغاء'); cn.type='button';
+        cn.onclick=function(){ var cur=(state.fixed||[])[idx]||{}; if(!cur.n && !numv(cur.a)){ state.fixed.splice(idx,1); } draftF=null; save(); renderFixed(); updateTotals(); };
+        btns.appendChild(sv); btns.appendChild(cn);
+        var del=el('button','idel-row','امسح المصروف الثابت'); del.type='button';
+        del.onclick=function(){ if(!confirm('هتمسح المصروف الثابت ده. متأكد؟')) return; state.fixed.splice(idx,1); draftF=null; save(); renderFixed(); updateTotals(); };
+        box.appendChild(nm); box.appendChild(am); box.appendChild(btns); box.appendChild(del);
+        wrap.appendChild(box);
+        return;
+      }
+      var row=el('div','itm');
+      var nmTxt=(it.n||'').trim();
+      row.appendChild(el('span','inm', nmTxt || 'بدون اسم'));
+      row.appendChild(el('span','iam', numv(it.a)? nf(numv(it.a)) : '—'));
+      var ed=el('button','iedit','تعديل'); ed.type='button';
+      ed.onclick=function(){ draftF={idx:idx,n:it.n||'',a:it.a||''}; renderFixed(); };
+      row.appendChild(ed);
       wrap.appendChild(row);
     })(f[i],i);
   }
@@ -552,7 +572,7 @@ function resetAll(){
   var qel=document.getElementById('q');
   if(qel) qel.oninput=function(){ renderSearch(); };
   var af=document.getElementById('addFixed');
-  if(af) af.onclick=function(){ state.fixed.push({n:'',a:''}); save(); renderFixed(); };
+  if(af) af.onclick=function(){ state.fixed.push({n:'',a:''}); draftF={idx:state.fixed.length-1,n:'',a:''}; save(); renderFixed(); };
   renderFixed();
   s.onchange=function(){ state.start=s.value||t; if(state.end<state.start){ state.end=state.start; e.value=state.end; } save(); render(); };
   e.onchange=function(){ state.end=e.value||'2027-01-30'; if(state.end<state.start){ state.start=state.end; s.value=state.start; } save(); render(); };
