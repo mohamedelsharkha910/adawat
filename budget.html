@@ -66,6 +66,24 @@
 .chip.has b{color:var(--brand)}
 .chip.on{border-color:var(--brand);box-shadow:0 0 0 2px rgba(14,122,95,.18)}
 .hint{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.daysum{background:#f1f8f5;border:1px solid #bfe0d4;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px;font-weight:700;color:#25333c;display:flex;justify-content:space-between;align-items:center}
+.daysum b{font-size:19px;font-weight:800;color:var(--brand)}
+.qres{margin-top:10px}
+.qsum{font-size:13.5px;font-weight:800;color:var(--brand);margin-bottom:8px}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:6px}
+.qrow .qd{font-size:12px;color:var(--muted);grid-column:1/-1}
+.qrow .qn{font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qrow .qa{font-size:15px;font-weight:800;color:var(--brand);white-space:nowrap}
+.qempty{font-size:14px;color:var(--muted);text-align:center;padding:10px 0}
+#q{font-size:16px;padding:13px 12px;width:100%}
+.cv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cv:last-of-type{border-bottom:0}
+.cv b{font-size:15.5px;font-weight:800;color:#25333c;text-align:left}
+.ctop{margin-top:10px}
+.ctop .t{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.ctop .ti{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.ctop .ti:last-child{border-bottom:0}
+.ctop .ti b{font-weight:800;color:var(--brand);white-space:nowrap}
 .bg-fixed{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:20}
 .bg-fixed .in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:3px;text-align:center}
 .bg-fixed .in span{display:block;font-size:10.5px;color:var(--muted);line-height:1.2}
@@ -99,6 +117,20 @@
 <div class="b pos" id="perBox"><span>فاضل في اليوم</span><b id="perday">—</b></div>
 </div>
 <p class="cap" id="cap"></p>
+</div>
+
+<div class="panel">
+<h2>الاستهلاك</h2>
+<div class="cv"><span>متوسط صرفك في اليوم</span><b id="cAvg">—</b></div>
+<div class="cv"><span>فلوسك هتكفي</span><b id="cDays">—</b></div>
+<div class="cv"><span>مقارنة بالخطة</span><b id="cCmp">—</b></div>
+<div class="ctop" id="cTop"></div>
+</div>
+
+<div class="panel">
+<h2>دور على بند</h2>
+<input type="search" id="q" placeholder="اكتب اسم الحاجة — مثال: رز" autocomplete="off">
+<div class="qres" id="qres"></div>
 </div>
 
 <div class="panel">
@@ -143,6 +175,14 @@ function fmtDate(iso){ var d=parseISO(iso); if(!d) return iso||''; return d.getU
 function fmtDayMonth(iso){ var d=parseISO(iso); if(!d) return ''; return d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]; }
 
 var draft=null;
+function normAr(s){
+  return (s||'').toString().toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')
+    .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+    .replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+    .replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A')
+    .replace(/\u0640/g,'').trim();
+}
 function itemsOf(iso){ return state.days[iso]||[]; }
 function effItems(iso){
   var a=itemsOf(iso);
@@ -195,6 +235,7 @@ function updateTotals(){
   var ss=document.getElementById('startShow'), es=document.getElementById('endShow');
   if(ss) ss.textContent = state.start ? fmtDate(state.start) : '';
   if(es) es.textContent = state.end ? fmtDate(state.end) : '';
+  renderConsumption();
   var cap=document.getElementById('cap');
   if(!hasBudget){ cap.textContent='اكتب المبلغ اللي معايا عشان نحسب الفاضل وفاضل كام في اليوم.'; }
   else if(!state.start||!state.end||state.start>state.end){ cap.textContent='حدد تاريخ البداية والنهاية عشان نحسب فاضل كام في اليوم.'; }
@@ -213,7 +254,7 @@ function editorFor(iso){
         var nm=el('input','iname'); nm.type='text'; nm.placeholder='اشتريت إيه؟'; nm.value=draft.n||'';
         var am=el('input','iamt'); am.type='number'; am.step='0.01'; am.inputMode='decimal'; am.placeholder='بكام'; am.value=draft.a||'';
         nm.oninput=function(){ draft.n=nm.value; };
-        am.oninput=function(){ draft.a=am.value; updateTotals(); refreshRow(iso); };
+        am.oninput=function(){ draft.a=am.value; updateTotals(); refreshRow(iso); var dl=document.querySelector('[data-daysum="'+iso+'"]'); if(dl) dl.textContent=nf(dayTotal(iso)); };
         var btns=el('div','ebtns');
         var sv=el('button','isave','حفظ'); sv.type='button';
         sv.onclick=function(){ state.days[iso][idx]={n:draft.n||'',a:draft.a||''}; draft=null; save(); render(); };
@@ -239,6 +280,11 @@ function editorFor(iso){
   var add=el('button','add-item','+ أضف بند لليوم ده'); add.type='button';
   add.onclick=function(){ if(!state.days[iso]) state.days[iso]=[]; state.days[iso].push({n:'',a:''}); draft={iso:iso,idx:state.days[iso].length-1,n:'',a:''}; save(); render(); };
   b.appendChild(add);
+  var dl=el('div','daysum');
+  dl.appendChild(el('span',null,'مصروف اليوم'));
+  var db=el('b',null,nf(dayTotal(iso))); db.setAttribute('data-daysum',iso);
+  dl.appendChild(db);
+  b.appendChild(dl);
   return b;
 }
 
@@ -346,6 +392,81 @@ function render(){
   }
 
   updateTotals();
+  renderSearch();
+}
+
+function renderSearch(){
+  var box=document.getElementById('qres');
+  var inp=document.getElementById('q');
+  if(!box||!inp) return;
+  var q=normAr(inp.value);
+  box.innerHTML='';
+  if(!q) return;
+  var keys=[], hits=[], total=0;
+  for(var k in state.days){ if(state.days.hasOwnProperty(k)) keys.push(k); }
+  keys.sort();
+  for(var i=0;i<keys.length;i++){
+    var arr=state.days[keys[i]]||[];
+    for(var j=0;j<arr.length;j++){
+      var it=arr[j]||{};
+      if(normAr(it.n).indexOf(q)>=0){
+        hits.push({iso:keys[i],n:it.n||'',a:numv(it.a)});
+        total+=numv(it.a);
+      }
+    }
+  }
+  if(!hits.length){ box.appendChild(el('p','qempty','مفيش حاجة بالاسم ده')); return; }
+  box.appendChild(el('div','qsum','اتشرى '+hits.length+' مرة — إجمالي '+nf(total)+' جنيه'));
+  for(var x=0;x<hits.length;x++){
+    var row=el('div','qrow');
+    row.appendChild(el('div','qd',fmtDate(hits[x].iso)));
+    row.appendChild(el('div','qn',hits[x].n||'بدون اسم'));
+    row.appendChild(el('div','qa',nf(hits[x].a)));
+    box.appendChild(row);
+  }
+}
+
+function renderConsumption(){
+  var avgEl=document.getElementById('cAvg'), daysEl=document.getElementById('cDays'),
+      cmpEl=document.getElementById('cCmp'), topEl=document.getElementById('cTop');
+  if(!avgEl) return;
+  var t=totals();
+  var daysWith=0, groups={}, order=[];
+  for(var k in state.days){ if(!state.days.hasOwnProperty(k)) continue;
+    var arr=state.days[k]||[];
+    if(hasItems(k)) daysWith++;
+    for(var i=0;i<arr.length;i++){
+      var it=arr[i]||{}; var nm=(it.n||'').trim();
+      if(!nm) continue;
+      var key=normAr(nm);
+      if(!groups[key]){ groups[key]={name:nm,count:0,sum:0}; order.push(key); }
+      groups[key].count++; groups[key].sum+=numv(it.a);
+    }
+  }
+  var avg = daysWith? t.total/daysWith : null;
+  avgEl.textContent = avg==null? '—' : nf(avg)+' في اليوم';
+  var canDays = (avg && avg>0) ? Math.floor(t.remain/avg) : null;
+  daysEl.textContent = (t.remain<=0) ? 'خلص المبلغ' : (canDays==null? '—' : canDays+' يوم');
+  var cmp='—';
+  if(avg!=null && t.per!=null){
+    if(avg > t.per) cmp='إنت ماشي أسرع من الخطة';
+    else if(avg < t.per) cmp='إنت ماشي أقل من الخطة';
+    else cmp='ماشي زي الخطة';
+  }
+  cmpEl.textContent=cmp;
+  topEl.innerHTML='';
+  order.sort(function(a,b){ var A=groups[a],B=groups[b]; return (B.count-A.count)||(B.sum-A.sum); });
+  var top=order.slice(0,3);
+  if(top.length){
+    topEl.appendChild(el('div','t','أكتر بنود اتكررت'));
+    for(var x=0;x<top.length;x++){
+      var g=groups[top[x]];
+      var row=el('div','ti');
+      row.appendChild(el('span',null,g.name+' · '+g.count+' مرة'));
+      row.appendChild(el('b',null,nf(g.sum)));
+      topEl.appendChild(row);
+    }
+  }
 }
 
 function resetAll(){
@@ -388,6 +509,8 @@ function resetAll(){
   var b=document.getElementById('budget'), s=document.getElementById('start'), e=document.getElementById('end');
   b.value=state.budget; s.value=state.start; e.value=state.end;
   b.oninput=function(){ state.budget=b.value; save(); updateTotals(); };
+  var qel=document.getElementById('q');
+  if(qel) qel.oninput=function(){ renderSearch(); };
   s.onchange=function(){ state.start=s.value||t; if(state.end<state.start){ state.end=state.start; e.value=state.end; } save(); render(); };
   e.onchange=function(){ state.end=e.value||'2027-01-30'; if(state.end<state.start){ state.start=state.end; s.value=state.start; } save(); render(); };
   render();
