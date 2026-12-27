@@ -173,7 +173,7 @@ function updateTotals(){
   var cap=document.getElementById('cap');
   if(!state.start||!state.end||state.start>state.end){ cap.textContent='حدد تاريخ البداية والنهاية عشان نحسب فاضل كام في اليوم.'; }
   else if(t.remaining<=0){ cap.textContent='المدة خلصت — مفيش أيام فاضلة نحسب عليها.'; }
-  else { cap.textContent='فاضل '+nf(t.remain)+' على '+t.remaining+' يوم فاضل لحد '+fmtDayMonth(state.end)+' = '+nf(t.per)+' في اليوم.'; }
+  else { cap.textContent='فاضل '+nf(t.remain)+' ÷ '+t.remaining+' يوم فاضل = '+nf(t.per)+' في اليوم.'; }
 }
 
 function editorFor(iso){
