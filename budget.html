@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/budget.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة مصروف البيت — سجّل مصاريفك واعرف الباقي ونصيب الفرد</title>
+<meta name="description" content="حاسبة مصروف البيت: اكتب دخل الشهر وبنود المصاريف، والموقع يجمع ويطرح لوحده ويوريك الباقي ونصيب الفرد والمصروف اليومي المتاح. البيانات بتتحفظ على جهازك بس.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة مصروف البيت">
+<meta property="og:description" content="اجمع مصاريف البيت واعرف الباقي ونصيب الفرد والمصروف اليومي المتاح — كله على جهازك.">
+<meta property="og:url" content="https://mohamedelsharkha910.github.io/adawat/budget.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة مصروف البيت", "url": "https://mohamedelsharkha910.github.io/adawat/budget.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}
+</script>
+<style>
+.bg-wrap{padding-bottom:96px}
+.big-num{font-size:22px;font-weight:800;padding:14px;text-align:center}
+.bg-row{display:grid;grid-template-columns:1fr 120px 48px;gap:8px;margin-bottom:10px;align-items:center}
+.bg-row input{font-size:17px;padding:13px 10px}
+.bg-row .del{background:#fff;color:#b3261e;border:1px solid #e6c9c6;border-radius:12px;height:48px;font-size:20px;font-weight:800;padding:0}
+.bg-row .del:active{background:#fdeceb}
+.bg-add{width:100%;height:52px;font-size:17px}
+.bg-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.bg-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.bg-box span{display:block;font-size:13px;color:var(--muted)}
+.bg-box b{display:block;font-size:20px;font-weight:800;margin-top:4px}
+.bg-box.pos b{color:#0e7a5f}
+.bg-box.neg b{color:#b3261e}
+.bg-fixed{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.bg-fixed .in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.bg-fixed .in div span{display:block;font-size:12px;color:var(--muted)}
+.bg-fixed .in div b{display:block;font-size:17px;font-weight:800;margin-top:2px}
+.bg-fixed .pos b{color:#0e7a5f}
+.bg-fixed .neg b{color:#b3261e}
+@media(max-width:480px){.bg-row{grid-template-columns:1fr 110px 46px}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">🛠️ أدوات مصر</a>
+<nav class="top"><a href="index.html">الرئيسية</a><a href="bill.html">تقسيم الفاتورة</a><a href="loan.html">القرض</a></nav>
+</div></header>
+
+<main class="wrap bg-wrap">
+<h1 class="page-title">حاسبة مصروف البيت</h1>
+<p class="lead">اكتب دخل الشهر وبنود المصاريف، والحساب بيمشي لوحده: المجموع، والباقي، ونصيب الفرد، والمصروف اليومي المتاح. كل حاجة بتتحفظ على جهازك بس.</p>
+
+<div class="panel">
+<label for="income">دخل الشهر (جنيه)</label>
+<input class="big-num" type="number" id="income" min="0" step="0.01" inputmode="decimal" placeholder="0">
+</div>
+
+<div class="panel">
+<h2>المصاريف</h2>
+<div id="rows"></div>
+<button class="bg-add" type="button" onclick="addRow()">+ أضف بند</button>
+<div class="bg-sum">
+<div class="bg-box"><span>مجموع المصاريف</span><b id="total">0</b></div>
+<div class="bg-box" id="remBox"><span>الباقي</span><b id="remain">0</b></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>القسمة</h2>
+<div class="row">
+<div><label for="members">عدد أفراد البيت</label><input class="big-num" type="number" id="members" min="1" step="1" inputmode="numeric" value="4"></div>
+<div><label for="days">عدد أيام الشهر</label><input class="big-num" type="number" id="days" min="1" max="31" step="1" inputmode="numeric" value="30"></div>
+</div>
+<div class="bg-sum" style="margin-top:12px">
+<div class="bg-box"><span>نصيب الفرد من المصاريف</span><b id="perPerson">0</b></div>
+<div class="bg-box"><span>نصيب الفرد من المتبقي</span><b id="perPersonLeft">0</b></div>
+</div>
+<div class="bg-sum">
+<div class="bg-box"><span>المصروف اليومي المتاح</span><b id="perDay">0</b></div>
+<div class="bg-box"><span>نسبة المصاريف من الدخل</span><b id="pct">0%</b></div>
+</div>
+</div>
+
+<div class="panel">
+<button class="btn ghost" type="button" style="width:100%;height:52px;font-size:17px" onclick="resetAll()">صفر الكل</button>
+<p class="note" style="margin-bottom:0">كل الأرقام بتتحفظ في المتصفح على جهازك أنت، ومفيش أي حاجة بتتبعت لأي سيرفر. لو مسحت بيانات المتصفح هتتمسح معاها.</p>
+</div>
+</main>
+
+<div class="bg-fixed"><div class="in">
+<div><span>الدخل</span><b id="fIncome">0</b></div>
+<div><span>المصاريف</span><b id="fTotal">0</b></div>
+<div id="fRemBox"><span>الباقي</span><b id="fRemain">0</b></div>
+</div></div>
+
+<footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> · <a href="about.html">عن الموقع</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">الخصوصية</a></p><p class="copy">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
+<script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+var KEY='adawat-budget-v1';
+function nf(n){
+  if(!isFinite(n)) n=0;
+  var v=Math.round(n*100)/100;
+  return v.toLocaleString('en-US',{maximumFractionDigits:2});
+}
+function num(el){var v=parseFloat(el.value);return isNaN(v)?0:v}
+function addRow(name,amount){
+  var d=document.createElement('div');
+  d.className='bg-row';
+  d.innerHTML='<input type="text" class="rname" placeholder="اسم البند (إيجار، أكل، فواتير...)" value="'+(name?String(name).replace(/"/g,'&quot;'):'')+'">'
+    +'<input type="number" class="ramt" inputmode="decimal" step="0.01" placeholder="المبلغ" value="'+(amount!==undefined&&amount!==''?amount:'')+'">'
+    +'<button type="button" class="del" title="امسح البند" aria-label="امسح البند">×</button>';
+  d.querySelector('.del').onclick=function(){d.remove();if(!document.querySelectorAll('.bg-row').length)addRow('','');update()};
+  d.querySelector('.rname').oninput=update;
+  d.querySelector('.ramt').oninput=update;
+  document.getElementById('rows').appendChild(d);
+  return d;
+}
+function update(){
+  var income=num(document.getElementById('income'));
+  var rows=document.querySelectorAll('.bg-row'), total=0;
+  for(var i=0;i<rows.length;i++) total+=num(rows[i].querySelector('.ramt'));
+  var remain=income-total;
+  var members=parseInt(document.getElementById('members').value,10)||0;
+  var days=parseInt(document.getElementById('days').value,10)||0;
+  document.getElementById('total').textContent=nf(total);
+  document.getElementById('remain').textContent=nf(remain);
+  document.getElementById('remBox').className='bg-box '+(remain<0?'neg':'pos');
+  document.getElementById('fIncome').textContent=nf(income);
+  document.getElementById('fTotal').textContent=nf(total);
+  document.getElementById('fRemain').textContent=nf(remain);
+  document.getElementById('fRemBox').className=(remain<0?'neg':'pos');
+  document.getElementById('perPerson').textContent=members>0?nf(total/members):'—';
+  document.getElementById('perPersonLeft').textContent=members>0?nf(remain/members):'—';
+  document.getElementById('perDay').textContent=days>0?nf(remain/days):'—';
+  document.getElementById('pct').textContent=income>0?Math.round(total/income*100)+'%':'—';
+  save();
+}
+function save(){
+  try{
+    var rows=[],els=document.querySelectorAll('.bg-row');
+    for(var i=0;i<els.length;i++) rows.push({n:els[i].querySelector('.rname').value,a:els[i].querySelector('.ramt').value});
+    localStorage.setItem(KEY,JSON.stringify({income:document.getElementById('income').value,members:document.getElementById('members').value,days:document.getElementById('days').value,rows:rows}));
+  }catch(e){}
+}
+function resetAll(){
+  if(!confirm('هتمسح كل الأرقام والبنود. متأكد؟')) return;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  document.getElementById('income').value='';
+  document.getElementById('members').value='4';
+  document.getElementById('days').value=String(new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate());
+  document.getElementById('rows').innerHTML='';
+  addRow('','');addRow('','');addRow('','');
+  update();
+}
+(function(){
+  var defDays=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate();
+  document.getElementById('days').value=String(defDays);
+  var data=null;
+  try{data=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(data){
+    document.getElementById('income').value=data.income||'';
+    document.getElementById('members').value=data.members||'4';
+    document.getElementById('days').value=data.days||String(defDays);
+    var rs=(data.rows&&data.rows.length)?data.rows:[{n:'',a:''},{n:'',a:''},{n:'',a:''}];
+    for(var i=0;i<rs.length;i++) addRow(rs[i].n,rs[i].a);
+  }else{
+    addRow('إيجار','');addRow('أكل وشرب','');addRow('فواتير (كهربا/غاز/نت)','');
+  }
+  document.getElementById('income').oninput=update;
+  document.getElementById('members').oninput=update;
+  document.getElementById('days').oninput=update;
+  update();
+})();
+</script>
+</body>
+</html>
