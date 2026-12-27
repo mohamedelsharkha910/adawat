@@ -235,11 +235,6 @@ function editorFor(iso){
   var add=el('button','add-item','+ أضف بند لليوم ده'); add.type='button';
   add.onclick=function(){ if(!state.days[iso]) state.days[iso]=[]; state.days[iso].push({n:'',a:''}); draft={iso:iso,idx:state.days[iso].length-1,n:'',a:''}; save(); render(); };
   b.appendChild(add);
-  if(hasItems(iso)){
-    var clr=el('button','clr-day','امسح مصاريف اليوم ده'); clr.type='button';
-    clr.onclick=function(){ if(!confirm('هتمسح بنود اليوم ده. متأكد؟')) return; delete state.days[iso]; draft=null; save(); render(); };
-    b.appendChild(clr);
-  }
   return b;
 }
 
