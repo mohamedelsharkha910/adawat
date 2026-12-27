@@ -44,7 +44,7 @@
 .day.today{border-color:var(--brand);box-shadow:0 2px 10px rgba(14,122,95,.12)}
 .day.today .day-h .dt small{color:var(--brand);font-weight:700}
 .day-b{border-top:1px solid var(--line);padding:12px;background:#fbfdfc}
-.itm{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.itm{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
 .itm .inm{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .itm .iam{font-size:16px;font-weight:800;color:var(--brand);white-space:nowrap}
 .itm .iedit{background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:36px;padding:0 10px;font-size:13.5px;font-weight:700}
@@ -56,6 +56,7 @@
 .itm-edit .ebtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .itm-edit .isave{background:var(--brand);color:#fff;border:0;border-radius:10px;height:44px;font-size:15px;font-weight:800}
 .itm-edit .icancel{background:#fff;color:#5a6b74;border:1px solid var(--line);border-radius:10px;height:44px;font-size:15px;font-weight:700}
+.itm-edit .idel-row{width:100%;margin-top:8px;height:40px;font-size:14px;background:#fff;color:#b3261e;border:1px solid #e6c9c6;border-radius:10px;font-weight:700}
 .add-item{width:100%;height:48px;font-size:16px;background:#fff;color:var(--brand);border:1px solid var(--brand)}
 .clr-day{width:100%;height:44px;font-size:14px;background:#fff;color:#b3261e;border:1px solid #e6c9c6;margin-top:8px;border-radius:12px}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -108,15 +109,15 @@
 
 <main class="wrap bg-wrap">
 <h1 class="page-title">سجل مصاريف البيت</h1>
+
+<p class="lead">اكتب المبلغ اللي معاك، وحدد المدة من تاريخ لتاريخ، وسجّل مصروف كل يوم ببنوده. الموقع بيجمع كل يوم لوحده، ويوريك المجموع الكلي، والفاضل من فلوسك، وفاضل كام في اليوم لحد آخر المدة — وكل حاجة بتتحفظ على جهازك بس.</p>
+
 <div class="panel">
 <h2>مصاريف ثابتة</h2>
 <div id="fixedRows"></div>
 <button class="add-item" type="button" id="addFixed" style="height:44px;font-size:14.5px">+ أضف مصروف ثابت</button>
 <div class="fsum"><span>مجموع الثابت</span><b id="fixedTotal">0</b></div>
 </div>
-
-<p class="lead">اكتب المبلغ اللي معاك، وحدد المدة من تاريخ لتاريخ، وسجّل مصروف كل يوم ببنوده. الموقع بيجمع كل يوم لوحده، ويوريك المجموع الكلي، والفاضل من فلوسك، وفاضل كام في اليوم لحد آخر المدة — وكل حاجة بتتحفظ على جهازك بس.</p>
-
 <div class="panel">
 <label for="budget">المبلغ اللي معايا (جنيه)</label>
 <input class="big-num" type="number" id="budget" min="0" step="0.01" inputmode="decimal" placeholder="0">
@@ -277,7 +278,9 @@ function editorFor(iso){
         var cn=el('button','icancel','إلغاء'); cn.type='button';
         cn.onclick=function(){ var cur=itemsOf(iso)[idx]||{}; if(!cur.n && !numv(cur.a)){ state.days[iso].splice(idx,1); } draft=null; save(); render(); };
         btns.appendChild(sv); btns.appendChild(cn);
-        box.appendChild(nm); box.appendChild(am); box.appendChild(btns);
+        var dlrow=el('button','idel-row','امسح البند'); dlrow.type='button';
+        dlrow.onclick=function(){ if(!confirm('هتمسح البند ده. متأكد؟')) return; state.days[iso].splice(idx,1); draft=null; save(); render(); };
+        box.appendChild(nm); box.appendChild(am); box.appendChild(btns); box.appendChild(dlrow);
         b.appendChild(box);
         return;
       }
@@ -287,9 +290,7 @@ function editorFor(iso){
       row.appendChild(el('span','iam', nf(numv(it.a))));
       var ed=el('button','iedit','تعديل'); ed.type='button';
       ed.onclick=function(){ draft={iso:iso,idx:idx,n:it.n||'',a:it.a||''}; render(); };
-      var rm=el('button','idel','×'); rm.type='button'; rm.setAttribute('aria-label','امسح البند');
-      rm.onclick=function(){ state.days[iso].splice(idx,1); if(draft && draft.iso===iso && draft.idx===idx) draft=null; save(); render(); };
-      row.appendChild(ed); row.appendChild(rm);
+      row.appendChild(ed);
       b.appendChild(row);
     })(items[j],j);
   }
