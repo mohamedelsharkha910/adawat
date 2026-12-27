@@ -3,39 +3,50 @@
 <head>
 <meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/budget.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حاسبة مصروف البيت — سجّل مصاريفك واعرف الباقي ونصيب الفرد</title>
-<meta name="description" content="حاسبة مصروف البيت: اكتب دخل الشهر وبنود المصاريف، والموقع يجمع ويطرح لوحده ويوريك الباقي ونصيب الفرد والمصروف اليومي المتاح. البيانات بتتحفظ على جهازك بس.">
+<title>سجل مصاريف البيت — سجّل مصروف كل يوم واعرف الفاضل من فلوسك</title>
+<meta name="description" content="سجل مصاريف يومي: اكتب المبلغ اللي معاك، وسجّل مصروف كل يوم ببنوده، والموقع يجمع كل يوم لوحده ويوريك المجموع التراكمي والفاضل من فلوسك. البيانات بتتحفظ على جهازك بس.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="حاسبة مصروف البيت">
-<meta property="og:description" content="اجمع مصاريف البيت واعرف الباقي ونصيب الفرد والمصروف اليومي المتاح — كله على جهازك.">
+<meta property="og:title" content="سجل مصاريف البيت">
+<meta property="og:description" content="سجّل مصروف كل يوم، وشوف مجموع كل يوم والمجموع الكلي والفاضل من فلوسك.">
 <meta property="og:url" content="https://mohamedelsharkha910.github.io/adawat/budget.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة مصروف البيت", "url": "https://mohamedelsharkha910.github.io/adawat/budget.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "سجل مصاريف البيت", "url": "https://mohamedelsharkha910.github.io/adawat/budget.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}
 </script>
 <style>
-.bg-wrap{padding-bottom:96px}
-.big-num{font-size:22px;font-weight:800;padding:14px;text-align:center}
-.bg-row{display:grid;grid-template-columns:1fr 120px 48px;gap:8px;margin-bottom:10px;align-items:center}
-.bg-row input{font-size:17px;padding:13px 10px}
-.bg-row .del{background:#fff;color:#b3261e;border:1px solid #e6c9c6;border-radius:12px;height:48px;font-size:20px;font-weight:800;padding:0}
-.bg-row .del:active{background:#fdeceb}
-.bg-add{width:100%;height:52px;font-size:17px}
-.bg-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.bg-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-.bg-box span{display:block;font-size:13px;color:var(--muted)}
-.bg-box b{display:block;font-size:20px;font-weight:800;margin-top:4px}
-.bg-box.pos b{color:#0e7a5f}
-.bg-box.neg b{color:#b3261e}
+.bg-wrap{padding-bottom:104px}
+.big-num{font-size:24px;font-weight:800;padding:16px;text-align:center}
+.day{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.day-h{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:12px}
+.day-h .dt{font-weight:800;font-size:16px}
+.day-h .dt small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.day-h .dsum{font-weight:800;font-size:18px;color:var(--brand);white-space:nowrap}
+.day-h button{height:42px;min-width:42px;padding:0 10px;font-size:15px;border-radius:10px}
+.day-h .edit{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.day-h .del{background:#fff;color:#b3261e;border:1px solid #e6c9c6;font-size:19px;font-weight:800}
+.day-b{border-top:1px solid var(--line);padding:12px;background:#fbfdfc}
+.day-b input[type=date]{font-size:16px;padding:12px 10px;margin-bottom:10px}
+.item{display:grid;grid-template-columns:1fr 46px;gap:6px;margin-bottom:8px}
+.item .iname{grid-column:1/-1}
+.item .iamt{grid-column:1;font-size:17px;padding:13px 10px}
+.item .idel{grid-column:2;background:#fff;color:#b3261e;border:1px solid #e6c9c6;border-radius:12px;height:48px;font-size:19px;font-weight:800;padding:0}
+.add-item{width:100%;height:48px;font-size:16px;background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.add-day{width:100%;height:54px;font-size:17px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.sum .b{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.sum .b span{display:block;font-size:13px;color:var(--muted)}
+.sum .b b{display:block;font-size:21px;font-weight:800;margin-top:4px}
+.sum .b.pos b{color:#0e7a5f}
+.sum .b.neg b{color:#b3261e}
 .bg-fixed{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:20}
 .bg-fixed .in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
-.bg-fixed .in div span{display:block;font-size:12px;color:var(--muted)}
-.bg-fixed .in div b{display:block;font-size:17px;font-weight:800;margin-top:2px}
+.bg-fixed .in span{display:block;font-size:12px;color:var(--muted)}
+.bg-fixed .in b{display:block;font-size:17px;font-weight:800;margin-top:2px}
 .bg-fixed .pos b{color:#0e7a5f}
 .bg-fixed .neg b{color:#b3261e}
-@media(max-width:480px){.bg-row{grid-template-columns:1fr 46px;gap:6px}.bg-row .rname{grid-column:1/-1}.bg-row .ramt{grid-column:1}.bg-row .del{grid-column:2}}
+.empty{text-align:center;color:var(--muted);padding:14px 0}
 </style>
 </head>
 <body>
@@ -45,38 +56,22 @@
 </div></header>
 
 <main class="wrap bg-wrap">
-<h1 class="page-title">حاسبة مصروف البيت</h1>
-<p class="lead">اكتب دخل الشهر وبنود المصاريف، والحساب بيمشي لوحده: المجموع، والباقي، ونصيب الفرد، والمصروف اليومي المتاح. كل حاجة بتتحفظ على جهازك بس.</p>
+<h1 class="page-title">سجل مصاريف البيت</h1>
+<p class="lead">اكتب المبلغ اللي معاك، وسجّل مصروف كل يوم ببنوده. الموقع بيجمع كل يوم لوحده، وبيوريك المجموع الكلي والفاضل من فلوسك — وكل حاجة بتتحفظ على جهازك بس.</p>
 
 <div class="panel">
-<label for="income">دخل الشهر (جنيه)</label>
-<input class="big-num" type="number" id="income" min="0" step="0.01" inputmode="decimal" placeholder="0">
-</div>
-
-<div class="panel">
-<h2>المصاريف</h2>
-<div id="rows"></div>
-<button class="bg-add" type="button" onclick="addRow()">+ أضف بند</button>
-<div class="bg-sum">
-<div class="bg-box"><span>مجموع المصاريف</span><b id="total">0</b></div>
-<div class="bg-box" id="remBox"><span>الباقي</span><b id="remain">0</b></div>
+<label for="budget">المبلغ اللي معايا (جنيه)</label>
+<input class="big-num" type="number" id="budget" min="0" step="0.01" inputmode="decimal" placeholder="0">
+<div class="sum">
+<div class="b"><span>المجموع التراكمي</span><b id="total">0</b></div>
+<div class="b" id="remBox"><span>الفاضل</span><b id="remain">0</b></div>
 </div>
 </div>
 
 <div class="panel">
-<h2>القسمة</h2>
-<div class="row">
-<div><label for="members">عدد أفراد البيت</label><input class="big-num" type="number" id="members" min="1" step="1" inputmode="numeric" value="4"></div>
-<div><label for="days">عدد أيام الشهر</label><input class="big-num" type="number" id="days" min="1" max="31" step="1" inputmode="numeric" value="30"></div>
-</div>
-<div class="bg-sum" style="margin-top:12px">
-<div class="bg-box"><span>نصيب الفرد من المصاريف</span><b id="perPerson">0</b></div>
-<div class="bg-box"><span>نصيب الفرد من المتبقي</span><b id="perPersonLeft">0</b></div>
-</div>
-<div class="bg-sum">
-<div class="bg-box"><span>المصروف اليومي المتاح</span><b id="perDay">0</b></div>
-<div class="bg-box"><span>نسبة المصاريف من الدخل</span><b id="pct">0%</b></div>
-</div>
+<h2>الأيام</h2>
+<div id="days"></div>
+<button class="add-day" type="button" onclick="addDay()">+ أضف يوم</button>
 </div>
 
 <div class="panel">
@@ -86,88 +81,115 @@
 </main>
 
 <div class="bg-fixed"><div class="in">
-<div><span>الدخل</span><b id="fIncome">0</b></div>
-<div><span>المصاريف</span><b id="fTotal">0</b></div>
-<div id="fRemBox"><span>الباقي</span><b id="fRemain">0</b></div>
+<div><span>معايا</span><b id="fBudget">0</b></div>
+<div><span>المصروف</span><b id="fTotal">0</b></div>
+<div id="fRemBox"><span>الفاضل</span><b id="fRemain">0</b></div>
 </div></div>
 
 <footer class="site"><div class="wrap"><p><a href="index.html">أدوات مصر</a> · <a href="about.html">عن الموقع</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">الخصوصية</a></p><p class="copy">© 2026 أدوات مصر — جميع الحقوق محفوظة.</p></div></footer>
 <script data-goatcounter="https://adawatmisr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-var KEY='adawat-budget-v1';
-function nf(n){
-  if(!isFinite(n)) n=0;
-  var v=Math.round(n*100)/100;
-  return v.toLocaleString('en-US',{maximumFractionDigits:2});
+var KEY='adawat-budget-v2';
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var state={budget:'',days:[]};
+function nf(n){ if(!isFinite(n)) n=0; var v=Math.round(n*100)/100; return v.toLocaleString('en-US',{maximumFractionDigits:2}); }
+function numv(s){ var v=parseFloat(s); return isNaN(v)?0:v; }
+function todayISO(){ var d=new Date(),p=function(n){return (n<10?'0':'')+n}; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function fmtDate(iso){
+  if(!iso) return 'بدون تاريخ';
+  var p=iso.split('-'); if(p.length<3) return iso;
+  var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+  return (+p[2])+' '+MONTHS[+p[1]-1]+' '+p[0]+' — '+DAYS[d.getUTCDay()];
 }
-function num(el){var v=parseFloat(el.value);return isNaN(v)?0:v}
-function addRow(name,amount){
-  var d=document.createElement('div');
-  d.className='bg-row';
-  d.innerHTML='<input type="text" class="rname" placeholder="اسم البند (إيجار، أكل، فواتير...)" value="'+(name?String(name).replace(/"/g,'&quot;'):'')+'">'
-    +'<input type="number" class="ramt" inputmode="decimal" step="0.01" placeholder="المبلغ" value="'+(amount!==undefined&&amount!==''?amount:'')+'">'
-    +'<button type="button" class="del" title="امسح البند" aria-label="امسح البند">×</button>';
-  d.querySelector('.del').onclick=function(){d.remove();if(!document.querySelectorAll('.bg-row').length)addRow('','');update()};
-  d.querySelector('.rname').oninput=update;
-  d.querySelector('.ramt').oninput=update;
-  document.getElementById('rows').appendChild(d);
-  return d;
+function dayTotal(d){ var t=0; for(var i=0;i<d.items.length;i++) t+=numv(d.items[i].a); return t; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+function render(){
+  var wrap=document.getElementById('days');
+  wrap.innerHTML='';
+  if(!state.days.length){ wrap.innerHTML='<p class="empty">مفيش أيام مسجلة لسه. دوس «+ أضف يوم».</p>'; }
+  var sorted=state.days.slice().sort(function(a,b){ return (a.date||'').localeCompare(b.date||''); });
+  for(var i=0;i<sorted.length;i++) wrap.appendChild(dayEl(sorted[i]));
+  updateTotals();
 }
-function update(){
-  var income=num(document.getElementById('income'));
-  var rows=document.querySelectorAll('.bg-row'), total=0;
-  for(var i=0;i<rows.length;i++) total+=num(rows[i].querySelector('.ramt'));
-  var remain=income-total;
-  var members=parseInt(document.getElementById('members').value,10)||0;
-  var days=parseInt(document.getElementById('days').value,10)||0;
+function dayEl(d){
+  var el=document.createElement('div'); el.className='day';
+  var h=document.createElement('div'); h.className='day-h';
+  var dt=document.createElement('div'); dt.className='dt';
+  dt.innerHTML=fmtDate(d.date)+'<small>'+(d.items.length?d.items.length+' بند':'بدون بنود')+'</small>';
+  var s=document.createElement('div'); s.className='dsum'; s.textContent=nf(dayTotal(d));
+  var ed=document.createElement('button'); ed.type='button'; ed.className='edit'; ed.textContent=d.open?'تم':'تعديل';
+  var del=document.createElement('button'); del.type='button'; del.className='del'; del.setAttribute('aria-label','امسح اليوم'); del.textContent='×';
+  ed.onclick=function(){ d.open=!d.open; save(); render(); };
+  del.onclick=function(){ if(!confirm('هتمسح اليوم ده بكل بنوده. متأكد؟')) return; state.days=state.days.filter(function(x){return x!==d}); save(); render(); };
+  h.appendChild(dt); h.appendChild(s); h.appendChild(ed); h.appendChild(del);
+  el.appendChild(h);
+  if(d.open){
+    var b=document.createElement('div'); b.className='day-b';
+    var di=document.createElement('input'); di.type='date'; di.value=d.date||'';
+    di.onchange=function(){ d.date=di.value; save(); render(); };
+    b.appendChild(di);
+    for(var j=0;j<d.items.length;j++){
+      (function(it){
+        var row=document.createElement('div'); row.className='item';
+        var nm=document.createElement('input'); nm.className='iname'; nm.type='text'; nm.placeholder='اشتريت إيه؟'; nm.value=it.n||'';
+        var am=document.createElement('input'); am.className='iamt'; am.type='number'; am.step='0.01'; am.inputMode='decimal'; am.placeholder='بكام'; am.value=it.a||'';
+        var rm=document.createElement('button'); rm.className='idel'; rm.type='button'; rm.setAttribute('aria-label','امسح البند'); rm.textContent='×';
+        nm.oninput=function(){ it.n=nm.value; save(); };
+        am.oninput=function(){ it.a=am.value; save(); updateTotals(); s.textContent=nf(dayTotal(d)); };
+        rm.onclick=function(){ d.items=d.items.filter(function(x){return x!==it}); save(); render(); };
+        row.appendChild(nm); row.appendChild(am); row.appendChild(rm);
+        b.appendChild(row);
+      })(d.items[j]);
+    }
+    var add=document.createElement('button'); add.type='button'; add.className='add-item'; add.textContent='+ أضف بند لليوم ده';
+    add.onclick=function(){ d.items.push({n:'',a:''}); save(); render(); };
+    b.appendChild(add);
+    el.appendChild(b);
+  }
+  return el;
+}
+function updateTotals(){
+  var total=0;
+  for(var i=0;i<state.days.length;i++) total+=dayTotal(state.days[i]);
+  var budget=numv(document.getElementById('budget').value);
+  var remain=budget-total;
   document.getElementById('total').textContent=nf(total);
   document.getElementById('remain').textContent=nf(remain);
-  document.getElementById('remBox').className='bg-box '+(remain<0?'neg':'pos');
-  document.getElementById('fIncome').textContent=nf(income);
+  document.getElementById('remBox').className='b '+(remain<0?'neg':'pos');
+  document.getElementById('fBudget').textContent=nf(budget);
   document.getElementById('fTotal').textContent=nf(total);
   document.getElementById('fRemain').textContent=nf(remain);
   document.getElementById('fRemBox').className=(remain<0?'neg':'pos');
-  document.getElementById('perPerson').textContent=members>0?nf(total/members):'—';
-  document.getElementById('perPersonLeft').textContent=members>0?nf(remain/members):'—';
-  document.getElementById('perDay').textContent=days>0?nf(remain/days):'—';
-  document.getElementById('pct').textContent=income>0?Math.round(total/income*100)+'%':'—';
-  save();
 }
-function save(){
-  try{
-    var rows=[],els=document.querySelectorAll('.bg-row');
-    for(var i=0;i<els.length;i++) rows.push({n:els[i].querySelector('.rname').value,a:els[i].querySelector('.ramt').value});
-    localStorage.setItem(KEY,JSON.stringify({income:document.getElementById('income').value,members:document.getElementById('members').value,days:document.getElementById('days').value,rows:rows}));
-  }catch(e){}
+function addDay(){
+  var iso=todayISO();
+  var existing=state.days.filter(function(d){return d.date===iso})[0];
+  if(existing){ existing.open=true; save(); render(); return; }
+  state.days.push({date:iso,open:true,items:[{n:'',a:''}]});
+  save(); render();
 }
 function resetAll(){
-  if(!confirm('هتمسح كل الأرقام والبنود. متأكد؟')) return;
-  try{localStorage.removeItem(KEY)}catch(e){}
-  document.getElementById('income').value='';
-  document.getElementById('members').value='4';
-  document.getElementById('days').value=String(new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate());
-  document.getElementById('rows').innerHTML='';
-  addRow('','');addRow('','');addRow('','');
-  update();
+  if(!confirm('هتمسح كل الأيام والمبالغ. متأكد؟')) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  state={budget:'',days:[{date:todayISO(),open:true,items:[{n:'',a:''}]}]};
+  document.getElementById('budget').value='';
+  save(); render();
 }
 (function(){
-  var defDays=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate();
-  document.getElementById('days').value=String(defDays);
   var data=null;
-  try{data=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-  if(data){
-    document.getElementById('income').value=data.income||'';
-    document.getElementById('members').value=data.members||'4';
-    document.getElementById('days').value=data.days||String(defDays);
-    var rs=(data.rows&&data.rows.length)?data.rows:[{n:'',a:''},{n:'',a:''},{n:'',a:''}];
-    for(var i=0;i<rs.length;i++) addRow(rs[i].n,rs[i].a);
-  }else{
-    addRow('إيجار','');addRow('أكل وشرب','');addRow('فواتير (كهربا/غاز/نت)','');
+  try{ data=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+  if(data && data.days){
+    state.budget=data.budget||'';
+    state.days=data.days.map(function(d){ return {date:d.date||'',open:false,items:(d.items||[]).map(function(it){return {n:it.n||'',a:it.a||''}}) }; });
+    if(!state.days.length) state.days=[{date:todayISO(),open:true,items:[{n:'',a:''}]}];
+  } else {
+    state={budget:'',days:[{date:todayISO(),open:true,items:[{n:'',a:''}]}]};
   }
-  document.getElementById('income').oninput=update;
-  document.getElementById('members').oninput=update;
-  document.getElementById('days').oninput=update;
-  update();
+  var b=document.getElementById('budget');
+  b.value=state.budget||'';
+  b.oninput=function(){ state.budget=b.value; save(); updateTotals(); };
+  render();
 })();
 </script>
 </body>
