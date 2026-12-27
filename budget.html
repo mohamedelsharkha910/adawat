@@ -160,18 +160,20 @@ function setSign(node,val){ node.className = val<0 ? 'b neg' : 'b pos'; }
 function updateTotals(){
   var t=totals();
   document.getElementById('total').textContent=nf(t.total);
-  document.getElementById('remain').textContent=nf(t.remain);
-  document.getElementById('perday').textContent = t.per==null ? '—' : nf(t.per);
+  var hasBudget = String(state.budget).trim()!=='';
+  document.getElementById('remain').textContent = hasBudget ? nf(t.remain) : '—';
+  document.getElementById('perday').textContent = (!hasBudget || t.per==null) ? '—' : nf(t.per);
   setSign(document.getElementById('remBox'),t.remain);
   setSign(document.getElementById('perBox'),t.per==null?0:t.per);
   document.getElementById('fBudget').textContent=nf(t.budget);
   document.getElementById('fTotal').textContent=nf(t.total);
-  document.getElementById('fRemain').textContent=nf(t.remain);
-  document.getElementById('fPer').textContent = t.per==null ? '—' : nf(t.per);
+  document.getElementById('fRemain').textContent = hasBudget ? nf(t.remain) : '—';
+  document.getElementById('fPer').textContent = (!hasBudget || t.per==null) ? '—' : nf(t.per);
   document.getElementById('fRemBox').className = t.remain<0?'neg':'pos';
   document.getElementById('fPerBox').className = (t.per!=null && t.per<0)?'neg':'pos';
   var cap=document.getElementById('cap');
-  if(!state.start||!state.end||state.start>state.end){ cap.textContent='حدد تاريخ البداية والنهاية عشان نحسب فاضل كام في اليوم.'; }
+  if(!hasBudget){ cap.textContent='اكتب المبلغ اللي معايا عشان نحسب الفاضل وفاضل كام في اليوم.'; }
+  else if(!state.start||!state.end||state.start>state.end){ cap.textContent='حدد تاريخ البداية والنهاية عشان نحسب فاضل كام في اليوم.'; }
   else if(t.remaining<=0){ cap.textContent='المدة خلصت — مفيش أيام فاضلة نحسب عليها.'; }
   else { cap.textContent='فاضل '+nf(t.remain)+' ÷ '+t.remaining+' يوم فاضل = '+nf(t.per)+' في اليوم.'; }
 }
