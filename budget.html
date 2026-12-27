@@ -179,7 +179,7 @@ function updateTotals(){
 function editorFor(iso){
   var b=el('div','day-b');
   var items=itemsOf(iso);
-  if(!items.length){ b.appendChild(el('p','hint','مفيش بنود في اليوم ده لسه.')); }
+  if(!items.length){ state.days[iso]=[{n:'',a:''}]; items=state.days[iso]; save(); }
   for(var j=0;j<items.length;j++){
     (function(it){
       var row=el('div','item');
