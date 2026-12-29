@@ -4,7 +4,7 @@
 <meta charset="utf-8"><link rel="canonical" href="https://mohamedelsharkha910.github.io/adawat/budget.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سجل مصاريف البيت — سجّل مصروف كل يوم واعرف الفاضل وفاضل كام في اليوم</title>
-<meta name="description" content="سجل مصاريف يومي لمدة تحددها بنفسك: اكتب المبلغ اللي معاك وتاريخ البداية والنهاية، وسجّل مصروف كل يوم ببنوده. الموقع يجمع كل يوم لوحده، ويوريك المجموع الكلي، والفاضل من فلوسك، وفاضل كام في اليوم لحد آخر المدة. البيانات بتتحفظ على جهازك بس.">
+<meta name="description" content="سجل مصاريف يومي لمدة تحددها بنفسك: اكتب المبلغ اللي معاك وتاريخ البداية والنهاية، وسجّل مصروف كل يوم ببنوده. الموقع يجمع كل يوم لوحده، ويوريك المجموع الكلي، والفاضل من فلوسك، وفاضل كام في اليوم لحد آخر المدة. البيانات بتتحفظ على حسابك على السيرفر، والشغل بيكمل أوفلاين على جهازك.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="سجل مصاريف البيت">
 <meta property="og:description" content="سجّل مصروف كل يوم في مدة تحددها، وشوف مجموع كل يوم والمجموع الكلي والفاضل وفاضل كام في اليوم.">
@@ -98,6 +98,21 @@
 .bg-fixed .pos b{color:#0e7a5f}
 .bg-fixed .neg b{color:#b3261e}
 .empty{text-align:center;color:var(--muted);padding:12px 0;font-size:14px}
+
+.sync{display:grid;gap:10px}
+.sync-row{display:flex;align-items:flex-start;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa5ad;flex:0 0 auto;margin-top:5px}
+.dot.ok{background:#0e7a5f}.dot.warn{background:#d98324}.dot.err{background:#b3261e}
+.sync-txt{flex:1;min-width:0}
+.sync-txt b{display:block;font-size:14.5px}
+.sync-txt small{display:block;font-size:12px;color:var(--muted);line-height:1.55;margin-top:2px}
+.sync-btn{background:#fff;border:1px solid var(--brand);color:var(--brand);border-radius:10px;height:38px;padding:0 14px;font-size:13.5px;font-weight:700;white-space:nowrap;flex:0 0 auto}
+.login-form{display:grid;gap:8px;margin-top:2px}
+.login-form label{font-size:12.5px;color:var(--muted)}
+.login-form input{font-size:16px;padding:12px 10px;width:100%}
+.login-form button{height:46px;font-size:15.5px;font-weight:800;background:var(--brand);color:#fff;border:0;border-radius:10px}
+.login-err{color:#b3261e;font-size:13px;margin:0}
+.login-hint{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
 @media(max-width:360px){.stats .b b{font-size:16px}.bg-fixed .in b{font-size:14px}}
 </style>
 </head>
@@ -110,7 +125,22 @@
 <main class="wrap bg-wrap">
 <h1 class="page-title">سجل مصاريف البيت</h1>
 
-<p class="lead">اكتب المبلغ اللي معاك، وحدد المدة من تاريخ لتاريخ، وسجّل مصروف كل يوم ببنوده. الموقع بيجمع كل يوم لوحده، ويوريك المجموع الكلي، والفاضل من فلوسك، وفاضل كام في اليوم لحد آخر المدة — وكل حاجة بتتحفظ على جهازك بس.</p>
+<div class="panel sync" id="syncPanel">
+  <div class="sync-row">
+    <span class="dot" id="syncDot"></span>
+    <div class="sync-txt"><b id="syncTitle">…</b><small id="syncSub"></small></div>
+    <button type="button" class="sync-btn" id="syncBtn">دخول</button>
+  </div>
+  <form class="login-form" id="loginForm" hidden>
+    <label for="pw">كلمة السر</label>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="كلمة السر">
+    <button type="submit">دخول</button>
+    <p class="login-err" id="loginErr" hidden></p>
+    <p class="login-hint">كلمة السر بتاعتك أنت بس — من غيرها السجل بيفضل على الجهاز ده لوحده.</p>
+  </form>
+</div>
+
+<p class="lead">اكتب المبلغ اللي معاك، وحدد المدة من تاريخ لتاريخ، وسجّل مصروف كل يوم ببنوده. الموقع بيجمع كل يوم لوحده، ويوريك المجموع الكلي، والفاضل من فلوسك، وفاضل كام في اليوم لحد آخر المدة — وكل حاجة بتتحفظ على حسابك على السيرفر، وبتشتغل أوفلاين على جهازك.</p>
 
 <div class="panel">
 <h2>مصاريف ثابتة</h2>
@@ -157,7 +187,7 @@
 
 <div class="panel">
 <button class="btn ghost" type="button" style="width:100%;height:52px;font-size:17px" onclick="resetAll()">صفر الكل</button>
-<p class="note" style="margin-bottom:0">كل الأرقام بتتحفظ في المتصفح على جهازك أنت، ومفيش أي حاجة بتتبعت لأي سيرفر. لو مسحت بيانات المتصفح هتتمسح معاها.</p>
+<p class="note" style="margin-bottom:0">الأرقام بتتحفظ على جهازك، وبتترفع كمان على حسابك على السيرفر عشان تفتح السجل من أي جهاز. لو مسحت بيانات المتصفح، نزّل السجل تاني بالدخول من فوق.</p>
 </div>
 </main>
 
@@ -209,7 +239,7 @@ function effItems(iso){
 function dayTotal(iso){ var a=effItems(iso),t=0; for(var i=0;i<a.length;i++) t+=numv(a[i].a); return t; }
 function hasItems(iso){ var a=effItems(iso); for(var i=0;i<a.length;i++){ if(a[i].n||numv(a[i].a)) return true; } return false; }
 function ensureDay(iso){ if(!state.days[iso]) state.days[iso]=[{n:'',a:''}]; return state.days[iso]; }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} if(typeof syncTouch==='function') syncTouch(); }
 
 function periodDates(){
   var out=[], s=state.start, e=state.end;
@@ -577,6 +607,278 @@ function resetAll(){
   s.onchange=function(){ state.start=s.value||t; if(state.end<state.start){ state.end=state.start; e.value=state.end; } save(); render(); };
   e.onchange=function(){ state.end=e.value||'2027-01-30'; if(state.end<state.start){ state.start=state.end; s.value=state.start; } save(); render(); };
   render();
+})();
+
+/* ====== مزامنة السجل على السيرفر (Cloudflare Worker + KV) ====== */
+var SYNC_META_KEY='adawat-expense-log-v3-sync';
+var SYNC_API='https://budget-api.mohamedmossad769.workers.dev';
+var SYNC={token:'',rev:0,dirty:false,lastSync:'',busy:false,status:'anon',formOpen:false};
+var syncPushTimer=null;
+
+function loadSyncMeta(){
+  try{
+    var m=JSON.parse(localStorage.getItem(SYNC_META_KEY)||'null');
+    if(m){ SYNC.token=m.token||''; SYNC.rev=m.rev||0; SYNC.dirty=!!m.dirty; SYNC.lastSync=m.lastSync||''; }
+  }catch(e){}
+}
+function saveSyncMeta(){
+  try{ localStorage.setItem(SYNC_META_KEY,JSON.stringify({token:SYNC.token,rev:SYNC.rev,dirty:SYNC.dirty,lastSync:SYNC.lastSync})); }catch(e){}
+}
+function saveLocalOnly(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+
+function stateHasContent(s){
+  if(!s) return false;
+  if(String(s.budget==null?'':s.budget).trim()!=='') return true;
+  var f=s.fixed||[];
+  for(var i=0;i<f.length;i++){ if(numv(f[i]&&f[i].a)>0) return true; }
+  var d=s.days||{};
+  for(var k in d){ if(!d.hasOwnProperty(k)) continue;
+    var arr=d[k]||[];
+    for(var j=0;j<arr.length;j++){ var it=arr[j]||{}; if(String(it.n||'').trim()!=='' || numv(it.a)>0) return true; }
+  }
+  return false;
+}
+
+function mergeItemLists(la,lb){
+  la=la||[]; lb=lb||[];
+  if(!la.length) return lb.slice();
+  if(!lb.length) return la.slice();
+  function scan(list){
+    var c={},meta={},order=[];
+    for(var i=0;i<list.length;i++){
+      var it=list[i]||{}; var key=normAr(it.n)+'|'+numv(it.a);
+      if(!meta[key]){ meta[key]={n:it.n||'',a:it.a||''}; order.push(key); }
+      c[key]=(c[key]||0)+1;
+    }
+    return {c:c,meta:meta,order:order};
+  }
+  var A=scan(la), B=scan(lb), seen={}, out=[];
+  function push(key){
+    var n=Math.max(A.c[key]||0,B.c[key]||0);
+    var m=A.meta[key]||B.meta[key];
+    for(var i=0;i<n;i++) out.push({n:m.n,a:m.a});
+  }
+  for(var i=0;i<A.order.length;i++){ var k=A.order[i]; if(seen[k]) continue; seen[k]=1; push(k); }
+  for(var j=0;j<B.order.length;j++){ var k2=B.order[j]; if(seen[k2]) continue; seen[k2]=1; push(k2); }
+  return out;
+}
+
+function mergeStates(a,b){
+  a=a||{}; b=b||{};
+  var out={budget:'',start:'',end:'',open:'',showEmpty:false,days:{},fixed:[]};
+  out.budget = String(a.budget==null?'':a.budget).trim()!=='' ? a.budget : (b.budget==null?'':b.budget);
+  out.start = a.start||b.start||todayISO();
+  out.end = a.end||b.end||'2027-01-30';
+  out.open = a.open||b.open||'';
+  out.showEmpty = !!(a.showEmpty||b.showEmpty);
+  var keys={}, i;
+  var da=a.days||{}, db=b.days||{};
+  for(var k in da){ if(da.hasOwnProperty(k)) keys[k]=1; }
+  for(var k2 in db){ if(db.hasOwnProperty(k2)) keys[k2]=1; }
+  for(var iso in keys){
+    if(!keys.hasOwnProperty(iso)) continue;
+    var merged=mergeItemLists(da[iso]||[], db[iso]||[]);
+    if(merged.length) out.days[iso]=merged;
+  }
+  out.fixed = mergeItemLists(a.fixed||[], b.fixed||[]);
+  if(!out.fixed.length) out.fixed=FIXED_DEFAULT.slice();
+  return out;
+}
+
+function backupLocal(tag){
+  try{
+    var k='adawat-expense-log-v3-bak-'+tag+'-'+Date.now();
+    localStorage.setItem(k,JSON.stringify(state));
+    var keys=[];
+    for(var i=0;i<localStorage.length;i++){
+      var kk=localStorage.key(i);
+      if(kk && kk.indexOf('adawat-expense-log-v3-bak-')===0) keys.push(kk);
+    }
+    keys.sort();
+    while(keys.length>6) localStorage.removeItem(keys.shift());
+  }catch(e){}
+}
+
+function applyState(ns){
+  ns=ns||{};
+  draft=null; draftF=null;
+  state={
+    budget:(ns.budget==null?'':ns.budget),
+    start:ns.start||todayISO(),
+    end:ns.end||'2027-01-30',
+    open:ns.open||'',
+    showEmpty:!!ns.showEmpty,
+    days:ns.days||{},
+    fixed:(ns.fixed && ns.fixed.length)?ns.fixed:FIXED_DEFAULT.slice()
+  };
+  if(state.end<state.start) state.end=state.start;
+  var b=document.getElementById('budget'), s=document.getElementById('start'), e=document.getElementById('end');
+  if(b) b.value=state.budget;
+  if(s) s.value=state.start;
+  if(e) e.value=state.end;
+  renderFixed(); render();
+}
+
+function apiCall(path,opts){
+  opts=opts||{};
+  var headers={'Content-Type':'application/json'};
+  if(SYNC.token) headers['Authorization']='Bearer '+SYNC.token;
+  var init={method:opts.method||'GET',headers:headers,cache:'no-store'};
+  if(opts.body) init.body=JSON.stringify(opts.body);
+  return fetch(SYNC_API+path,init).then(function(r){
+    return r.text().then(function(t){
+      var j=null; try{ j=JSON.parse(t); }catch(e){}
+      return {status:r.status,ok:r.ok,body:j};
+    });
+  });
+}
+
+function fmtClock(iso){
+  if(!iso) return '';
+  var d=new Date(iso); if(isNaN(d.getTime())) return '';
+  return p2(d.getHours())+':'+p2(d.getMinutes());
+}
+function setSyncStatus(st){ SYNC.status=st; updateStatusUI(); }
+
+function updateStatusUI(){
+  var dot=document.getElementById('syncDot'), t=document.getElementById('syncTitle'),
+      s=document.getElementById('syncSub'), btn=document.getElementById('syncBtn'),
+      form=document.getElementById('loginForm');
+  if(!dot) return;
+  var cls='',title='',sub='',btnTxt='دخول';
+  if(!SYNC.token){
+    cls='warn'; title='البيانات على الجهاز ده بس';
+    sub='دخل بكلمة السر عشان السجل يتزامن مع السيرفر وتفتحه من أي جهاز.';
+    btnTxt=SYNC.formOpen?'إلغاء':'دخول';
+  } else if(SYNC.status==='off'){
+    cls='err'; title='مش متصل بالسيرفر';
+    sub='التعديلات محفوظة على جهازك وهتترفع لوحدها أول ما النت يرجع.';
+    btnTxt='خروج';
+  } else if(SYNC.status==='auth'){
+    cls='err'; title='محتاج تدخل تاني'; sub='الجلسة خلصت — اكتب كلمة السر تاني.'; btnTxt='دخول';
+  } else if(SYNC.status==='busy' || SYNC.dirty){
+    cls='warn'; title='بيحفظ على السيرفر…'; sub='استنى لحظة، متقفلش الصفحة.'; btnTxt='خروج';
+  } else {
+    cls='ok'; title='متزامن مع السيرفر';
+    sub=SYNC.lastSync ? ('آخر مزامنة '+fmtClock(SYNC.lastSync)) : 'كل حاجة محفوظة على السيرفر.';
+    btnTxt='خروج';
+  }
+  dot.className='dot '+cls;
+  if(t) t.textContent=title;
+  if(s) s.textContent=sub;
+  if(btn) btn.textContent=btnTxt;
+  if(form) form.hidden = !!SYNC.token || !SYNC.formOpen;
+}
+
+function adoptServer(srv){
+  backupLocal('server-newer');
+  applyState(srv.state||{});
+  SYNC.rev=srv.rev||0; SYNC.dirty=false; SYNC.lastSync=new Date().toISOString();
+  saveSyncMeta(); saveLocalOnly(); setSyncStatus('ok');
+}
+
+function pushState(baseRev,payload){
+  payload = payload || state;
+  return apiCall('/state',{method:'PUT',body:{state:payload,base_rev:baseRev}}).then(function(res){
+    if(res.status===401){ SYNC.token=''; saveSyncMeta(); setSyncStatus('auth'); return; }
+    if(!res.ok || !res.body) throw new Error('net');
+    SYNC.rev = res.body.rev || (baseRev+1);
+    SYNC.dirty=false; SYNC.lastSync=new Date().toISOString();
+    saveSyncMeta();
+    if(payload!==state) applyState(payload);
+    saveLocalOnly();
+    setSyncStatus('ok');
+  });
+}
+
+function syncNow(){
+  if(!SYNC.token){ updateStatusUI(); return Promise.resolve(); }
+  if(SYNC.busy) return Promise.resolve();
+  SYNC.busy=true; setSyncStatus('busy');
+  return apiCall('/state').then(function(res){
+    if(res.status===401){ SYNC.token=''; SYNC.busy=false; saveSyncMeta(); setSyncStatus('auth'); return; }
+    if(!res.ok || !res.body) throw new Error('net');
+    var srv=res.body, sRev=srv.rev||0;
+    var firstRun=(SYNC.rev===0);
+    var localDirty = SYNC.dirty || (firstRun && sRev>0 && stateHasContent(state));
+    if(sRev===0){
+      if(!stateHasContent(state)){ SYNC.rev=0; SYNC.dirty=false; saveSyncMeta(); setSyncStatus('ok'); return; }
+      return pushState(0,state);
+    }
+    if(!localDirty){
+      if(sRev===SYNC.rev){ SYNC.dirty=false; saveSyncMeta(); setSyncStatus('ok'); return; }
+      if(draft||draftF){ setSyncStatus('ok'); return; }
+      return adoptServer(srv);
+    }
+    if(sRev===SYNC.rev) return pushState(sRev,state);
+    backupLocal('conflict');
+    return pushState(sRev,mergeStates(state,srv.state));
+  }).catch(function(){
+    setSyncStatus('off');
+  }).then(function(){
+    SYNC.busy=false; updateStatusUI();
+  });
+}
+
+function syncTouch(){
+  SYNC.dirty=true; saveSyncMeta();
+  if(!SYNC.token){ updateStatusUI(); return; }
+  if(syncPushTimer) clearTimeout(syncPushTimer);
+  syncPushTimer=setTimeout(function(){ syncPushTimer=null; syncNow(); },1200);
+  updateStatusUI();
+}
+
+function doLogin(pw){
+  var err=document.getElementById('loginErr');
+  if(err){ err.hidden=true; err.textContent=''; }
+  setSyncStatus('busy');
+  return apiCall('/login',{method:'POST',body:{password:pw}}).then(function(res){
+    if(res.status===200 && res.body && res.body.token){
+      SYNC.token=res.body.token; saveSyncMeta();
+      var f=document.getElementById('loginForm'); if(f) f.hidden=true;
+      var inp=document.getElementById('pw'); if(inp) inp.value='';
+      SYNC.formOpen=false; setSyncStatus('ok');
+      return syncNow();
+    }
+    if(res.status===429) throw new Error('محاولات كتير — استنى شوية وجرب تاني');
+    if(res.status===401) throw new Error('كلمة السر غلط');
+    throw new Error('مش قادر أوصل للسيرفر — جرب تاني');
+  }).catch(function(e){
+    setSyncStatus(SYNC.token?'ok':'anon');
+    if(err){ err.hidden=false; err.textContent=(e&&e.message)||'حصل خطأ'; }
+  });
+}
+
+function doLogout(){
+  if(!confirm('هتخرج من الحساب؟ السجل اللي على الجهاز هيفضل زي ما هو. متأكد؟')) return;
+  SYNC.token=''; SYNC.dirty=false; SYNC.formOpen=false; saveSyncMeta();
+  var f=document.getElementById('loginForm'); if(f) f.hidden=true;
+  setSyncStatus('anon');
+}
+
+(function initSync(){
+  loadSyncMeta();
+  try{
+    if(!localStorage.getItem(SYNC_META_KEY) && stateHasContent(state)){ SYNC.dirty=true; saveSyncMeta(); }
+  }catch(e){}
+  var btn=document.getElementById('syncBtn'), form=document.getElementById('loginForm'), inp=document.getElementById('pw');
+  if(btn) btn.onclick=function(){
+    if(SYNC.token){ doLogout(); return; }
+    SYNC.formOpen=!SYNC.formOpen; updateStatusUI();
+    if(SYNC.formOpen && inp) setTimeout(function(){ try{ inp.focus(); }catch(e){} },60);
+  };
+  if(form) form.onsubmit=function(ev){
+    ev.preventDefault();
+    var v=(inp && inp.value || '').trim();
+    if(!v) return;
+    doLogin(v);
+  };
+  updateStatusUI();
+  if(SYNC.token) syncNow();
+  setInterval(function(){ if(SYNC.token && SYNC.dirty && !SYNC.busy) syncNow(); },20000);
+  setInterval(function(){ if(SYNC.token && !SYNC.busy && !document.hidden && !SYNC.dirty) syncNow(); },60000);
+  window.addEventListener('online',function(){ if(SYNC.token) syncNow(); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden && SYNC.token) syncNow(); });
 })();
 </script>
 </body>
