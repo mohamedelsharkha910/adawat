@@ -120,6 +120,7 @@
 function num(id){ var v=parseFloat((document.getElementById(id)||{}).value); return isNaN(v)?0:v; }
 function nf(x){ if(!isFinite(x)) x=0; return Math.round(x).toLocaleString('en-US'); }
 function nf2(x){ if(!isFinite(x)) x=0; return (Math.round(x*100)/100).toLocaleString('en-US',{maximumFractionDigits:2}); }
+function ytxt(v){ if(v===1) return 'سنة واحدة'; if(v===2) return 'سنتين'; return v+' سنين'; }
 
 function balance(p0,pmt,n,annualPct){
   var r=annualPct/100/12;
@@ -149,7 +150,7 @@ function calc1(){
   var interest=fv-paid;
   big.textContent=nf(fv)+' جنيه';
   sub.className='ok';
-  sub.textContent='بعد '+n+' شهر ('+Math.round(yrs*10)/10+' سنة)';
+  sub.textContent='بعد '+n+' شهر ('+ytxt(Math.round(yrs*10)/10)+')';
   var t='';
   t+='<tr><td>اللي حوشته من جيبك</td><td>'+nf(paid)+'</td></tr>';
   t+='<tr><td>الفايدة</td><td>'+nf(interest)+'</td></tr>';
